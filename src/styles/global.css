@@ -6,40 +6,41 @@
 @import "@fontsource-variable/inter";
 
 /*
- * Système de design — magazine outdoor contemporain.
- * Palette volontairement sobre : "papier" (blanc cassé) / "encre" (presque noir),
- * un accent "petrol" (bleu-vert glacier) et un accent rare "clay" (terre cuite,
- * chaleur humaine). Pas de vert végétation ni de marron "bois" cliché.
+ * Système de design — v2, plus vibrant et arrondi que la v1 (retour du
+ * moniteur : trop sobre/éditorial). Fond clair "papier" chaleureux, encre
+ * presque noire, deux accents francs : "coral" (chaud, principal — CTA,
+ * liens) et "teal" (froid, secondaire — statuts, variété). Formes bien
+ * arrondies (cartes, boutons, badges).
  */
 @theme {
   --font-display: "Fraunces Variable", "Iowan Old Style", ui-serif, Georgia, serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  --color-ink: #17181a;
-  --color-ink-soft: #3a3c3f;
-  --color-paper: #f7f5f1;
-  --color-paper-dim: #efece5;
-  --color-paper-line: #e4e0d8;
+  --color-ink: #1b1815;
+  --color-ink-soft: #4a443f;
+  --color-paper: #fffbf6;
+  --color-paper-dim: #fff1e6;
+  --color-paper-line: #f3d9c4;
 
-  --color-stone-100: #f1efe9;
-  --color-stone-300: #dcd8d0;
-  --color-stone-500: #8b877e;
-  --color-stone-700: #5c584f;
+  --color-stone-100: #f5efe8;
+  --color-stone-300: #e4d6c8;
+  --color-stone-500: #9c8f82;
+  --color-stone-700: #5e5349;
 
-  --color-petrol-50: #eef3f4;
-  --color-petrol-500: #3c6068;
-  --color-petrol-600: #2a464d;
-  --color-petrol-700: #1e343a;
+  --color-coral-50: #fff1ec;
+  --color-coral-500: #ff5a3c;
+  --color-coral-600: #e8431f;
+  --color-coral-700: #c22f10;
 
-  --color-clay-100: #f3e3d5;
-  --color-clay-500: #b8703f;
-  --color-clay-600: #96592f;
+  --color-teal-100: #dbf5f0;
+  --color-teal-500: #12b3a0;
+  --color-teal-600: #0c8b7c;
 
-  --radius-sm: 0.2rem;
-  --radius-md: 0.35rem;
-  --radius-lg: 0.6rem;
+  --radius-sm: 0.6rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
 
-  --shadow-card: 0 1px 2px 0 rgb(23 24 26 / 0.04);
+  --shadow-card: 0 8px 24px -8px rgb(27 24 21 / 0.14);
 
   --container-content: 72rem;
 }
@@ -65,11 +66,11 @@
   }
 
   ::selection {
-    @apply bg-petrol-500/20;
+    @apply bg-coral-500/25;
   }
 
   :focus-visible {
-    @apply outline-petrol-500 outline-2 outline-offset-2;
+    @apply outline-coral-600 outline-2 outline-offset-2;
   }
 }
 
@@ -78,17 +79,17 @@
   .prose {
     --tw-prose-body: var(--color-ink-soft);
     --tw-prose-headings: var(--color-ink);
-    --tw-prose-links: var(--color-petrol-600);
+    --tw-prose-links: var(--color-coral-600);
     --tw-prose-bold: var(--color-ink);
     --tw-prose-bullets: var(--color-stone-300);
     --tw-prose-quotes: var(--color-ink);
-    --tw-prose-quote-borders: var(--color-clay-500);
+    --tw-prose-quote-borders: var(--color-teal-500);
     --tw-prose-hr: var(--color-stone-300);
     max-width: none;
   }
 
   .prose a {
-    @apply hover:text-petrol-700 font-medium underline decoration-1 underline-offset-4 transition-colors;
+    @apply hover:text-coral-700 font-medium underline decoration-1 underline-offset-4 transition-colors;
   }
 
   .prose h2,
@@ -96,6 +97,46 @@
   .prose h4 {
     font-family: var(--font-display);
     font-weight: 500;
+  }
+}
+
+@layer components {
+  /*
+   * Voile appliqué sur les photos de couverture (accueil, activité,
+   * prestation, sortie) : assombrit le haut (pour la lisibilité du header
+   * transparent qui flotte par-dessus) et le bas (pour le titre), en
+   * laissant le centre de la photo intact.
+   */
+  .hero-scrim {
+    background: linear-gradient(
+      to bottom,
+      rgb(27 24 21 / 0.55) 0%,
+      rgb(27 24 21 / 0) 22%,
+      rgb(27 24 21 / 0) 55%,
+      rgb(27 24 21 / 0.75) 100%
+    );
+  }
+
+  /* Liste à puces rendue avec des coches — utilisé pour la description
+     courte d'une activité (bandeau "Nos activités" de l'accueil). */
+  .checklist {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding-left: 0;
+  }
+
+  .checklist li::before {
+    content: "✓";
+    flex-shrink: 0;
+    color: var(--color-teal-600);
+    font-weight: 700;
+    line-height: 1.6;
   }
 }
 

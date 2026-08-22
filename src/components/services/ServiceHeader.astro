@@ -11,8 +11,8 @@ interface Props {
 const { service } = Astro.props;
 ---
 
-<section class="relative">
-  <div class="aspect-[4/5] w-full sm:aspect-[16/9] lg:aspect-[21/9]">
+<section class="bg-ink relative overflow-hidden">
+  <div class="absolute inset-0">
     <SanityImage
       image={service.coverImage}
       maxWidth={2000}
@@ -21,16 +21,16 @@ const { service } = Astro.props;
       class="h-full w-full object-cover"
     />
   </div>
-  <div class="from-ink/70 via-ink/10 absolute inset-0 bg-gradient-to-t to-transparent"></div>
-  <div class="absolute inset-x-0 bottom-0">
-    <Container class="pb-10 sm:pb-14 lg:pb-16">
-      <a href={`/activites/${service.activity.slug}`}>
-        <Badge tone="petrol">{service.activity.title}</Badge>
-      </a>
-      <h1 class="font-display text-paper mt-3 max-w-3xl text-4xl font-medium sm:text-5xl">
-        {service.title}
-      </h1>
-      {service.location && <p class="text-paper/90 mt-3 text-lg">{service.location}</p>}
-    </Container>
-  </div>
+  <div class="hero-scrim absolute inset-0"></div>
+  <Container class="relative z-10 flex min-h-[26rem] flex-col justify-end pt-32 pb-10 sm:min-h-[22rem] sm:pb-14 lg:min-h-[26rem] lg:pb-16">
+    <a href={`/activites/${service.activity.slug}`} class="w-max">
+      <Badge tone="coral">{service.activity.title}</Badge>
+    </a>
+    <h1 class="font-display text-paper mt-3 max-w-3xl text-4xl font-medium sm:text-5xl">
+      {service.title}
+    </h1>
+    {service.locations && service.locations.length > 0 && (
+      <p class="text-paper/90 mt-3 text-lg">{service.locations.join(" · ")}</p>
+    )}
+  </Container>
 </section>

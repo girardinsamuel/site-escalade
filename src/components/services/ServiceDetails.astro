@@ -1,6 +1,7 @@
 ---
 import Button from "@/components/ui/Button.astro";
-import { formatPriceFrom } from "@/lib/format";
+import { formatDuration, formatGroupSize, formatPriceFrom } from "@/lib/format";
+import { DIFFICULTY_LABELS } from "@/lib/sortie";
 import type { Service } from "@/lib/sanity/types";
 
 interface Props {
@@ -8,17 +9,39 @@ interface Props {
 }
 
 const { service } = Astro.props;
+const groupLabel = formatGroupSize(service.minGroupSize, service.maxGroupSize);
+const durationLabel = formatDuration(service.minDurationDays, service.maxDurationDays);
 ---
 
-<aside class="bg-paper-dim rounded-lg border border-stone-300/70 p-6 lg:p-8">
+<aside class="bg-paper-dim rounded-3xl border border-stone-300/70 p-6 lg:p-8">
   <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Informations pratiques</h2>
 
   <dl class="mt-5 space-y-4 text-sm">
     {
-      service.location && (
+      service.locations && service.locations.length > 0 && (
         <div>
-          <dt class="text-stone-500">Lieu</dt>
-          <dd class="text-ink mt-0.5 font-medium">{service.location}</dd>
+          <dt class="text-stone-500">Lieux possibles</dt>
+          <dd class="text-ink mt-0.5 font-medium">{service.locations.join(", ")}</dd>
+        </div>
+      )
+    }
+    <div>
+      <dt class="text-stone-500">Niveau</dt>
+      <dd class="text-ink mt-0.5 font-medium">{DIFFICULTY_LABELS[service.difficulty]}</dd>
+    </div>
+    {
+      groupLabel && (
+        <div>
+          <dt class="text-stone-500">Effectif</dt>
+          <dd class="text-ink mt-0.5 font-medium">{groupLabel}</dd>
+        </div>
+      )
+    }
+    {
+      durationLabel && (
+        <div>
+          <dt class="text-stone-500">Durée</dt>
+          <dd class="text-ink mt-0.5 font-medium">{durationLabel}</dd>
         </div>
       )
     }

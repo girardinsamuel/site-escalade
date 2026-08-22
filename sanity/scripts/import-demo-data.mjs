@@ -47,6 +47,19 @@ const assetIds = new Map();
 
 async function uploadImage(filename) {
   if (assetIds.has(filename)) return assetIds.get(filename);
+
+  // Réutilise l'asset existant s'il a déjà été importé lors d'un run précédent
+  // (évite d'accumuler des doublons dans la médiathèque à chaque réimport).
+  const existingId = await client.fetch(
+    /* groq */ `*[_type == "sanity.imageAsset" && originalFilename == $name][0]._id`,
+    { name: `${filename}.jpg` },
+  );
+  if (existingId) {
+    assetIds.set(filename, existingId);
+    console.log(`  ↺ image "${filename}" déjà présente, réutilisée`);
+    return existingId;
+  }
+
   const path = join(IMAGES_DIR, `${filename}.jpg`);
   const asset = await client.assets.upload("image", readFileSync(path), {
     filename: `${filename}.jpg`,
@@ -75,6 +88,19 @@ function pt(...paragraphs) {
   return paragraphs.map((p) => block(p));
 }
 
+/** Liste à puces Portable Text (voir Activity.description → bandeau "Nos activités" de l'accueil). */
+function bulletList(...items) {
+  return items.map((text) => ({
+    _type: "block",
+    _key: randomUUID(),
+    style: "normal",
+    listItem: "bullet",
+    level: 1,
+    markDefs: [],
+    children: [{ _type: "span", _key: randomUUID(), text, marks: [] }],
+  }));
+}
+
 function ref(id) {
   return { _type: "reference", _ref: id };
 }
@@ -96,10 +122,17 @@ async function run() {
     slug: { current: "escalade" },
     shortDescription:
       "Découvrir l'escalade en falaise, du premier contact avec le rocher à l'autonomie.",
-    description: pt(
-      "L'escalade en falaise est le meilleur point d'entrée dans la grimpe en milieu naturel : elle permet d'apprendre les bases de la sécurité, de la gestuelle et de la lecture de voie dans un cadre encadré et progressif.",
-      "Du baudrier à la tête de cordée, chaque séance est adaptée au niveau et aux objectifs du groupe.",
-    ),
+    description: [
+      ...pt(
+        "L'escalade en falaise est le meilleur point d'entrée dans la grimpe en milieu naturel : elle permet d'apprendre les bases de la sécurité, de la gestuelle et de la lecture de voie dans un cadre encadré et progressif.",
+        "Du baudrier à la tête de cordée, chaque séance est adaptée au niveau et aux objectifs du groupe.",
+      ),
+      ...bulletList(
+        "Encadrement en petit groupe, du baudrier à la tête de cordée",
+        "Matériel technique fourni",
+        "Sites adaptés à tous les niveaux, du débutant au confirmé",
+      ),
+    ],
     minPrice: 35,
     coverImage: await image("activity-escalade-cover", "Falaise d'escalade en lumière du matin"),
     gallery: [
@@ -115,10 +148,17 @@ async function run() {
     slug: { current: "grande-voie-trad" },
     shortDescription:
       "Courses en plusieurs longueurs et pose de protections amovibles, pour grimper en autonomie sur le terrain d'aventure.",
-    description: pt(
-      "La grande voie et l'escalade traditionnelle demandent une autonomie technique et une gestion de cordée plus poussées : relais, pose de protections amovibles, lecture du terrain.",
-      "Ces sorties s'adressent aux grimpeurs souhaitant progresser vers plus d'engagement, à leur rythme et en toute sécurité.",
-    ),
+    description: [
+      ...pt(
+        "La grande voie et l'escalade traditionnelle demandent une autonomie technique et une gestion de cordée plus poussées : relais, pose de protections amovibles, lecture du terrain.",
+        "Ces sorties s'adressent aux grimpeurs souhaitant progresser vers plus d'engagement, à leur rythme et en toute sécurité.",
+      ),
+      ...bulletList(
+        "Progression vers l'autonomie sur le terrain d'aventure",
+        "Pose et retrait de protections amovibles",
+        "Courses choisies selon la météo et le niveau du groupe",
+      ),
+    ],
     minPrice: 90,
     coverImage: await image(
       "activity-grandevoie-cover",
@@ -135,9 +175,16 @@ async function run() {
     slug: { current: "via-ferrata" },
     shortDescription:
       "Parcours équipés en falaise, accessibles en famille comme entre sportifs confirmés.",
-    description: pt(
-      "La via ferrata permet de découvrir la verticalité sur des parcours équipés, avec un encadrement qui s'adapte au niveau de chacun — des familles aux amateurs de sensations.",
-    ),
+    description: [
+      ...pt(
+        "La via ferrata permet de découvrir la verticalité sur des parcours équipés, avec un encadrement qui s'adapte au niveau de chacun — des familles aux amateurs de sensations.",
+      ),
+      ...bulletList(
+        "Parcours accessibles dès 8 ans",
+        "Matériel fourni (baudrier, longe, casque)",
+        "Encadrement adapté aux familles comme aux sportifs confirmés",
+      ),
+    ],
     minPrice: 40,
     coverImage: await image("activity-viaferrata-cover", "Parcours de via ferrata en paroi"),
     gallery: [
@@ -154,7 +201,12 @@ async function run() {
       title: "Les petits chats — Initiation enfants",
       slug: "les-petits-chats",
       activity: "activity-escalade",
-      location: "Falaise-école locale",
+      locations: ["Falaise-école locale"],
+      difficulty: "beginner",
+      minGroupSize: 2,
+      maxGroupSize: 4,
+      minDurationDays: 1,
+      maxDurationDays: 1,
       minIndividualPrice: 35,
       shortDescription:
         "Une première séance ludique pour les 6-10 ans, en petit groupe, pour découvrir l'escalade en toute sécurité.",
@@ -166,7 +218,12 @@ async function run() {
       title: "Initiation falaise",
       slug: "initiation-falaise",
       activity: "activity-escalade",
-      location: "Falaises locales",
+      locations: ["Falaises locales"],
+      difficulty: "beginner",
+      minGroupSize: 2,
+      maxGroupSize: 6,
+      minDurationDays: 1,
+      maxDurationDays: 1,
       minIndividualPrice: 55,
       minGroupPrice: 45,
       shortDescription:
@@ -179,7 +236,12 @@ async function run() {
       title: "Stage découverte falaise",
       slug: "stage-decouverte-falaise",
       activity: "activity-escalade",
-      location: "Massif de la Chartreuse",
+      locations: ["Massif de la Chartreuse", "Presles"],
+      difficulty: "beginner",
+      minGroupSize: 2,
+      maxGroupSize: 6,
+      minDurationDays: 2,
+      maxDurationDays: 4,
       minIndividualPrice: 120,
       minGroupPrice: 100,
       shortDescription:
@@ -195,7 +257,12 @@ async function run() {
       title: "Stage perfectionnement falaise",
       slug: "stage-perfectionnement-falaise",
       activity: "activity-escalade",
-      location: "Massif de la Chartreuse",
+      locations: ["Massif de la Chartreuse"],
+      difficulty: "confirmed",
+      minGroupSize: 2,
+      maxGroupSize: 6,
+      minDurationDays: 2,
+      maxDurationDays: 4,
       minIndividualPrice: 140,
       minGroupPrice: 115,
       shortDescription:
@@ -210,7 +277,12 @@ async function run() {
       title: "Initiation grande voie",
       slug: "initiation-grande-voie",
       activity: "activity-grande-voie-trad",
-      location: "Vercors",
+      locations: ["Vercors"],
+      difficulty: "beginner",
+      minGroupSize: 1,
+      maxGroupSize: 3,
+      minDurationDays: 1,
+      maxDurationDays: 1,
       minIndividualPrice: 130,
       shortDescription:
         "Premiers pas en grande voie encadrée : relais, communication de cordée, gestion du matériel.",
@@ -221,7 +293,12 @@ async function run() {
       title: "Perfectionnement trad",
       slug: "perfectionnement-trad",
       activity: "activity-grande-voie-trad",
-      location: "Vercors",
+      locations: ["Vercors"],
+      difficulty: "confirmed",
+      minGroupSize: 1,
+      maxGroupSize: 3,
+      minDurationDays: 1,
+      maxDurationDays: 2,
       minIndividualPrice: 150,
       shortDescription:
         "Pose de protections amovibles et lecture du terrain d'aventure pour grimper en autonomie.",
@@ -232,7 +309,12 @@ async function run() {
       title: "Grande voie multi-longueurs",
       slug: "grande-voie-multi-longueurs",
       activity: "activity-grande-voie-trad",
-      location: "Écrins",
+      locations: ["Écrins"],
+      difficulty: "confirmed",
+      minGroupSize: 1,
+      maxGroupSize: 2,
+      minDurationDays: 1,
+      maxDurationDays: 1,
       minIndividualPrice: 180,
       shortDescription:
         "Une course en plusieurs longueurs encadrée, pour vivre une vraie journée d'engagement en montagne.",
@@ -243,7 +325,12 @@ async function run() {
       title: "Découverte via ferrata",
       slug: "decouverte-via-ferrata",
       activity: "activity-via-ferrata",
-      location: "Massif de la Chartreuse",
+      locations: ["Massif de la Chartreuse"],
+      difficulty: "beginner",
+      minGroupSize: 2,
+      maxGroupSize: 8,
+      minDurationDays: 1,
+      maxDurationDays: 1,
       minIndividualPrice: 45,
       minGroupPrice: 38,
       shortDescription:
@@ -255,7 +342,12 @@ async function run() {
       title: "Via ferrata en famille",
       slug: "via-ferrata-famille",
       activity: "activity-via-ferrata",
-      location: "Massif de la Chartreuse",
+      locations: ["Massif de la Chartreuse"],
+      difficulty: "beginner",
+      minGroupSize: 2,
+      maxGroupSize: 6,
+      minDurationDays: 1,
+      maxDurationDays: 1,
       minIndividualPrice: 40,
       shortDescription:
         "Un parcours adapté aux familles, pour partager une aventure verticale accessible dès 8 ans.",
@@ -266,7 +358,12 @@ async function run() {
       title: "Via ferrata sportive",
       slug: "via-ferrata-sportive",
       activity: "activity-via-ferrata",
-      location: "Vercors",
+      locations: ["Vercors"],
+      difficulty: "confirmed",
+      minGroupSize: 2,
+      maxGroupSize: 6,
+      minDurationDays: 1,
+      maxDurationDays: 1,
       minIndividualPrice: 60,
       shortDescription: "Un parcours engagé pour les amateurs de sensations et de grand vide.",
       image: "service-viaferrata-sportive",
@@ -280,7 +377,12 @@ async function run() {
       title: s.title,
       slug: { current: s.slug },
       activity: ref(s.activity),
-      location: s.location,
+      locations: s.locations,
+      difficulty: s.difficulty,
+      minGroupSize: s.minGroupSize,
+      maxGroupSize: s.maxGroupSize,
+      minDurationDays: s.minDurationDays,
+      maxDurationDays: s.maxDurationDays,
       minIndividualPrice: s.minIndividualPrice,
       ...(s.minGroupPrice && { minGroupPrice: s.minGroupPrice }),
       shortDescription: s.shortDescription,
@@ -523,20 +625,11 @@ async function run() {
     heroSubtitle:
       "Escalade, grande voie et via ferrata encadrées en petit groupe, du premier contact avec le rocher aux courses engagées.",
     heroImage: await image("home-hero", "Grimpeur en falaise au lever du jour"),
-    introduction: pt(
-      "Chaque sortie est pensée pour progresser à son rythme, dans un cadre sécurisé et en petit groupe — que ce soit pour une première découverte ou pour viser plus d'autonomie sur le terrain d'aventure.",
-    ),
-    featuredActivities: [
-      "activity-escalade",
-      "activity-grande-voie-trad",
-      "activity-via-ferrata",
-    ].map(ref),
     featuredServices: [
       "service-stage-decouverte-falaise",
       "service-initiation-grande-voie",
       "service-decouverte-via-ferrata",
     ].map(ref),
-    featuredSorties: ["sortie-presles-2026", "sortie-chartreuse-2026"].map(ref),
     ctaLabel: "Me contacter",
     ctaHref: "/contact",
   });

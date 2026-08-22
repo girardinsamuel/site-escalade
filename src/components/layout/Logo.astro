@@ -1,0 +1,32 @@
+---
+interface Props {
+  siteName: string;
+  /** "light" sur une photo (header transparent superposé au hero), "dark" sur fond clair. */
+  theme?: "light" | "dark";
+}
+
+const { siteName, theme = "dark" } = Astro.props;
+---
+
+<a href="/" class="flex items-center gap-2.5">
+  <span class="bg-ink flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
+    <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path
+        d="M9 22 L16 9 L23 22"
+        stroke="#FFFBF6"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <circle cx="16" cy="9" r="2.3" fill="#FF5A3C" />
+    </svg>
+  </span>
+  <span
+    class:list={[
+      "font-display text-lg font-medium tracking-tight",
+      theme === "light" ? "text-paper" : "text-ink",
+    ]}
+  >
+    {siteName}
+  </span>
+</a>

@@ -1,18 +1,34 @@
 ---
 import SortieCard from "@/components/sorties/SortieCard.astro";
+import SortiesCalendar from "@/components/react/SortiesCalendar";
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { urlFor } from "@/lib/sanity/image";
 import { getUpcomingSorties } from "@/lib/sanity/queries";
+import { getRemainingPlaces, isFull } from "@/lib/sortie";
 
 const sorties = await getUpcomingSorties();
+
+const calendarEvents = sorties.map((sortie) => ({
+  slug: sortie.slug,
+  title: sortie.title,
+  startDate: sortie.startDate,
+  endDate: sortie.endDate,
+  location: sortie.location,
+  difficulty: sortie.difficulty,
+  remainingPlaces: getRemainingPlaces(sortie),
+  full: isFull(sortie),
+  imageUrl: urlFor(sortie.coverImage).width(128).height(128).fit("crop").url(),
+  imageAlt: sortie.coverImage.alt,
+}));
 ---
 
 <BaseLayout
   title="Calendrier"
   description="Les prochaines sorties encadrées, dates, lieux et places disponibles."
 >
-  <Section tone="paper" class="pt-14 pb-10 lg:pt-20">
+  <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-6 sm:pb-6 lg:pb-6">
     <Container>
       <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">Calendrier</h1>
       <p class="text-ink-soft mt-4 max-w-xl text-lg">
@@ -21,26 +37,30 @@ const sorties = await getUpcomingSorties();
     </Container>
   </Section>
 
-  <Section tone="paper" class="pt-0">
+  <Section tone="paper" class="pt-0 sm:pt-0 lg:pt-0 pb-8 sm:pb-8 lg:pb-8">
     <Container>
+      <SortiesCalendar sorties={calendarEvents} client:visible />
+    </Container>
+  </Section>
+
+  <Section tone="dim" class="pt-0 sm:pt-0 lg:pt-0">
+    <Container>
+      <h2 class="font-display text-ink text-2xl sm:text-3xl">Sorties programmées</h2>
       {
         sorties.length > 0 ? (
-          <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {sorties.map((sortie) => (
-              <SortieCard sortie={sortie} />
+              <SortieCard sortie={sortie} id={`sortie-${sortie.slug}`} />
             ))}
           </div>
         ) : (
-          <div class="flex flex-col items-center gap-3 rounded-lg border border-dashed border-stone-300 py-20 text-center">
+          <div class="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-dashed border-stone-300 py-20 text-center">
             <p class="font-display text-ink text-xl">Aucune sortie programmée pour le moment</p>
             <p class="text-ink-soft max-w-md">
               Le calendrier est mis à jour régulièrement — revenez bientôt, ou contactez-moi pour
               organiser une sortie sur mesure.
             </p>
-            <a
-              href="/contact"
-              class="text-petrol-600 hover:text-petrol-700 mt-2 text-sm font-medium"
-            >
+            <a href="/contact" class="text-coral-600 hover:text-coral-700 mt-2 text-sm font-medium">
               Me contacter →
             </a>
           </div>

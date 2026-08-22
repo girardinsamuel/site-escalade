@@ -50,6 +50,7 @@ const sortieJsonLd = {
   description={sortie.shortDescription}
   seo={sortie.seo}
   image={sortie.coverImage}
+  heroHeader
 >
   <Fragment slot="head">
     <JsonLd data={sortieJsonLd} />
@@ -57,7 +58,7 @@ const sortieJsonLd = {
 
   <SortieHeader sortie={sortie} />
 
-  <Section tone="paper">
+  <Section tone="paper" class="pt-8 sm:pt-8 lg:pt-8">
     <Container class="grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
       <div class="space-y-12">
         {sortie.description && <PortableText value={sortie.description} class="prose prose-lg" />}

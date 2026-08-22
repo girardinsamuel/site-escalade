@@ -1,14 +1,17 @@
 ---
 import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
+import Logo from "@/components/layout/Logo.astro";
 import { NAV_LINKS } from "@/lib/nav";
 import type { SiteSettings } from "@/lib/sanity/types";
 
 interface Props {
   siteSettings: SiteSettings | null;
+  /** "light" quand le header flotte sur une photo de couverture, "dark" sinon. */
+  theme?: "light" | "dark";
 }
 
-const { siteSettings } = Astro.props;
+const { siteSettings, theme = "dark" } = Astro.props;
 const siteName = siteSettings?.siteName ?? "Moniteur d'escalade";
 const currentPath = new URL(Astro.request.url).pathname;
 
@@ -17,21 +20,29 @@ function isActive(href: string) {
 }
 ---
 
-<header class="bg-paper border-b border-stone-300/70">
-  <Container class="flex h-20 items-center justify-between">
-    <a href="/" class="font-display text-ink text-xl font-medium tracking-tight">
-      {siteName}
-    </a>
+<!--
+  Header transparent, sans fond propre : logo à gauche, îlot de navigation
+  arrondi (fond blanc) centré, CTA à droite. Positionné en absolu pour
+  flotter par-dessus la photo de couverture des pages qui en ont une — les
+  autres pages réservent l'espace nécessaire via leur padding-top (voir
+  BaseLayout.astro / .hero-scrim dans global.css pour la lisibilité photo).
+-->
+<header class="absolute inset-x-0 top-0 z-50">
+  <Container class="flex items-center justify-between gap-4 py-5">
+    <Logo siteName={siteName} theme={theme} />
 
-    <nav aria-label="Navigation principale" class="hidden items-center gap-8 md:flex">
+    <nav
+      aria-label="Navigation principale"
+      class="bg-paper/95 ring-black/5 hidden items-center gap-1 rounded-full p-1.5 shadow-lg ring-1 backdrop-blur-sm md:flex"
+    >
       {
         NAV_LINKS.map((link) => (
           <a
             href={link.href}
             aria-current={isActive(link.href) ? "page" : undefined}
             class:list={[
-              "hover:text-petrol-600 text-sm font-medium transition-colors",
-              isActive(link.href) ? "text-petrol-600" : "text-ink-soft",
+              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              isActive(link.href) ? "bg-ink text-paper" : "text-ink-soft hover:bg-paper-dim",
             ]}
           >
             {link.label}
@@ -47,7 +58,7 @@ function isActive(href: string) {
     <button
       id="nav-toggle"
       type="button"
-      class="flex h-10 w-10 items-center justify-center rounded-md md:hidden"
+      class="bg-paper text-ink ring-black/5 flex h-11 w-11 items-center justify-center rounded-full shadow-lg ring-1 md:hidden"
       aria-expanded="false"
       aria-controls="mobile-nav"
     >
@@ -55,8 +66,8 @@ function isActive(href: string) {
       <svg
         id="icon-open"
         xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
+        width="22"
+        height="22"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -68,8 +79,8 @@ function isActive(href: string) {
       <svg
         id="icon-close"
         xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
+        width="22"
+        height="22"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -82,32 +93,30 @@ function isActive(href: string) {
     </button>
   </Container>
 
-  <nav
-    id="mobile-nav"
-    aria-label="Navigation mobile"
-    class="hidden border-t border-stone-300/70 md:hidden"
-  >
-    <Container class="flex flex-col gap-1 py-4">
-      {
-        NAV_LINKS.map((link) => (
-          <a
-            href={link.href}
-            aria-current={isActive(link.href) ? "page" : undefined}
-            class:list={[
-              "rounded-md px-3 py-3 text-base font-medium",
-              isActive(link.href) ? "text-petrol-600" : "text-ink-soft hover:bg-paper-dim",
-            ]}
-          >
-            {link.label}
-          </a>
-        ))
-      }
-      <a
-        href="/contact"
-        class="bg-ink text-paper mt-2 rounded-md px-3 py-3 text-center text-base font-medium"
-      >
-        Me contacter
-      </a>
+  <nav id="mobile-nav" aria-label="Navigation mobile" class="hidden md:hidden">
+    <Container class="pb-4">
+      <div class="bg-paper ring-black/5 flex flex-col gap-1 rounded-3xl p-3 shadow-lg ring-1">
+        {
+          NAV_LINKS.map((link) => (
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              class:list={[
+                "rounded-2xl px-4 py-3 text-base font-medium",
+                isActive(link.href) ? "bg-ink text-paper" : "text-ink-soft hover:bg-paper-dim",
+              ]}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+        <a
+          href="/contact"
+          class="bg-coral-500 text-paper mt-1 rounded-2xl px-4 py-3 text-center text-base font-semibold"
+        >
+          Me contacter
+        </a>
+      </div>
     </Container>
   </nav>
 </header>

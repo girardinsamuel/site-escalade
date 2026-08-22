@@ -11,8 +11,8 @@ interface Props {
 const { activity } = Astro.props;
 ---
 
-<section class="relative">
-  <div class="aspect-[4/5] w-full sm:aspect-[16/9] lg:aspect-[21/9]">
+<section class="bg-ink relative overflow-hidden">
+  <div class="absolute inset-0">
     <SanityImage
       image={activity.coverImage}
       maxWidth={2000}
@@ -21,18 +21,16 @@ const { activity } = Astro.props;
       class="h-full w-full object-cover"
     />
   </div>
-  <div class="from-ink/70 via-ink/10 absolute inset-0 bg-gradient-to-t to-transparent"></div>
-  <div class="absolute inset-x-0 bottom-0">
-    <Container class="pb-10 sm:pb-14 lg:pb-16">
-      <h1 class="font-display text-paper max-w-3xl text-4xl font-medium sm:text-5xl">
-        {activity.title}
-      </h1>
-      <p class="text-paper/90 mt-3 max-w-xl text-lg">{activity.shortDescription}</p>
-      {
-        activity.minPrice !== undefined && (
-          <p class="text-paper/90 mt-4 text-sm font-medium">{formatPriceFrom(activity.minPrice)}</p>
-        )
-      }
-    </Container>
-  </div>
+  <div class="hero-scrim absolute inset-0"></div>
+  <Container class="relative z-10 flex min-h-[26rem] flex-col justify-end pt-32 pb-10 sm:min-h-[22rem] sm:pb-14 lg:min-h-[26rem] lg:pb-16">
+    <h1 class="font-display text-paper max-w-3xl text-4xl font-medium sm:text-5xl">
+      {activity.title}
+    </h1>
+    <p class="text-paper/90 mt-3 max-w-xl text-lg">{activity.shortDescription}</p>
+    {
+      activity.minPrice !== undefined && (
+        <p class="text-paper/90 mt-4 text-sm font-medium">{formatPriceFrom(activity.minPrice)}</p>
+      )
+    }
+  </Container>
 </section>

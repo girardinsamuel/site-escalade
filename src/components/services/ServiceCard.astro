@@ -1,7 +1,9 @@
 ---
 import Badge from "@/components/ui/Badge.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
-import { formatPriceFrom } from "@/lib/format";
+import ServiceIcon from "@/components/services/ServiceIcon.astro";
+import { formatDuration, formatGroupSize, formatPriceFrom } from "@/lib/format";
+import { DIFFICULTY_LABELS } from "@/lib/sortie";
 import type { ServiceSummary } from "@/lib/sanity/types";
 
 interface Props {
@@ -10,27 +12,60 @@ interface Props {
 
 const { service } = Astro.props;
 const price = service.minIndividualPrice ?? service.minGroupPrice;
+const groupLabel = formatGroupSize(service.minGroupSize, service.maxGroupSize);
+const durationLabel = formatDuration(service.minDurationDays, service.maxDurationDays);
 ---
 
-<a href={`/prestations/${service.slug}`} class="group block">
-  <div class="bg-paper-dim aspect-[3/2] overflow-hidden rounded-md">
+<!-- Carte pleine largeur : pensée pour comparer plusieurs prestations d'une même activité d'un coup d'œil (lieux, niveau, effectif, durée, prix). -->
+<a
+  href={`/prestations/${service.slug}`}
+  class="group bg-paper shadow-[var(--shadow-card)] ring-stone-100 flex flex-col overflow-hidden rounded-3xl ring-1 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:flex-row"
+>
+  <div class="bg-paper-dim relative aspect-[4/3] overflow-hidden sm:aspect-auto sm:w-64 sm:shrink-0">
     <SanityImage
       image={service.coverImage}
-      aspectRatio={3 / 2}
-      maxWidth={800}
-      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      aspectRatio={4 / 3}
+      maxWidth={600}
+      sizes="(min-width: 640px) 256px, 100vw"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
     />
   </div>
-  <Badge tone="petrol" class="mt-4">{service.activity.title}</Badge>
-  <h3 class="font-display text-ink mt-2 text-xl">{service.title}</h3>
-  <p class="text-ink-soft mt-1 text-sm">{service.shortDescription}</p>
-  <div class="mt-2 flex items-center justify-between text-sm">
-    {service.location && <span class="text-stone-500">{service.location}</span>}
-    {
-      price !== undefined && (
-        <span class="text-petrol-600 font-medium">{formatPriceFrom(price)}</span>
-      )
-    }
+
+  <div class="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
+    <div>
+      <Badge tone="coral">{service.activity.title}</Badge>
+      <h3 class="font-display text-ink mt-2 text-xl">{service.title}</h3>
+      <p class="text-ink-soft mt-1 line-clamp-2 text-sm">{service.shortDescription}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-stone-100 pt-4 text-sm">
+      {service.locations && service.locations.length > 0 && (
+        <span class="text-ink-soft flex items-center gap-1.5">
+          <ServiceIcon name="location" class="text-coral-500 h-4 w-4" />
+          {service.locations.join(", ")}
+        </span>
+      )}
+      {service.difficulty && (
+        <span class="text-ink-soft flex items-center gap-1.5">
+          <ServiceIcon name="level" class="text-coral-500 h-4 w-4" />
+          {DIFFICULTY_LABELS[service.difficulty]}
+        </span>
+      )}
+      {groupLabel && (
+        <span class="text-ink-soft flex items-center gap-1.5">
+          <ServiceIcon name="group" class="text-coral-500 h-4 w-4" />
+          {groupLabel}
+        </span>
+      )}
+      {durationLabel && (
+        <span class="text-ink-soft flex items-center gap-1.5">
+          <ServiceIcon name="duration" class="text-coral-500 h-4 w-4" />
+          {durationLabel}
+        </span>
+      )}
+      {price !== undefined && (
+        <span class="text-coral-600 sm:ml-auto font-semibold">{formatPriceFrom(price)}</span>
+      )}
+    </div>
   </div>
 </a>

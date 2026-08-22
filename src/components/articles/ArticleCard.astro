@@ -10,17 +10,22 @@ interface Props {
 const { article } = Astro.props;
 ---
 
-<a href={`/aventures/article/${article.slug}`} class="group block">
-  <div class="bg-paper-dim aspect-[3/2] overflow-hidden rounded-md">
+<a
+  href={`/aventures/article/${article.slug}`}
+  class="group block overflow-hidden rounded-3xl bg-paper shadow-[var(--shadow-card)] ring-1 ring-stone-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+>
+  <div class="aspect-[4/3] overflow-hidden bg-paper-dim">
     <SanityImage
       image={article.coverImage}
-      aspectRatio={3 / 2}
-      maxWidth={800}
-      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      aspectRatio={4 / 3}
+      maxWidth={600}
+      sizes="(min-width: 1280px) 22vw, (min-width: 640px) 40vw, 90vw"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
     />
   </div>
-  <p class="mt-4 text-sm text-stone-500">{formatDate(article.publishedAt)}</p>
-  <h3 class="font-display text-ink mt-1 text-xl">{article.title}</h3>
-  <p class="text-ink-soft mt-1 text-sm">{article.excerpt}</p>
+  <div class="p-4">
+    <p class="text-sm text-stone-500">{formatDate(article.publishedAt)}</p>
+    <h3 class="font-display text-ink mt-1 text-lg leading-snug">{article.title}</h3>
+    <p class="text-ink-soft mt-1 line-clamp-2 text-sm">{article.excerpt}</p>
+  </div>
 </a>

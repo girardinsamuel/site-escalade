@@ -1,0 +1,44 @@
+---
+/** Petits pictos du comparatif de prestations (lieu, niveau, effectif, durée). */
+interface Props {
+  name: "location" | "level" | "group" | "duration";
+  class?: string;
+}
+
+const { name, class: className = "h-4 w-4" } = Astro.props;
+
+const common = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": "1.75",
+  "stroke-linecap": "round" as const,
+  "stroke-linejoin": "round" as const,
+  "aria-hidden": true,
+};
+---
+
+{
+  name === "location" ? (
+    <svg {...common} class={className}>
+      <path d="M12 21c-4-4.2-7-7.8-7-11.5a7 7 0 1 1 14 0C19 13.2 16 16.8 12 21z" />
+      <circle cx="12" cy="9.5" r="2.2" />
+    </svg>
+  ) : name === "level" ? (
+    <svg {...common} class={className}>
+      <path d="M6 18v-3M12 18V11M18 18V7" />
+    </svg>
+  ) : name === "group" ? (
+    <svg {...common} class={className}>
+      <circle cx="8.5" cy="9" r="2.5" />
+      <circle cx="16" cy="9.5" r="2" />
+      <path d="M3.5 19c0-3 2.2-5 5-5s5 2 5 5" />
+      <path d="M13 14.3c1.8.4 3 2 3 4.7" />
+    </svg>
+  ) : (
+    <svg {...common} class={className}>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 8v4l3 2" />
+    </svg>
+  )
+}

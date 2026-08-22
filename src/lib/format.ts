@@ -64,3 +64,18 @@ export function formatDateRange(startIso: string, endIso?: string): string {
 
   return `${formatDate(startIso)} → ${formatDate(endIso)}`;
 }
+
+/** (2, 4) → "2-4 pers." · (4, 4) → "4 pers." · (4, undefined) → "4 pers." */
+export function formatGroupSize(min?: number, max?: number): string | null {
+  if (min === undefined && max === undefined) return null;
+  if (min !== undefined && max !== undefined && min !== max) return `${min}-${max} pers.`;
+  return `${min ?? max} pers.`;
+}
+
+/** (2, 4) → "2J-4J" · (1, 1) → "1 jour" · (3, undefined) → "3J" */
+export function formatDuration(minDays?: number, maxDays?: number): string | null {
+  if (minDays === undefined && maxDays === undefined) return null;
+  if (minDays !== undefined && maxDays !== undefined && minDays !== maxDays) return `${minDays}J-${maxDays}J`;
+  const days = minDays ?? maxDays;
+  return days === 1 ? "1 jour" : `${days}J`;
+}

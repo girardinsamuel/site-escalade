@@ -26,10 +26,11 @@ if (!service) {
   description={service.shortDescription}
   seo={service.seo}
   image={service.coverImage}
+  heroHeader
 >
   <ServiceHeader service={service} />
 
-  <Section tone="paper">
+  <Section tone="paper" class="pt-8 sm:pt-8 lg:pt-8">
     <Container class="grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
       <div class="space-y-12">
         {service.description && <PortableText value={service.description} class="prose prose-lg" />}

@@ -28,12 +28,13 @@ const services = await getServicesByActivity(activity._id);
   description={activity.shortDescription}
   seo={activity.seo}
   image={activity.coverImage}
+  heroHeader
 >
   <ActivityHeader activity={activity} />
 
   {
     activity.description && (
-      <Section tone="paper">
+      <Section tone="paper" class="pt-8 sm:pt-8 lg:pt-8">
         <Container class="max-w-3xl">
           <PortableText value={activity.description} class="prose prose-lg" />
         </Container>

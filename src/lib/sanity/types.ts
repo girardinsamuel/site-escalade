@@ -53,7 +53,12 @@ export interface ServiceSummary {
   title: string;
   slug: string;
   shortDescription: string;
-  location?: string;
+  locations: string[];
+  difficulty: Difficulty;
+  minGroupSize?: number;
+  maxGroupSize?: number;
+  minDurationDays?: number;
+  maxDurationDays?: number;
   minIndividualPrice?: number;
   minGroupPrice?: number;
   coverImage: SanityImage;
@@ -109,10 +114,7 @@ export interface Home {
   heroTitle: string;
   heroSubtitle?: string;
   heroImage: SanityImage;
-  introduction?: PortableTextBlock[];
-  featuredActivities: ActivitySummary[];
   featuredServices: ServiceSummary[];
-  featuredSorties: SortieSummary[];
   ctaLabel?: string;
   ctaHref?: string;
   seo?: Seo;

@@ -4,19 +4,27 @@ import { defineField, defineType } from "sanity";
 /**
  * Une Service représente une prestation commerciale rattachée à une
  * Activity (ex. "Stage découverte falaise" pour l'activité "Escalade").
- * Les différentes durées possibles (2, 3, 4 jours...) se décrivent dans le
- * planning, sans créer un document par durée.
+ * Les différentes durées possibles (2, 3, 4 jours...) se décrivent à la
+ * fois de façon structurée (pour l'affichage en carte comparative — voir
+ * groupe "Comparatif") et en texte libre dans le planning, sans créer un
+ * document par durée.
  */
 export default defineType({
   name: "service",
   title: "Prestation",
   type: "document",
   icon: BasketIcon,
+  groups: [
+    { name: "content", title: "Contenu", default: true },
+    { name: "comparatif", title: "Comparatif (pictos)" },
+    { name: "seo", title: "SEO" },
+  ],
   fields: [
     defineField({
       name: "title",
       title: "Titre",
       type: "string",
+      group: "content",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -25,6 +33,7 @@ export default defineType({
       type: "slug",
       description: "Utilisé dans l'adresse /prestations/... — généré à partir du titre.",
       options: { source: "title", maxLength: 96 },
+      group: "content",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -33,6 +42,7 @@ export default defineType({
       description: "L'activité à laquelle cette prestation est rattachée.",
       type: "reference",
       to: [{ type: "activity" }],
+      group: "content",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -41,6 +51,7 @@ export default defineType({
       description: "Résumé affiché dans les listes et les cartes (1 à 2 phrases).",
       type: "text",
       rows: 2,
+      group: "content",
       validation: (rule) => rule.required().max(220),
     }),
     defineField({
@@ -48,39 +59,21 @@ export default defineType({
       title: "Description complète",
       type: "array",
       of: [{ type: "block" }],
-    }),
-    defineField({
-      name: "location",
-      title: "Lieu",
-      description: 'Ex. "Falaise de Presles", "Massif de la Chartreuse"...',
-      type: "string",
-    }),
-    defineField({
-      name: "minIndividualPrice",
-      title: "Prix individuel à partir de (€)",
-      description: "Nombre uniquement, sans le symbole € — le site l'ajoute automatiquement.",
-      type: "number",
-      validation: (rule) => rule.min(0),
-    }),
-    defineField({
-      name: "minGroupPrice",
-      title: "Prix groupe à partir de (€)",
-      description: "Prix par personne pour un groupe, si différent du tarif individuel.",
-      type: "number",
-      validation: (rule) => rule.min(0),
+      group: "content",
     }),
     defineField({
       name: "planning",
-      title: "Déroulé / durées proposées",
-      description:
-        "Décrivez ici le déroulé et les différentes durées possibles (ex. 2, 3 ou 4 jours) sans créer une prestation par durée.",
+      title: "Déroulé (texte libre)",
+      description: "Décrivez ici le déroulé jour par jour. Les durées proposées se renseignent ci-dessous, dans l'onglet Comparatif.",
       type: "array",
       of: [{ type: "block" }],
+      group: "content",
     }),
     defineField({
       name: "coverImage",
       title: "Image de couverture",
       type: "imageWithAlt",
+      group: "content",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -88,11 +81,98 @@ export default defineType({
       title: "Galerie photo",
       type: "array",
       of: [{ type: "imageWithAlt" }],
+      group: "content",
     }),
+
+    // ---- Comparatif : champs structurés affichés sous forme de pictos sur
+    // la carte pleine largeur (lieux, niveau, effectif, prix, durée).
+    defineField({
+      name: "locations",
+      title: "Lieux possibles",
+      description: "Un ou plusieurs lieux où cette prestation peut se dérouler (ex. \"Presles\", \"Chartreuse\").",
+      type: "array",
+      of: [{ type: "string" }],
+      group: "comparatif",
+      validation: (rule) => rule.required().min(1),
+    }),
+    defineField({
+      name: "difficulty",
+      title: "Niveau",
+      type: "string",
+      group: "comparatif",
+      options: {
+        list: [
+          { title: "Débutant", value: "beginner" },
+          { title: "Confirmé", value: "confirmed" },
+        ],
+        layout: "radio",
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "minGroupSize",
+      title: "Effectif minimum",
+      description: "Nombre minimum de personnes.",
+      type: "number",
+      group: "comparatif",
+      validation: (rule) => rule.min(1).integer(),
+    }),
+    defineField({
+      name: "maxGroupSize",
+      title: "Effectif maximum",
+      description: "Nombre maximum de personnes.",
+      type: "number",
+      group: "comparatif",
+      validation: (rule) =>
+        rule
+          .min(1)
+          .integer()
+          .min(rule.valueOfField("minGroupSize"))
+          .warning("L'effectif maximum devrait être supérieur ou égal à l'effectif minimum."),
+    }),
+    defineField({
+      name: "minDurationDays",
+      title: "Durée minimum (jours)",
+      description: "1 pour une prestation à la journée.",
+      type: "number",
+      group: "comparatif",
+      validation: (rule) => rule.min(1).integer(),
+    }),
+    defineField({
+      name: "maxDurationDays",
+      title: "Durée maximum (jours)",
+      description: "Laisser identique à la durée minimum si la prestation a une durée fixe.",
+      type: "number",
+      group: "comparatif",
+      validation: (rule) =>
+        rule
+          .min(1)
+          .integer()
+          .min(rule.valueOfField("minDurationDays"))
+          .warning("La durée maximum devrait être supérieure ou égale à la durée minimum."),
+    }),
+    defineField({
+      name: "minIndividualPrice",
+      title: "Prix individuel à partir de (€)",
+      description: "Nombre uniquement, sans le symbole € — le site l'ajoute automatiquement.",
+      type: "number",
+      group: "comparatif",
+      validation: (rule) => rule.min(0),
+    }),
+    defineField({
+      name: "minGroupPrice",
+      title: "Prix groupe à partir de (€)",
+      description: "Prix par personne pour un groupe, si différent du tarif individuel.",
+      type: "number",
+      group: "comparatif",
+      validation: (rule) => rule.min(0),
+    }),
+
     defineField({
       name: "seo",
       title: "Référencement (SEO)",
       type: "seo",
+      group: "seo",
     }),
   ],
   preview: {

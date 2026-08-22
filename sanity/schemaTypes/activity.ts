@@ -37,7 +37,8 @@ export default defineType({
     defineField({
       name: "description",
       title: "Description complète",
-      description: "Texte affiché sur la page de l'activité.",
+      description:
+        "Texte affiché sur la page de l'activité. Si rédigé sous forme de liste à puces, cette liste est aussi reprise (avec des coches) dans la section \"Nos activités\" de l'accueil.",
       type: "array",
       of: [{ type: "block" }],
     }),

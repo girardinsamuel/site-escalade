@@ -1,16 +1,30 @@
 ---
-import ActivityCard from "@/components/activities/ActivityCard.astro";
+import ActivityBand from "@/components/activities/ActivityBand.astro";
+import ActivityChip from "@/components/activities/ActivityChip.astro";
 import ServiceCard from "@/components/services/ServiceCard.astro";
-import SortieCard from "@/components/sorties/SortieCard.astro";
-import PortableText from "@/components/portabletext/PortableText.astro";
+import SortieCardWide from "@/components/sorties/SortieCardWide.astro";
 import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getHome } from "@/lib/sanity/queries";
+import {
+  getActivities,
+  getActivitiesWithDescription,
+  getHome,
+  getServices,
+  getUpcomingSorties,
+} from "@/lib/sanity/queries";
 
-const home = await getHome();
+const [home, activities, activitiesWithDescription, services, upcomingSorties] = await Promise.all([
+  getHome(),
+  getActivities(),
+  getActivitiesWithDescription(),
+  getServices(),
+  getUpcomingSorties(),
+]);
+
+const nextSorties = upcomingSorties.slice(0, 3);
 ---
 
 <BaseLayout
@@ -18,12 +32,13 @@ const home = await getHome();
   description={home?.heroSubtitle}
   seo={home?.seo}
   image={home?.heroImage}
+  heroHeader={Boolean(home)}
 >
   {
     home ? (
       <>
-        <section class="relative">
-          <div class="aspect-[4/5] w-full sm:aspect-[16/9] lg:aspect-[21/9]">
+        <section class="bg-ink relative overflow-hidden">
+          <div class="absolute inset-0">
             <SanityImage
               image={home.heroImage}
               maxWidth={2000}
@@ -32,42 +47,39 @@ const home = await getHome();
               class="h-full w-full object-cover"
             />
           </div>
-          <div class="from-ink/70 via-ink/10 absolute inset-0 bg-gradient-to-t to-transparent" />
-          <div class="absolute inset-x-0 bottom-0">
-            <Container class="pb-10 sm:pb-14 lg:pb-20">
-              <h1 class="font-display text-paper max-w-3xl text-4xl font-medium sm:text-5xl lg:text-6xl">
-                {home.heroTitle}
-              </h1>
-              {home.heroSubtitle && (
-                <p class="text-paper/90 mt-4 max-w-xl text-lg">{home.heroSubtitle}</p>
-              )}
-            </Container>
-          </div>
+          <div class="hero-scrim absolute inset-0" />
+          <Container class="relative z-10 flex min-h-[34rem] flex-col justify-end pt-32 pb-10 sm:min-h-[30rem] sm:pb-14 lg:min-h-[36rem] lg:pb-20">
+            <h1 class="font-display text-paper max-w-2xl text-3xl font-medium sm:text-4xl lg:text-5xl">
+              {home.heroTitle}
+            </h1>
+            {home.heroSubtitle && (
+              <p class="text-paper/90 mt-4 max-w-xl text-lg">{home.heroSubtitle}</p>
+            )}
+            {activities.length > 0 && (
+              <div class="-mx-5 mt-6 flex gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+                {activities.map((activity) => (
+                  <ActivityChip activity={activity} />
+                ))}
+              </div>
+            )}
+          </Container>
         </section>
 
-        {home.introduction && (
+        {nextSorties.length > 0 && (
           <Section tone="paper">
-            <Container class="max-w-3xl">
-              <PortableText value={home.introduction} class="prose prose-lg" />
-            </Container>
-          </Section>
-        )}
-
-        {home.featuredActivities?.length > 0 && (
-          <Section tone="dim">
             <Container>
               <div class="flex items-end justify-between gap-4">
-                <h2 class="font-display text-ink text-2xl sm:text-3xl">Les activités</h2>
+                <h2 class="font-display text-ink text-2xl sm:text-3xl">Prochaines sorties</h2>
                 <a
-                  href="/activites"
-                  class="text-petrol-600 hover:text-petrol-700 text-sm font-medium"
+                  href="/calendrier"
+                  class="text-coral-600 hover:text-coral-700 text-sm font-medium"
                 >
-                  Toutes les activités →
+                  Voir le calendrier →
                 </a>
               </div>
-              <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-                {home.featuredActivities.map((activity) => (
-                  <ActivityCard activity={activity} />
+              <div class="mt-8 flex flex-col gap-4">
+                {nextSorties.map((sortie) => (
+                  <SortieCardWide sortie={sortie} />
                 ))}
               </div>
             </Container>
@@ -75,35 +87,14 @@ const home = await getHome();
         )}
 
         {home.featuredServices?.length > 0 && (
-          <Section tone="paper">
-            <Container>
-              <div class="flex items-end justify-between gap-4">
-                <h2 class="font-display text-ink text-2xl sm:text-3xl">Prestations à découvrir</h2>
-              </div>
-              <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-                {home.featuredServices.map((service) => (
-                  <ServiceCard service={service} />
-                ))}
-              </div>
-            </Container>
-          </Section>
-        )}
-
-        {home.featuredSorties?.length > 0 && (
           <Section tone="dim">
             <Container>
               <div class="flex items-end justify-between gap-4">
-                <h2 class="font-display text-ink text-2xl sm:text-3xl">Sorties à ne pas manquer</h2>
-                <a
-                  href="/calendrier"
-                  class="text-petrol-600 hover:text-petrol-700 text-sm font-medium"
-                >
-                  Voir le calendrier →
-                </a>
+                <h2 class="font-display text-ink text-2xl sm:text-3xl">Activités à découvrir</h2>
               </div>
-              <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-                {home.featuredSorties.map((sortie) => (
-                  <SortieCard sortie={sortie} />
+              <div class="mt-8 flex flex-col gap-4">
+                {home.featuredServices.map((service) => (
+                  <ServiceCard service={service} />
                 ))}
               </div>
             </Container>
@@ -115,15 +106,28 @@ const home = await getHome();
             <h2 class="font-display text-paper max-w-xl text-2xl sm:text-3xl">
               Envie de grimper ensemble&nbsp;? Parlons de votre projet.
             </h2>
-            <Button
-              href={home.ctaHref ?? "/contact"}
-              variant="secondary"
-              class="!border-paper/40 !text-paper hover:!border-paper"
-            >
+            <Button href={home.ctaHref ?? "/contact"} variant="primary">
               {home.ctaLabel ?? "Me contacter"}
             </Button>
           </Container>
         </Section>
+
+        {activitiesWithDescription.length > 0 && (
+          <Section tone="paper">
+            <Container>
+              <h2 class="font-display text-ink text-2xl sm:text-3xl">Nos activités</h2>
+              <div class="mt-10 flex flex-col gap-16 lg:gap-20">
+                {activitiesWithDescription.map((activity, index) => (
+                  <ActivityBand
+                    activity={activity}
+                    services={services.filter((service) => service.activity._id === activity._id)}
+                    reverse={index % 2 === 1}
+                  />
+                ))}
+              </div>
+            </Container>
+          </Section>
+        )}
       </>
     ) : (
       <Section tone="paper" class="min-h-[60vh]">

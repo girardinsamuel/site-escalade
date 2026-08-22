@@ -53,7 +53,12 @@ const serviceSummaryFragment = /* groq */ `{
   title,
   "slug": slug.current,
   shortDescription,
-  location,
+  locations,
+  difficulty,
+  minGroupSize,
+  maxGroupSize,
+  minDurationDays,
+  maxDurationDays,
   minIndividualPrice,
   minGroupPrice,
   coverImage ${imageFragment},
@@ -106,10 +111,7 @@ export async function getHome(): Promise<Home | null> {
       heroTitle,
       heroSubtitle,
       heroImage ${imageFragment},
-      introduction,
-      "featuredActivities": featuredActivities[]->${activitySummaryFragment},
       "featuredServices": featuredServices[]->${serviceSummaryFragment},
-      "featuredSorties": featuredSorties[]->${sortieSummaryFragment},
       ctaLabel,
       ctaHref,
       seo ${seoFragment}
@@ -133,6 +135,22 @@ export async function getAbout(): Promise<About | null> {
 export async function getActivities(): Promise<ActivitySummary[]> {
   return sanityClient.fetch(
     /* groq */ `*[_type == "activity"] | order(order asc)${activitySummaryFragment}`,
+  );
+}
+
+/** Comme getActivities(), avec la description complète — pour le bandeau "Nos activités" de l'accueil. */
+export async function getActivitiesWithDescription(): Promise<Activity[]> {
+  return sanityClient.fetch(
+    /* groq */ `*[_type == "activity"] | order(order asc){
+      _id,
+      title,
+      "slug": slug.current,
+      shortDescription,
+      description,
+      minPrice,
+      coverImage ${imageFragment},
+      order
+    }`,
   );
 }
 
@@ -189,7 +207,12 @@ export async function getServiceBySlug(slug: string): Promise<Service | null> {
       "slug": slug.current,
       shortDescription,
       description,
-      location,
+      locations,
+      difficulty,
+      minGroupSize,
+      maxGroupSize,
+      minDurationDays,
+      maxDurationDays,
       minIndividualPrice,
       minGroupPrice,
       planning,

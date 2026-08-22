@@ -14,9 +14,9 @@ const year = new Date().getFullYear();
 <footer class="bg-paper-dim border-t border-stone-300/70">
   <Container class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-20">
     <div>
-      <p class="font-display text-ink text-lg font-medium">
+      <a href="/" class="font-display text-ink hover:text-coral-600 text-lg font-medium transition-colors">
         {siteSettings?.siteName ?? "Moniteur d'escalade"}
-      </p>
+      </a>
       {
         siteSettings?.address && (
           <p class="text-ink-soft mt-3 text-sm whitespace-pre-line">{siteSettings.address}</p>
@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
         {
           siteSettings?.email && (
             <li>
-              <a href={`mailto:${siteSettings.email}`} class="hover:text-petrol-600">
+              <a href={`mailto:${siteSettings.email}`} class="hover:text-coral-600">
                 {siteSettings.email}
               </a>
             </li>
@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
             <li>
               <a
                 href={`tel:${siteSettings.phone.replace(/\s+/g, "")}`}
-                class="hover:text-petrol-600"
+                class="hover:text-coral-600"
               >
                 {siteSettings.phone}
               </a>
@@ -55,7 +55,7 @@ const year = new Date().getFullYear();
                 href={siteSettings.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-petrol-600"
+                class="hover:text-coral-600"
               >
                 Instagram
               </a>
@@ -71,7 +71,7 @@ const year = new Date().getFullYear();
         {
           NAV_LINKS.map((link) => (
             <li>
-              <a href={link.href} class="hover:text-petrol-600">
+              <a href={link.href} class="hover:text-coral-600">
                 {link.label}
               </a>
             </li>
@@ -83,9 +83,9 @@ const year = new Date().getFullYear();
     <div>
       <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Informations</h2>
       <ul class="text-ink-soft mt-3 space-y-2 text-sm">
-        <li><a href="/mentions-legales" class="hover:text-petrol-600">Mentions légales</a></li>
+        <li><a href="/mentions-legales" class="hover:text-coral-600">Mentions légales</a></li>
         <li>
-          <a href="/politique-de-confidentialite" class="hover:text-petrol-600"
+          <a href="/politique-de-confidentialite" class="hover:text-coral-600"
             >Politique de confidentialité</a>
         </li>
       </ul>

@@ -12,9 +12,11 @@ interface Props {
   description?: string;
   seo?: Seo;
   image?: SanityImage;
+  /** true sur les pages dont la première section est une photo plein cadre (header flottant en clair). */
+  heroHeader?: boolean;
 }
 
-const { title, description, seo, image } = Astro.props;
+const { title, description, seo, image, heroHeader = false } = Astro.props;
 
 const siteSettings = await getSiteSettings();
 
@@ -79,7 +81,7 @@ const organizationJsonLd = {
       Aller au contenu principal
     </a>
 
-    <Header siteSettings={siteSettings} />
+    <Header siteSettings={siteSettings} theme={heroHeader ? "light" : "dark"} />
 
     <main id="main-content" class="flex-1">
       <slot />

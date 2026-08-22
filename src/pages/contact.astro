@@ -12,7 +12,7 @@ const initialStatus = Astro.url.searchParams.get("status");
   title="Contact"
   description="Une question, un projet de sortie ou de stage ? Écrivez-moi."
 >
-  <Section tone="paper" class="pt-14 pb-10 lg:pt-20">
+  <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-8 sm:pb-8 lg:pb-8">
     <Container>
       <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">Contact</h1>
       <p class="text-ink-soft mt-4 max-w-xl text-lg">
@@ -22,7 +22,7 @@ const initialStatus = Astro.url.searchParams.get("status");
     </Container>
   </Section>
 
-  <Section tone="paper" class="pt-0">
+  <Section tone="paper" class="pt-0 sm:pt-0 lg:pt-0">
     <Container class="grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
       <div>
         <div
@@ -30,8 +30,8 @@ const initialStatus = Astro.url.searchParams.get("status");
           role="status"
           class:list={[
             "mb-6 rounded-md border px-4 py-3 text-sm",
-            initialStatus === "success" && "border-petrol-500/30 bg-petrol-50 text-petrol-700",
-            initialStatus === "error" && "border-clay-500/30 bg-clay-100 text-clay-600",
+            initialStatus === "success" && "border-teal-500/30 bg-teal-100 text-teal-600",
+            initialStatus === "error" && "border-coral-500/30 bg-coral-50 text-coral-600",
             !initialStatus && "hidden",
           ]}
         >
@@ -58,9 +58,9 @@ const initialStatus = Astro.url.searchParams.get("status");
                 required
                 autocomplete="name"
                 aria-describedby="name-error"
-                class="bg-paper text-ink focus:border-petrol-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+                class="bg-paper text-ink focus:border-coral-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
               />
-              <p id="name-error" class="text-clay-600 mt-1.5 text-sm empty:hidden"></p>
+              <p id="name-error" class="text-coral-600 mt-1.5 text-sm empty:hidden"></p>
             </div>
 
             <div>
@@ -74,9 +74,9 @@ const initialStatus = Astro.url.searchParams.get("status");
                 required
                 autocomplete="email"
                 aria-describedby="email-error"
-                class="bg-paper text-ink focus:border-petrol-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+                class="bg-paper text-ink focus:border-coral-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
               />
-              <p id="email-error" class="text-clay-600 mt-1.5 text-sm empty:hidden"></p>
+              <p id="email-error" class="text-coral-600 mt-1.5 text-sm empty:hidden"></p>
             </div>
           </div>
 
@@ -90,9 +90,9 @@ const initialStatus = Astro.url.searchParams.get("status");
               type="tel"
               autocomplete="tel"
               aria-describedby="phone-error"
-              class="bg-paper text-ink focus:border-petrol-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+              class="bg-paper text-ink focus:border-coral-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
             />
-            <p id="phone-error" class="text-clay-600 mt-1.5 text-sm empty:hidden"></p>
+            <p id="phone-error" class="text-coral-600 mt-1.5 text-sm empty:hidden"></p>
           </div>
 
           <div>
@@ -106,9 +106,9 @@ const initialStatus = Astro.url.searchParams.get("status");
               required
               placeholder="Ex. Stage découverte falaise pour 2 personnes"
               aria-describedby="subject-error"
-              class="bg-paper text-ink focus:border-petrol-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+              class="bg-paper text-ink focus:border-coral-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
             />
-            <p id="subject-error" class="text-clay-600 mt-1.5 text-sm empty:hidden"></p>
+            <p id="subject-error" class="text-coral-600 mt-1.5 text-sm empty:hidden"></p>
           </div>
 
           <div>
@@ -121,9 +121,9 @@ const initialStatus = Astro.url.searchParams.get("status");
               required
               rows="6"
               aria-describedby="message-error"
-              class="bg-paper text-ink focus:border-petrol-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+              class="bg-paper text-ink focus:border-coral-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
             ></textarea>
-            <p id="message-error" class="text-clay-600 mt-1.5 text-sm empty:hidden"></p>
+            <p id="message-error" class="text-coral-600 mt-1.5 text-sm empty:hidden"></p>
           </div>
 
           <div>
@@ -134,7 +134,7 @@ const initialStatus = Astro.url.searchParams.get("status");
                 type="checkbox"
                 required
                 aria-describedby="consent-error"
-                class="text-petrol-600 focus-visible:outline-petrol-500 mt-1 h-4 w-4 shrink-0 rounded border-stone-300 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+                class="text-coral-600 focus-visible:outline-coral-500 mt-1 h-4 w-4 shrink-0 rounded border-stone-300 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
               />
               <label for="consent" class="text-ink-soft text-sm">
                 J'accepte que les informations saisies dans ce formulaire soient utilisées pour me
@@ -142,7 +142,7 @@ const initialStatus = Astro.url.searchParams.get("status");
                 transmises à des tiers.
               </label>
             </div>
-            <p id="consent-error" class="text-clay-600 mt-1.5 text-sm empty:hidden"></p>
+            <p id="consent-error" class="text-coral-600 mt-1.5 text-sm empty:hidden"></p>
           </div>
 
           <!-- Piège à robots : champ invisible pour les humains, laissé vide. -->
@@ -158,14 +158,14 @@ const initialStatus = Astro.url.searchParams.get("status");
           <button
             type="submit"
             id="submit-button"
-            class="bg-ink text-paper hover:bg-petrol-700 focus-visible:outline-petrol-500 inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-[0.95rem] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            class="bg-coral-500 text-paper shadow-[0_6px_20px_-6px_rgb(255,90,60,0.55)] hover:bg-coral-600 focus-visible:outline-coral-600 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Envoyer le message
           </button>
         </form>
       </div>
 
-      <aside class="bg-paper-dim rounded-lg border border-stone-300/70 p-6 lg:p-8">
+      <aside class="bg-paper-dim rounded-3xl border border-stone-300/70 p-6 lg:p-8">
         <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Coordonnées</h2>
         <dl class="mt-5 space-y-4 text-sm">
           {
@@ -175,7 +175,7 @@ const initialStatus = Astro.url.searchParams.get("status");
                 <dd class="mt-0.5">
                   <a
                     href={`mailto:${siteSettings.email}`}
-                    class="text-ink hover:text-petrol-600 font-medium"
+                    class="text-ink hover:text-coral-600 font-medium"
                   >
                     {siteSettings.email}
                   </a>
@@ -190,7 +190,7 @@ const initialStatus = Astro.url.searchParams.get("status");
                 <dd class="mt-0.5">
                   <a
                     href={`tel:${siteSettings.phone.replace(/\s+/g, "")}`}
-                    class="text-ink hover:text-petrol-600 font-medium"
+                    class="text-ink hover:text-coral-600 font-medium"
                   >
                     {siteSettings.phone}
                   </a>
@@ -217,7 +217,7 @@ const initialStatus = Astro.url.searchParams.get("status");
                     href={siteSettings.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-ink hover:text-petrol-600 font-medium"
+                    class="text-ink hover:text-coral-600 font-medium"
                   >
                     Voir le profil
                   </a>
@@ -255,16 +255,16 @@ const initialStatus = Astro.url.searchParams.get("status");
     banner.textContent = message;
     banner.classList.remove(
       "hidden",
-      "border-petrol-500/30",
-      "bg-petrol-50",
-      "text-petrol-700",
-      "border-clay-500/30",
-      "bg-clay-100",
-      "text-clay-600",
+      "border-teal-500/30",
+      "bg-teal-100",
+      "text-teal-600",
+      "border-coral-500/30",
+      "bg-coral-50",
+      "text-coral-600",
     );
     if (kind === "success")
-      banner.classList.add("border-petrol-500/30", "bg-petrol-50", "text-petrol-700");
-    else banner.classList.add("border-clay-500/30", "bg-clay-100", "text-clay-600");
+      banner.classList.add("border-teal-500/30", "bg-teal-100", "text-teal-600");
+    else banner.classList.add("border-coral-500/30", "bg-coral-50", "text-coral-600");
   }
 
   form?.addEventListener("submit", async (event) => {

@@ -1,0 +1,72 @@
+---
+import SanityImage from "@/components/ui/SanityImage.astro";
+import { groupPortableTextBlocks } from "@/lib/portabletext";
+import type { Activity, ServiceSummary } from "@/lib/sanity/types";
+
+interface Props {
+  activity: Activity;
+  services: ServiceSummary[];
+  /** Alterne le côté de la photo (impair → photo à droite). */
+  reverse?: boolean;
+}
+
+const { activity, services, reverse = false } = Astro.props;
+
+const items = groupPortableTextBlocks(activity.description ?? []);
+const checklist = items.find((item) => item.kind === "list");
+const featuredServices = services.slice(0, 3);
+const hasMoreServices = services.length > 3;
+---
+
+<div class:list={["flex flex-col items-center gap-8 lg:flex-row lg:gap-16", reverse && "lg:flex-row-reverse"]}>
+  <div class="w-full lg:w-1/2">
+    <div class="aspect-[4/3] overflow-hidden rounded-3xl bg-paper-dim">
+      <SanityImage
+        image={activity.coverImage}
+        aspectRatio={4 / 3}
+        maxWidth={800}
+        sizes="(min-width: 1024px) 45vw, 90vw"
+        class="h-full w-full object-cover"
+      />
+    </div>
+  </div>
+
+  <div class="w-full lg:w-1/2">
+    <h3 class="font-display text-ink text-2xl sm:text-3xl">{activity.title}</h3>
+
+    {
+      checklist && checklist.kind === "list" ? (
+        <ul class="checklist text-ink-soft mt-4 space-y-2">
+          {checklist.items.map((li) => (
+            <li set:html={li.html} />
+          ))}
+        </ul>
+      ) : (
+        <p class="text-ink-soft mt-4">{activity.shortDescription}</p>
+      )
+    }
+
+    {
+      featuredServices.length > 0 && (
+        <div class="mt-6 flex flex-wrap items-center gap-2">
+          {featuredServices.map((service) => (
+            <a
+              href={`/prestations/${service.slug}`}
+              class="bg-paper-dim text-ink-soft hover:bg-coral-50 hover:text-coral-600 rounded-full px-4 py-2 text-sm font-medium transition-colors"
+            >
+              {service.title}
+            </a>
+          ))}
+          {hasMoreServices && (
+            <a
+              href={`/activites/${activity.slug}`}
+              class="text-coral-600 hover:text-coral-700 rounded-full px-4 py-2 text-sm font-semibold"
+            >
+              Voir plus →
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+</div>

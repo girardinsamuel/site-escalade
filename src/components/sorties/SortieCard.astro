@@ -8,38 +8,46 @@ import type { SortieSummary } from "@/lib/sanity/types";
 
 interface Props {
   sortie: SortieSummary;
+  /** Ancre utilisée par le calendrier interactif pour faire défiler jusqu'à cette carte. */
+  id?: string;
 }
 
-const { sortie } = Astro.props;
+const { sortie, id } = Astro.props;
 const remaining = getRemainingPlaces(sortie);
 const full = isFull(sortie);
 ---
 
-<a href={`/aventures/sortie/${sortie.slug}`} class="group block">
-  <div class="bg-paper-dim aspect-[3/2] overflow-hidden rounded-md">
+<a
+  id={id}
+  href={`/aventures/sortie/${sortie.slug}`}
+  class="group block scroll-mt-8 overflow-hidden rounded-3xl bg-paper shadow-[var(--shadow-card)] ring-1 ring-stone-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+>
+  <div class="relative aspect-[4/3] overflow-hidden bg-paper-dim">
     <SanityImage
       image={sortie.coverImage}
-      aspectRatio={3 / 2}
-      maxWidth={800}
-      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      aspectRatio={4 / 3}
+      maxWidth={600}
+      sizes="(min-width: 1280px) 22vw, (min-width: 640px) 40vw, 90vw"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
     />
+    <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+      <SortieStatus status={sortie.status} />
+      <DifficultyBadge difficulty={sortie.difficulty} />
+    </div>
   </div>
-  <div class="mt-4 flex flex-wrap items-center gap-2">
-    <SortieStatus status={sortie.status} />
-    <DifficultyBadge difficulty={sortie.difficulty} />
+  <div class="p-4">
+    <h3 class="font-display text-ink text-lg leading-snug">{sortie.title}</h3>
+    <p class="mt-1 truncate text-sm text-stone-500">
+      {formatDateRange(sortie.startDate, sortie.endDate)} · {sortie.location}
+    </p>
+    {
+      sortie.status === "upcoming" && (
+        <p class:list={["mt-2 text-sm font-semibold", full ? "text-coral-600" : "text-teal-600"]}>
+          {full
+            ? "Complet"
+            : `${remaining} place${remaining > 1 ? "s" : ""} restante${remaining > 1 ? "s" : ""}`}
+        </p>
+      )
+    }
   </div>
-  <h3 class="font-display text-ink mt-2 text-xl">{sortie.title}</h3>
-  <p class="mt-1 text-sm text-stone-500">
-    {formatDateRange(sortie.startDate, sortie.endDate)} · {sortie.location}
-  </p>
-  {
-    sortie.status === "upcoming" && (
-      <p class:list={["mt-2 text-sm font-medium", full ? "text-clay-600" : "text-petrol-600"]}>
-        {full
-          ? "Complet"
-          : `${remaining} place${remaining > 1 ? "s" : ""} restante${remaining > 1 ? "s" : ""}`}
-      </p>
-    )
-  }
 </a>
