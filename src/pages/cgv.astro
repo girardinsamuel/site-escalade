@@ -1,0 +1,350 @@
+---
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getSiteSettings } from "@/lib/sanity/queries";
+
+const siteSettings = await getSiteSettings();
+---
+
+<BaseLayout
+  title="Conditions générales de vente"
+  description="Conditions générales de vente des prestations d'encadrement escalade, grande voie et via ferrata."
+>
+  <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-16 sm:pb-16 lg:pb-24">
+    <Container class="max-w-3xl">
+      <h1 class="font-display text-ink text-3xl sm:text-4xl">Conditions générales de vente</h1>
+
+      <div class="prose prose-lg mt-8">
+        <p>
+          <em>
+            Page à compléter avec les informations réelles avant mise en ligne — les champs entre
+            crochets sont des exemples de structure, pas des informations réelles. Brouillon basé
+            sur le modèle CGV Moniteur (SNAPEC / MAIDAIS, version mai 2022) ; à faire relire par le
+            SNAPEC ou un professionnel du droit avant publication, notamment les articles 2, 4, 5,
+            10 et 12.
+          </em>
+        </p>
+
+        <p>
+          Les présentes conditions générales de vente (les « <strong>Conditions Générales</strong>
+          ») s'appliquent à la vente d'« <strong>Activité(s)</strong> » / «{" "}
+          <strong>Prestation(s)</strong> » par [Prénom Nom], ci-après le «{" "}
+          <strong>Moniteur</strong> », domicilié {siteSettings?.address ?? "[adresse]"}, sous le n°
+          SIRET [SIRET], joignable par e-mail à contact@ecole-verticale.com, par
+          téléphone/WhatsApp au 07 52 67 32 34, et via ce site, au bénéfice de toute personne
+          physique ayant la qualité de consommateur, ci-après le(s) « <strong>Client(s)</strong> ».
+        </p>
+        <p>
+          La réservation d'une Activité proposée par le Moniteur implique la connaissance et
+          l'acceptation pure et simple des présentes Conditions Générales. Elles ne portent pas sur
+          les rapports entre professionnels, ni sur des prestations relevant du contrat de vente de
+          voyages et de séjours ou de forfait touristique au sens du code du tourisme.
+        </p>
+
+        <h2>Article 1 — Définition de la prestation</h2>
+        <p>
+          Le Moniteur délivre une prestation d'encadrement, d'animation, d'enseignement et
+          d'entraînement au titre de l'activité d'escalade, de grande voie, d'escalade
+          traditionnelle et de via ferrata, et de leurs activités assimilées. Il est titulaire d'un
+          Diplôme d'État — Escalade mention Perfectionnement Sportif, option milieux naturels, en
+          cours de validité.
+        </p>
+        <p>
+          Les présentes Conditions Générales ne portent que sur la vente de ces activités et
+          d'activités assimilées, à l'exclusion de toute autre prestation de transport payant,
+          d'hébergement, de nourriture, ou de location de matériel.
+        </p>
+        <p>
+          Selon le lieu où se déroule la prestation, un transport peut être proposé de façon
+          connexe, dans la limite des places disponibles dans le véhicule du Moniteur ; cette
+          prestation ne fait l'objet d'aucune facturation distincte, et le fait de ne pas en
+          bénéficier ne donne lieu à aucune modification de tarif. Le Moniteur n'est pas responsable
+          des véhicules laissés en stationnement durant le déroulement de la prestation.
+        </p>
+
+        <h2>Article 2 — Vente de l'activité et modalités de réservation</h2>
+        <p>Le site présente deux formats de prestation, réservables selon des modalités distinctes :</p>
+        <ul>
+          <li>
+            <strong>Sorties collectives programmées</strong>, à date et places limitées, en formule
+            individuelle (le Client réserve une place, au tarif individuel affiché) ou en formule{" "}
+            <strong>privatisation</strong> (un groupe rachète l'intégralité des places encore
+            disponibles, à un tarif forfaitaire — proposée uniquement tant qu'aucune autre
+            réservation n'a été enregistrée sur la sortie) ;
+          </li>
+          <li>
+            <strong>Prestations sur mesure</strong> (stages, initiations, formations), dont les
+            caractéristiques précises et le tarif définitif sont fixés par échange direct avec le
+            Moniteur.
+          </li>
+        </ul>
+        <p>
+          Pour les sorties ouvertes à la réservation en ligne, le Client règle l'intégralité du
+          tarif par carte bancaire au moment de la réservation, via une page de paiement sécurisée
+          (Stripe). Ce règlement, effectué en pleine connaissance des caractéristiques et du prix de
+          l'Activité, vaut acceptation ferme et définitive de la réservation par le Client.
+        </p>
+
+        <div class="not-prose my-6 rounded-md border border-coral-500/30 bg-coral-50 px-4 py-3 text-sm text-coral-700">
+          <p class="font-semibold uppercase tracking-wide text-xs mb-1">Décision à valider — arrhes ou acompte</p>
+          <p>
+            Le paiement intégral en ligne est ici qualifié de règlement valant accord ferme
+            (assimilable à un acompte au sens juridique), et non d'arrhes — à défaut de précision
+            contraire, la loi présume par défaut qu'une somme versée d'avance constitue des arrhes,
+            ce qui permettrait au Client de se rétracter en perdant simplement la somme versée.
+            Confirmez ce choix avant publication : il détermine le régime applicable en cas
+            d'annulation côté Client (article 5).
+          </p>
+        </div>
+
+        <p>
+          Pour les prestations sur mesure et pour toute demande adressée via le formulaire de
+          contact ou WhatsApp, l'inscription est effective après accord exprès du Moniteur sur les
+          caractéristiques et le tarif de l'Activité, et versement des sommes convenues selon les
+          modalités qu'il précise au Client.
+        </p>
+        <p>
+          Vente à distance, hors la présence physique du Client (site internet, e-mail, WhatsApp,
+          téléphone) : avant toute commande, le Moniteur fournit au Client les informations
+          contractuelles d'une manière qui en permette la conservation et la reproduction. Pour les
+          réservations en ligne, le Moniteur fait figurer la mention « commande avec obligation de
+          paiement », précise les moyens de paiement acceptés et les langues proposées pour la
+          conclusion du contrat, et accuse réception de la commande en confirmant à l'écran puis par
+          e-mail le détail de la réservation.
+        </p>
+
+        <h2>Article 3 — Droit de rétractation</h2>
+        <p>
+          Le Client est informé que, conformément aux dispositions de l'article L. 221-28 du code
+          de la consommation, la fourniture de services de loisirs devant être fournis à une date
+          déterminée fait partie des prestations pour lesquelles le droit de rétractation ne
+          s'applique pas. La réservation d'une Activité est donc ferme et définitive dès sa
+          confirmation, sous réserve des dispositions de l'article 5 des présentes.
+        </p>
+
+        <h2>Article 4 — Tarif, frais supplémentaires, paiement, réclamation</h2>
+        <p>
+          Le tarif correspond aux honoraires du Moniteur pour la seule prestation d'encadrement de
+          l'Activité, à l'exclusion de toute autre prestation (TVA non applicable, art. 293 B du
+          CGI).
+        </p>
+        <p>
+          Il tient compte des us et coutumes de la profession, du nombre de participants, de leur
+          niveau technique et physique, et des caractéristiques de l'objectif poursuivi. Le tarif
+          affiché pour une sortie collective correspond au tarif individuel dû par chaque
+          participant ; le tarif de privatisation, lorsqu'il est proposé, est un forfait global
+          couvrant l'ensemble des places restantes, à partager entre les participants du groupe.
+        </p>
+        <p>
+          Les frais supplémentaires éventuellement occasionnés par l'Activité (droits d'accès,
+          remontées mécaniques, location de matériel auprès d'un tiers, transport, hébergement,
+          restauration…) sont pris en charge et payés directement par le(s) Client(s), sauf mention
+          contraire explicite du Moniteur.
+        </p>
+        <p>
+          <strong>Modalités de paiement :</strong> en ligne par carte bancaire pour les sorties à
+          réservation ouverte (paiement sécurisé, aucune donnée bancaire n'est conservée par le
+          Moniteur) ; virement, espèces ou chèque pour les prestations sur devis, selon les
+          modalités convenues avec le Moniteur.
+        </p>
+        <p>
+          <strong>Réclamation :</strong> toute réclamation est adressée par e-mail à
+          contact@ecole-verticale.com ou via le formulaire de contact du site, au plus tard un mois
+          après la survenance du fait générateur de la demande.
+        </p>
+
+        <h2>Article 5 — Modification ou annulation de l'Activité</h2>
+        <p>
+          Les activités de pleine nature sont soumises à des aléas liés aux conditions
+          météorologiques, à l'état du terrain, à la fréquentation, ainsi qu'à l'expérience, aux
+          capacités techniques et à la condition physique des participants. Pour assurer la sécurité
+          des biens et des personnes, l'Activité peut être annulée, décalée ou modifiée par le
+          Moniteur à tout moment, en amont, au début, ou pendant sa réalisation.
+        </p>
+        <p>
+          <strong>Modification par le Moniteur :</strong> en cas de modification de l'itinéraire ou
+          de l'objectif pendant l'Activité pour des raisons de sécurité, le tarif initialement
+          convenu reste dû, sans que le Client ne puisse prétendre à aucune indemnité.
+        </p>
+        <p>
+          <strong>Annulation par le Moniteur :</strong> si le nombre minimal de participants requis
+          pour une sortie collective n'est pas atteint, ou si les conditions de sécurité ne
+          permettent pas la réalisation de l'Activité, le Moniteur en informe le(s) Client(s) et
+          procède au remboursement intégral des sommes versées, sauf accord du Client pour un
+          report.
+        </p>
+
+        <div class="not-prose my-6 rounded-md border border-coral-500/30 bg-coral-50 px-4 py-3 text-sm text-coral-700">
+          <p class="font-semibold uppercase tracking-wide text-xs mb-1">À compléter — barème d'annulation côté Client</p>
+          <p class="mb-2">
+            Le site n'automatise aujourd'hui aucun remboursement en libre-service (une annulation se
+            traite à la main : remboursement Stripe, mise à jour du Studio). Choisissez et
+            complétez un barème avant publication — par exemple, à titre indicatif :
+          </p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Plus de 30 jours avant l'Activité : remboursement intégral, hors frais déjà engagés par le Moniteur ;</li>
+            <li>Entre 30 et 4 jours avant l'Activité : [X] % du tarif dû ;</li>
+            <li>Moins de 4 jours avant l'Activité : intégralité du tarif due.</li>
+          </ul>
+          <p class="mt-2">Ce barème doit être cohérent avec la qualification retenue à l'article 2 (arrhes ou acompte).</p>
+        </div>
+
+        <h2>Article 6 — Prérequis techniques, physiques et antécédents</h2>
+        <p>
+          Des prérequis techniques, physiques ou d'expérience peuvent conditionner l'accès du
+          Client à l'Activité — ils sont précisés, le cas échéant, sur la page de la prestation ou
+          de la sortie concernée. Le Client qui déclare à tort respecter ces prérequis, et dont le
+          niveau technique, physique ou d'expérience est inférieur à celui déclaré, est entièrement
+          responsable des conséquences qui pourraient en résulter.
+        </p>
+        <p>
+          La participation nécessite une bonne condition physique générale (cas particuliers, nous
+          contacter au préalable), un équipement adapté aux conditions du jour, un bon comportement
+          vis-à-vis des autres participants et du Moniteur, ainsi que le respect des consignes
+          données.
+        </p>
+        <p>
+          Le Client doit déclarer au Moniteur tout problème de santé, antécédent médical, traitement
+          en cours, ou appréhension particulière (vertige, antécédent d'accident…) susceptible
+          d'affecter le bon déroulement de l'Activité.
+        </p>
+
+        <h2>Article 7 — Déroulement et organisation de l'Activité</h2>
+        <p>
+          <strong>Horaires :</strong> le Client s'engage à respecter ponctuellement les horaires de
+          rendez-vous communiqués. Un retard peut entraîner la modification de l'Activité ; en cas
+          d'absence du Client au départ de la prestation ou pendant sa réalisation, quel qu'en soit
+          le motif, le prix n'est pas remboursé et la prestation n'est pas reportée.
+        </p>
+        <p>
+          <strong>Effectifs :</strong> un nombre de participants maximum est fixé pour chaque sortie
+          collective (affiché sur le site sous forme de places restantes) ; un nombre minimum peut
+          également être requis pour la tenue de la sortie, voir article 5.
+        </p>
+        <p>
+          <strong>Comportement :</strong> le Moniteur se réserve le droit d'exclure à tout moment
+          une personne dont le comportement trouble le déroulement de l'encadrement. Une exclusion
+          ne donne lieu à aucune indemnité ni remboursement.
+        </p>
+        <p>
+          <strong>Matériel personnel :</strong> le Moniteur décline toute responsabilité en cas de
+          détérioration ou de perte de téléphones, appareils photo, ou tout objet sensible aux
+          chocs, au froid, à la chaleur ou à l'eau, qui doivent être protégés de façon adéquate par
+          leur propriétaire.
+        </p>
+
+        <h2>Article 8 — Matériel</h2>
+        <p>
+          <strong>Matériel collectif :</strong> le tarif inclut le matériel collectif et de sécurité
+          nécessaire à l'encadrement (cordes, points d'ancrage, matériel d'assurage).
+        </p>
+        <p>
+          <strong>Matériel individuel :</strong> le Client dispose, sauf indication contraire, de
+          son propre équipement technique et de sécurité adapté à l'Activité (baudrier, casque,
+          chaussons selon l'activité), conformément aux indications transmises avant l'Activité. Il
+          est seul responsable de son matériel et des dommages qui pourraient en résulter, pour
+          lui-même ou pour un tiers.
+        </p>
+        <p>
+          Le Moniteur peut, s'il en a la disponibilité, mettre à disposition du Client tout ou
+          partie du matériel individuel requis ; le Client s'engage alors à le porter et à
+          l'utiliser durant toute l'Activité, sauf indication contraire expresse du Moniteur.
+        </p>
+
+        <h2>Article 9 — Responsabilité — milieu spécifique</h2>
+        <p>
+          L'escalade, la grande voie, l'escalade traditionnelle et la via ferrata se déroulent en
+          milieu naturel spécifique, qui comporte des risques objectifs et aléatoires (chutes de
+          pierres, conditions météorologiques changeantes, exposition). L'encadrement par le
+          Moniteur ne fait pas disparaître ces risques naturels ; le participant en a connaissance
+          et les accepte.
+        </p>
+        <p>
+          Le Moniteur est soumis à une obligation de sécurité de moyens, et non de résultat. Il met
+          en œuvre tous les moyens à sa disposition — y compris le renoncement à l'Activité — pour
+          assurer avec prudence et diligence la sécurité du participant, lequel conserve un rôle
+          actif dans la réalisation de l'Activité, veille à sa propre sécurité et à celle des tiers,
+          et respecte les règles de sécurité et les consignes transmises par le Moniteur.
+        </p>
+
+        <h2>Article 10 — Assurances et secours</h2>
+        <p>
+          Le Moniteur bénéficie d'une assurance en responsabilité civile professionnelle qui couvre
+          les dommages résultant de ses actions en qualité de professionnel, incluant les frais de
+          recherche, de secours et de rapatriement : contrat d'assurance groupe « Responsabilité
+          civile » n° 675047304, couvrant l'escalade en milieux naturels, la via ferrata, la via
+          corda et la grande voie, souscrit auprès de l'AN3S, domiciliée 47B rue Gambetta, 71120
+          Charolles.
+        </p>
+        <p>
+          Cette assurance ne se substitue pas à la responsabilité civile individuelle du Client pour
+          les dommages qu'il causerait à lui-même ou à des tiers, ni aux conséquences d'un phénomène
+          naturel extérieur. Il revient au(x) Client(s) de s'assurer en responsabilité civile
+          individuelle pour la pratique de l'escalade et des sports de montagne, incluant si
+          possible assistance, recherche, secours et rapatriement (garanties « Individuel Accident
+          »).
+        </p>
+
+        <div class="not-prose my-6 rounded-md border border-coral-500/30 bg-coral-50 px-4 py-3 text-sm text-coral-700">
+          <p class="font-semibold uppercase tracking-wide text-xs mb-1">À compléter</p>
+          <p>
+            Précisez si vous proposez une assurance complémentaire aux Clients (contrat groupe
+            souscrit par vos soins), ou si vous renvoyez vers des organismes tiers (FFME, FFCAM,
+            assurance journée/annuelle) — la liste n'est pas limitative.
+          </p>
+        </div>
+
+        <h2>Article 11 — Droit à l'image</h2>
+        <p>
+          Le Client autorise le Moniteur à utiliser, sans limitation et à des fins promotionnelles
+          et commerciales, par voie de reproduction, représentation ou adaptation, les images
+          (photos et vidéos) prises à l'occasion de l'Activité encadrée, sauf indication contraire
+          expresse signifiée par le Client avant le début de l'Activité.
+        </p>
+        <p>
+          Les représentants légaux d'un Client mineur accordent au Moniteur l'autorisation
+          d'utiliser les images de ce dernier dans les mêmes conditions.
+        </p>
+
+        <h2>Article 12 — Règlement des litiges et loi applicable</h2>
+        <p>
+          Le(s) Client(s) et le Moniteur favorisent un règlement amiable de tout litige et, à
+          défaut, ont recours à la médiation auprès du médiateur de la consommation compétent, dont
+          les coordonnées sont : La Société Médiation Professionnelle (SMP) —
+          www.mediateur-consommation-smp.fr — Alteritae, 5 rue Salvaing, 12000 Rodez.
+        </p>
+        <p>
+          La langue de référence pour le règlement de tout contentieux est le français. Les
+          juridictions dont dépend le siège du Moniteur sont seules compétentes.
+        </p>
+
+        <h2>Article 13 — Données personnelles (RGPD)</h2>
+        <p>
+          Dans le cadre d'une réservation, le Moniteur collecte les informations suivantes : nom,
+          adresse e-mail, numéro de téléphone, et le nombre de participants à l'Activité. Pour un
+          paiement en ligne, les données bancaires sont traitées directement par le prestataire de
+          paiement (Stripe) et ne transitent ni ne sont conservées par le Moniteur.
+        </p>
+        <p>
+          Ces données sont utilisées exclusivement pour la gestion de la réservation, la
+          communication liée à l'Activité, et le respect des obligations comptables et légales du
+          Moniteur. Elles ne sont pas transmises à des tiers à des fins commerciales, et sont
+          conservées pendant [durée — ex. 5 ans, ou durée légale de conservation comptable pour les
+          factures].
+        </p>
+        <p>
+          Conformément au Règlement Général sur la Protection des Données, le Client dispose d'un
+          droit d'accès, de rectification, d'effacement et de limitation du traitement de ses
+          données. Pour l'exercer, il peut contacter contact@ecole-verticale.com. Le détail des
+          traitements réalisés par le site est disponible dans la{" "}
+          <a href="/politique-de-confidentialite">politique de confidentialité</a>.
+        </p>
+        <p>
+          En cas de désaccord persistant après avoir contacté le Moniteur, le Client peut adresser
+          une réclamation à la CNIL (cnil.fr).
+        </p>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

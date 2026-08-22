@@ -73,8 +73,22 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(null, { status: 200 });
   }
 
-  const sortie = await client.fetch<{ title: string; startDate: string; endDate?: string; location: string } | null>(
-    /* groq */ `*[_type == "sortie" && _id == $id][0]{ title, startDate, endDate, location }`,
+  const sortie = await client.fetch<
+    | {
+        title: string;
+        startDate: string;
+        endDate?: string;
+        location: string;
+        activityTitle?: string;
+        individualPrice?: number;
+        privateGroupPrice?: number;
+      }
+    | null
+  >(
+    /* groq */ `*[_type == "sortie" && _id == $id][0]{
+      title, startDate, endDate, location,
+      "activityTitle": activity->title, individualPrice, privateGroupPrice
+    }`,
     { id: booking.sortie._ref },
   );
 
@@ -97,7 +111,7 @@ export const POST: APIRoute = async ({ request }) => {
       consentGiven: true,
     };
     try {
-      await sendBookingConfirmationEmails(payload, sortie, booking.amountTotal);
+      await sendBookingConfirmationEmails(payload, sortie, booking.amountTotal, booking._id);
     } catch (error) {
       // On ne fait pas échouer le webhook pour un e-mail : la réservation est déjà actée.
       console.error("[stripe-webhook] Échec de l'envoi des e-mails :", error);

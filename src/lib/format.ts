@@ -35,6 +35,17 @@ const dayMonthFormatter = new Intl.DateTimeFormat("fr-FR", {
   month: "long",
 });
 
+const shortDateFormatter = new Intl.DateTimeFormat("fr-FR", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
+
+/** ISO date → "22/08/2026" */
+export function formatDateShort(iso: string): string {
+  return shortDateFormatter.format(new Date(iso));
+}
+
 /** ISO date → "21 août 2026" */
 export function formatDate(iso: string): string {
   return dateFormatter.format(new Date(iso));
@@ -63,6 +74,17 @@ export function formatDateRange(startIso: string, endIso?: string): string {
   }
 
   return `${formatDate(startIso)} → ${formatDate(endIso)}`;
+}
+
+/** Plage de dates au format court, ex. "22/08/2026 → 24/08/2026" (ou date seule si un seul jour). */
+export function formatDateRangeShort(startIso: string, endIso?: string): string {
+  if (!endIso) return formatDateShort(startIso);
+
+  const start = new Date(startIso);
+  const end = new Date(endIso);
+  if (start.toDateString() === end.toDateString()) return formatDateShort(startIso);
+
+  return `${formatDateShort(startIso)} → ${formatDateShort(endIso)}`;
 }
 
 /** (2, 4) → "2-4 pers." · (4, 4) → "4 pers." · (4, undefined) → "4 pers." */

@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 
 import { getServerSanityClient } from "@/lib/sanity/serverClient";
+import { urlFor } from "@/lib/sanity/image";
 import { getStripeClient } from "@/lib/booking/stripe";
 import {
   computeBookingAmount,
@@ -9,6 +10,7 @@ import {
   validateBookingAgainstSortie,
   validateBookingFields,
 } from "@/lib/booking/validation";
+import { formatDateRangeShort } from "@/lib/format";
 import type { SortieBookingSnapshot } from "@/lib/booking/types";
 
 // Route serveur : crée la réservation (statut "pending") et la session de
@@ -40,7 +42,9 @@ export const POST: APIRoute = async ({ request }) => {
   const sortie = await client.fetch<SortieBookingSnapshot | null>(
     /* groq */ `*[_type == "sortie" && _id == $id][0]{
       _id, title, "slug": slug.current, status, bookingOpen, maxPlaces, registeredCount,
-      individualPrice, privateGroupPrice
+      individualPrice, privateGroupPrice, startDate, endDate, location,
+      "activityTitle": activity->title,
+      coverImage{ "asset": asset->{ _id, url, metadata { dimensions } }, alt, hotspot }
     }`,
     { id: payload.sortieId },
   );
@@ -80,6 +84,20 @@ export const POST: APIRoute = async ({ request }) => {
   // fonctionne aussi bien en local (localhost) qu'en production.
   const baseUrl = new URL(request.url).origin + "/";
 
+  // Récapitulatif affiché sous le nom du produit sur la page Stripe Checkout
+  // (le panneau de gauche n'affiche sinon qu'un titre et un prix).
+  const participantsNames = payload.participants.map((p) => `${p.firstName} ${p.lastName}`).join(", ");
+  const description = [
+    `Dates : ${formatDateRangeShort(sortie.startDate, sortie.endDate)}`,
+    `Lieu : ${sortie.location}`,
+    `Formule : ${
+      payload.mode === "private"
+        ? "Privatisation"
+        : `${participantsCount} participant${participantsCount > 1 ? "s" : ""}`
+    }`,
+    `Participants : ${participantsNames}`,
+  ].join("\n");
+
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     customer_email: payload.bookerEmail,
@@ -90,7 +108,9 @@ export const POST: APIRoute = async ({ request }) => {
           currency: "eur",
           unit_amount: Math.round(amountTotal * 100),
           product_data: {
-            name: `${sortie.title}${payload.mode === "private" ? " — Privatisation" : ""}`,
+            name: `${sortie.title}${payload.mode === "private" ? " — Privatisation" : ""}${sortie.activityTitle ? ` (${sortie.activityTitle})` : ""}`,
+            description,
+            ...(sortie.coverImage && { images: [urlFor(sortie.coverImage).width(800).url()] }),
           },
         },
       },

@@ -15,9 +15,17 @@ export interface EmailMessage {
   replyTo?: string;
 }
 
-export async function sendEmail(message: EmailMessage): Promise<void> {
+/** Envoi via un template créé dans le Dashboard Resend (Dashboard → Templates), hydraté avec `variables`. */
+export interface TemplateEmailMessage {
+  to: string | string[];
+  templateId: string;
+  variables: Record<string, string | number>;
+  replyTo?: string;
+}
+
+async function postToResend(body: Record<string, unknown>, logFallback: unknown): Promise<void> {
   if (!RESEND_API_KEY) {
-    console.info("[email] Aucun fournisseur configuré (RESEND_API_KEY manquante) :", message);
+    console.info("[email] Aucun fournisseur configuré (RESEND_API_KEY manquante) :", logFallback);
     return;
   }
 
@@ -27,16 +35,35 @@ export async function sendEmail(message: EmailMessage): Promise<void> {
       Authorization: `Bearer ${RESEND_API_KEY}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      from: "Site escalade <onboarding@resend.dev>",
-      to: Array.isArray(message.to) ? message.to : [message.to],
-      ...(message.replyTo && { reply_to: message.replyTo }),
-      subject: message.subject,
-      text: message.text,
-    }),
+    body: JSON.stringify(body),
   });
 
   if (!response.ok) {
     throw new Error(`Échec de l'envoi via Resend (${response.status})`);
   }
+}
+
+export async function sendEmail(message: EmailMessage): Promise<void> {
+  await postToResend(
+    {
+      from: "Site escalade <onboarding@resend.dev>",
+      to: Array.isArray(message.to) ? message.to : [message.to],
+      ...(message.replyTo && { reply_to: message.replyTo }),
+      subject: message.subject,
+      text: message.text,
+    },
+    message,
+  );
+}
+
+export async function sendTemplateEmail(message: TemplateEmailMessage): Promise<void> {
+  await postToResend(
+    {
+      from: "Site escalade <onboarding@resend.dev>",
+      to: Array.isArray(message.to) ? message.to : [message.to],
+      ...(message.replyTo && { reply_to: message.replyTo }),
+      template: { id: message.templateId, variables: message.variables },
+    },
+    message,
+  );
 }

@@ -1,3 +1,5 @@
+import type { SanityImage } from "@/lib/sanity/types";
+
 export interface BookingParticipant {
   firstName: string;
   lastName: string;
@@ -27,4 +29,10 @@ export interface SortieBookingSnapshot {
   registeredCount: number;
   individualPrice?: number;
   privateGroupPrice?: number;
+  /** Utilisés uniquement pour enrichir le récapitulatif affiché sur la page Stripe Checkout. */
+  startDate: string;
+  endDate?: string;
+  location: string;
+  activityTitle?: string;
+  coverImage?: SanityImage;
 }
