@@ -1,6 +1,7 @@
 ---
 import ActivityBand from "@/components/activities/ActivityBand.astro";
 import ActivityChip from "@/components/activities/ActivityChip.astro";
+import FaqList from "@/components/faq/FaqList.astro";
 import ServiceCard from "@/components/services/ServiceCard.astro";
 import SortieCardWide from "@/components/sorties/SortieCardWide.astro";
 import Button from "@/components/ui/Button.astro";
@@ -11,17 +12,19 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
   getActivities,
   getActivitiesWithDescription,
+  getFaq,
   getHome,
   getServices,
   getUpcomingSorties,
 } from "@/lib/sanity/queries";
 
-const [home, activities, activitiesWithDescription, services, upcomingSorties] = await Promise.all([
+const [home, activities, activitiesWithDescription, services, upcomingSorties, faq] = await Promise.all([
   getHome(),
   getActivities(),
   getActivitiesWithDescription(),
   getServices(),
   getUpcomingSorties(),
+  getFaq(),
 ]);
 
 const nextSorties = upcomingSorties.slice(0, 3);
@@ -128,6 +131,36 @@ const nextSorties = upcomingSorties.slice(0, 3);
             </Container>
           </Section>
         )}
+
+        {faq && faq.items.length > 0 && (
+          <Section tone="dim">
+            <Container class="max-w-3xl">
+              <div class="flex items-end justify-between gap-4">
+                <h2 class="font-display text-ink text-2xl sm:text-3xl">Questions fréquentes</h2>
+                <a href="/faq" class="text-coral-600 hover:text-coral-700 text-sm font-medium">
+                  Voir toutes les questions →
+                </a>
+              </div>
+              <FaqList items={faq.items} class="mt-8" />
+            </Container>
+          </Section>
+        )}
+
+        <Section tone="dim">
+          <Container class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <h2 class="font-display text-ink max-w-xl text-2xl sm:text-3xl">
+              Vous cherchez un outil de gestion des EPI&nbsp;? Découvrez EPI Tranquille.
+            </h2>
+            <a
+              href="https://epitranquille.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-[#08c770] px-6 py-3 text-[0.95rem] font-semibold text-white shadow-[0_6px_20px_-6px_rgba(8,199,112,0.55)] transition-all duration-150 hover:bg-[#079c5c] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08c770]"
+            >
+              Découvrir
+            </a>
+          </Container>
+        </Section>
       </>
     ) : (
       <Section tone="paper" class="min-h-[60vh]">

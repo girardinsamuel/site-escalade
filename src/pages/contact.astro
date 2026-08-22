@@ -1,11 +1,18 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
+import WhatsAppButton from "@/components/ui/WhatsAppButton.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getSiteSettings } from "@/lib/sanity/queries";
 
+// Rendu à la demande (pas statique) : la bannière de succès/erreur et le
+// pré-remplissage du sujet dépendent tous les deux du paramètre de l'URL
+// au moment de la visite — impossible à figer au build.
+export const prerender = false;
+
 const siteSettings = await getSiteSettings();
 const initialStatus = Astro.url.searchParams.get("status");
+const prefillSubject = Astro.url.searchParams.get("sujet") ?? "";
 ---
 
 <BaseLayout
@@ -104,6 +111,7 @@ const initialStatus = Astro.url.searchParams.get("status");
               name="subject"
               type="text"
               required
+              value={prefillSubject}
               placeholder="Ex. Stage découverte falaise pour 2 personnes"
               aria-describedby="subject-error"
               class="bg-paper text-ink focus:border-coral-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
@@ -226,6 +234,8 @@ const initialStatus = Astro.url.searchParams.get("status");
             )
           }
         </dl>
+
+        <WhatsAppButton label="Via WhatsApp" class="mt-6 w-full" />
       </aside>
     </Container>
   </Section>

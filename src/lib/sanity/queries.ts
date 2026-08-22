@@ -5,6 +5,7 @@ import type {
   ActivitySummary,
   Article,
   ArticleSummary,
+  Faq,
   Home,
   Service,
   ServiceSummary,
@@ -124,8 +125,18 @@ export async function getAbout(): Promise<About | null> {
       introduction,
       portrait ${imageFragment},
       biography,
+      engagementSyndical,
       qualifications,
       gallery[] ${imageFragment},
+      seo ${seoFragment}
+    }`);
+}
+
+export async function getFaq(): Promise<Faq | null> {
+  return sanityClient.fetch(/* groq */ `*[_type == "faq"][0]{
+      title,
+      intro,
+      items[]{ question, answer },
       seo ${seoFragment}
     }`);
 }
@@ -245,6 +256,19 @@ export async function getSortieSlugs(): Promise<string[]> {
   );
 }
 
+/** Sorties pour lesquelles la page /reserver doit être générée — voir src/pages/aventures/sortie/[slug]/reserver.astro. */
+export async function getBookableSortieSlugs(): Promise<string[]> {
+  return sanityClient.fetch(
+    /* groq */ `*[
+      _type == "sortie" &&
+      status == "upcoming" &&
+      bookingOpen == true &&
+      defined(individualPrice) &&
+      registeredCount < maxPlaces
+    ].slug.current`,
+  );
+}
+
 export async function getSortieBySlug(slug: string): Promise<Sortie | null> {
   return sanityClient.fetch(
     /* groq */ `*[_type == "sortie" && slug.current == $slug][0]{
@@ -261,6 +285,10 @@ export async function getSortieBySlug(slug: string): Promise<Sortie | null> {
       maxPlaces,
       registeredCount,
       featured,
+      bookingOpen,
+      individualPrice,
+      minParticipantsForConfirmed,
+      privateGroupPrice,
       coverImage ${imageFragment},
       gallery[] ${imageFragment},
       activity->${activityRefFragment},

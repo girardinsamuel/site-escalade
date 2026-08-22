@@ -1,0 +1,37 @@
+---
+import FaqList from "@/components/faq/FaqList.astro";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getFaq } from "@/lib/sanity/queries";
+
+const faq = await getFaq();
+---
+
+<BaseLayout
+  title={faq?.title ?? "Questions fréquentes"}
+  description={faq?.intro}
+  seo={faq?.seo}
+>
+  {
+    faq && faq.items.length > 0 ? (
+      <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28">
+        <Container class="max-w-3xl">
+          <h1 class="font-display text-ink text-3xl sm:text-4xl">{faq.title}</h1>
+          {faq.intro && <p class="text-ink-soft mt-5 text-lg">{faq.intro}</p>}
+
+          <FaqList items={faq.items} class="mt-10" />
+        </Container>
+      </Section>
+    ) : (
+      <Section tone="paper">
+        <Container class="flex min-h-[50vh] flex-col items-center justify-center text-center">
+          <h1 class="font-display text-ink text-3xl">Questions fréquentes</h1>
+          <p class="text-ink-soft mt-4 max-w-md">
+            Cette page n'a pas encore été renseignée dans Sanity Studio.
+          </p>
+        </Container>
+      </Section>
+    )
+  }
+</BaseLayout>

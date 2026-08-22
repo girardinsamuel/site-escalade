@@ -29,10 +29,14 @@ gen() {
 # Activités
 gen "activity-escalade-cover" "#2A464D" "#3C6068" "Escalade"
 gen "activity-escalade-1" "#3C6068" "#2A464D" "Escalade"
-gen "activity-grandevoie-cover" "#17181A" "#2A464D" "Grande voie / Trad"
-gen "activity-grandevoie-1" "#2A464D" "#17181A" "Grande voie / Trad"
+gen "activity-grandevoie-cover" "#17181A" "#2A464D" "Grande voie"
+gen "activity-grandevoie-1" "#2A464D" "#17181A" "Grande voie"
+gen "activity-trad-cover" "#2A464D" "#17181A" "Trad / coinceurs"
+gen "activity-trad-1" "#17181A" "#2A464D" "Trad / coinceurs"
 gen "activity-viaferrata-cover" "#96592F" "#B8703F" "Via Ferrata"
 gen "activity-viaferrata-1" "#B8703F" "#96592F" "Via Ferrata"
+gen "activity-formationsclubs-cover" "#5C584F" "#8B877E" "Formations clubs"
+gen "activity-formationsclubs-1" "#8B877E" "#5C584F" "Formations clubs"
 
 # Prestations
 gen "service-petits-chats" "#3C6068" "#2A464D" "Les petits chats"
@@ -45,6 +49,7 @@ gen "service-grandevoie-multi" "#17181A" "#1E343A" "Grande voie multi-longueurs"
 gen "service-decouverte-viaferrata" "#B8703F" "#96592F" "Découverte via ferrata"
 gen "service-viaferrata-famille" "#96592F" "#B8703F" "Via ferrata en famille"
 gen "service-viaferrata-sportive" "#B8703F" "#7A481F" "Via ferrata sportive"
+gen "service-formation-encadrement-club" "#5C584F" "#8B877E" "Formation encadrement club"
 
 # Sorties
 gen "sortie-presles-cover" "#3C6068" "#2A464D" "Presles"

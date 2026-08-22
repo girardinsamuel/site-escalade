@@ -36,6 +36,13 @@ export default defineType({
       of: [{ type: "block" }],
     }),
     defineField({
+      name: "engagementSyndical",
+      title: "Engagement syndical",
+      description: "Affiché dans une section à part sur la page \"Qui suis-je\" si renseigné.",
+      type: "array",
+      of: [{ type: "block" }],
+    }),
+    defineField({
       name: "qualifications",
       title: "Diplômes et qualifications",
       description: "Une ligne par diplôme/qualification (ex. \"Brevet d'État d'escalade\").",

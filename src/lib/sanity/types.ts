@@ -93,6 +93,10 @@ export interface Sortie extends SortieSummary {
   description?: PortableTextBlock[];
   gallery?: SanityImage[];
   seo?: Seo;
+  bookingOpen: boolean;
+  individualPrice?: number;
+  minParticipantsForConfirmed?: number;
+  privateGroupPrice?: number;
 }
 
 export interface ArticleSummary {
@@ -125,8 +129,21 @@ export interface About {
   introduction?: string;
   portrait: SanityImage;
   biography?: PortableTextBlock[];
+  engagementSyndical?: PortableTextBlock[];
   qualifications?: string[];
   gallery?: SanityImage[];
+  seo?: Seo;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: PortableTextBlock[];
+}
+
+export interface Faq {
+  title: string;
+  intro?: string;
+  items: FaqItem[];
   seo?: Seo;
 }
 

@@ -2,6 +2,7 @@
 import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
 import Logo from "@/components/layout/Logo.astro";
+import WhatsAppButton from "@/components/ui/WhatsAppButton.astro";
 import { NAV_LINKS } from "@/lib/nav";
 import type { SiteSettings } from "@/lib/sanity/types";
 
@@ -51,7 +52,8 @@ function isActive(href: string) {
       }
     </nav>
 
-    <div class="hidden md:block">
+    <div class="hidden items-center gap-2 md:flex">
+      <WhatsAppButton size="sm" />
       <Button href="/contact" size="sm">Me contacter</Button>
     </div>
 
@@ -110,12 +112,15 @@ function isActive(href: string) {
             </a>
           ))
         }
-        <a
-          href="/contact"
-          class="bg-coral-500 text-paper mt-1 rounded-2xl px-4 py-3 text-center text-base font-semibold"
-        >
-          Me contacter
-        </a>
+        <div class="mt-1 flex items-center gap-2">
+          <a
+            href="/contact"
+            class="bg-coral-500 text-paper flex-1 rounded-2xl px-4 py-3 text-center text-base font-semibold"
+          >
+            Me contacter
+          </a>
+          <WhatsAppButton size="md" class="shrink-0" />
+        </div>
       </div>
     </Container>
   </nav>

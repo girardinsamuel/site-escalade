@@ -115,6 +115,7 @@ async function run() {
 
   // ---- Activités ----------------------------------------------------------
   console.log("Activités");
+
   await upsert({
     _id: "activity-escalade",
     _type: "activity",
@@ -142,30 +143,54 @@ async function run() {
   });
 
   await upsert({
-    _id: "activity-grande-voie-trad",
+    _id: "activity-grande-voie",
     _type: "activity",
-    title: "Grande voie / Trad",
-    slug: { current: "grande-voie-trad" },
+    title: "Grande voie",
+    slug: { current: "grande-voie" },
     shortDescription:
-      "Courses en plusieurs longueurs et pose de protections amovibles, pour grimper en autonomie sur le terrain d'aventure.",
+      "Courses en plusieurs longueurs sur du terrain d'aventure, pour grimper en cordée autonome, du relais à la lecture d'itinéraire.",
     description: [
       ...pt(
-        "La grande voie et l'escalade traditionnelle demandent une autonomie technique et une gestion de cordée plus poussées : relais, pose de protections amovibles, lecture du terrain.",
+        "La grande voie demande une gestion de cordée plus poussée : relais, communication, lecture du terrain sur plusieurs longueurs d'escalade.",
         "Ces sorties s'adressent aux grimpeurs souhaitant progresser vers plus d'engagement, à leur rythme et en toute sécurité.",
       ),
       ...bulletList(
-        "Progression vers l'autonomie sur le terrain d'aventure",
-        "Pose et retrait de protections amovibles",
+        "Progression vers l'autonomie sur plusieurs longueurs",
+        "Gestion de cordée et de relais",
         "Courses choisies selon la météo et le niveau du groupe",
       ),
     ],
-    minPrice: 90,
+    minPrice: 130,
     coverImage: await image(
       "activity-grandevoie-cover",
       "Cordée en cours d'ascension sur une grande voie",
     ),
     gallery: [await image("activity-grandevoie-1", "Grimpeur au relais sur une grande voie")],
     order: 1,
+  });
+
+  await upsert({
+    _id: "activity-trad",
+    _type: "activity",
+    title: "Trad / coinceurs",
+    slug: { current: "trad" },
+    shortDescription:
+      "Escalade traditionnelle et pose de protections amovibles (friends, coinceurs), pour grimper en autonomie sur le terrain d'aventure.",
+    description: [
+      ...pt(
+        "L'escalade traditionnelle (« trad ») consiste à poser ses propres protections amovibles au fur et à mesure de la progression, sans équipement fixe en place.",
+        "C'est une pratique exigeante en technique et en jugement, qui s'apprend progressivement, protection après protection.",
+      ),
+      ...bulletList(
+        "Pose et retrait de protections amovibles (friends, coinceurs)",
+        "Lecture de la roche et choix des points d'assurage",
+        "Progression encadrée, à son rythme",
+      ),
+    ],
+    minPrice: 150,
+    coverImage: await image("activity-trad-cover", "Grimpeur posant une protection amovible"),
+    gallery: [await image("activity-trad-1", "Coinceurs et friends sur un baudrier")],
+    order: 2,
   });
 
   await upsert({
@@ -190,29 +215,40 @@ async function run() {
     gallery: [
       await image("activity-viaferrata-1", "Passage aérien sur un parcours de via ferrata"),
     ],
-    order: 2,
+    order: 3,
+  });
+
+  await upsert({
+    _id: "activity-formations-clubs",
+    _type: "activity",
+    title: "Formations clubs",
+    slug: { current: "formations-clubs" },
+    shortDescription:
+      "Encadrement et formation pour les clubs et associations : perfectionnement technique, préparation à l'encadrement, journées à la carte.",
+    description: [
+      ...pt(
+        "En complément des sorties individuelles, ces journées s'adressent aux clubs et associations qui souhaitent faire progresser leurs adhérents ou préparer l'encadrement de futures sorties.",
+      ),
+      ...bulletList(
+        "Séances adaptées au niveau et aux objectifs du club",
+        "Contenu personnalisable : technique, sécurité, encadrement",
+        "Intervention sur le site du club ou en falaise",
+      ),
+    ],
+    minPrice: 250,
+    coverImage: await image(
+      "activity-formationsclubs-cover",
+      "Séance de formation encadrée pour un groupe de club",
+    ),
+    gallery: [
+      await image("activity-formationsclubs-1", "Encadrant expliquant une manipulation à un groupe"),
+    ],
+    order: 4,
   });
 
   // ---- Prestations ----------------------------------------------------------
   console.log("\nPrestations");
   const services = [
-    {
-      _id: "service-petits-chats",
-      title: "Les petits chats — Initiation enfants",
-      slug: "les-petits-chats",
-      activity: "activity-escalade",
-      locations: ["Falaise-école locale"],
-      difficulty: "beginner",
-      minGroupSize: 2,
-      maxGroupSize: 4,
-      minDurationDays: 1,
-      maxDurationDays: 1,
-      minIndividualPrice: 35,
-      shortDescription:
-        "Une première séance ludique pour les 6-10 ans, en petit groupe, pour découvrir l'escalade en toute sécurité.",
-      image: "service-petits-chats",
-      planning: pt("Séance de 2 heures, en groupe de 4 enfants maximum. Matériel fourni."),
-    },
     {
       _id: "service-initiation-falaise",
       title: "Initiation falaise",
@@ -276,7 +312,7 @@ async function run() {
       _id: "service-initiation-grande-voie",
       title: "Initiation grande voie",
       slug: "initiation-grande-voie",
-      activity: "activity-grande-voie-trad",
+      activity: "activity-grande-voie",
       locations: ["Vercors"],
       difficulty: "beginner",
       minGroupSize: 1,
@@ -292,7 +328,7 @@ async function run() {
       _id: "service-perfectionnement-trad",
       title: "Perfectionnement trad",
       slug: "perfectionnement-trad",
-      activity: "activity-grande-voie-trad",
+      activity: "activity-trad",
       locations: ["Vercors"],
       difficulty: "confirmed",
       minGroupSize: 1,
@@ -308,7 +344,7 @@ async function run() {
       _id: "service-grande-voie-multi-longueurs",
       title: "Grande voie multi-longueurs",
       slug: "grande-voie-multi-longueurs",
-      activity: "activity-grande-voie-trad",
+      activity: "activity-grande-voie",
       locations: ["Écrins"],
       difficulty: "confirmed",
       minGroupSize: 1,
@@ -319,6 +355,23 @@ async function run() {
       shortDescription:
         "Une course en plusieurs longueurs encadrée, pour vivre une vraie journée d'engagement en montagne.",
       image: "service-grandevoie-multi",
+    },
+    {
+      _id: "service-formation-encadrement-club",
+      title: "Formation encadrement club",
+      slug: "formation-encadrement-club",
+      activity: "activity-formations-clubs",
+      locations: ["Sur site du club", "Falaises locales"],
+      difficulty: "confirmed",
+      minGroupSize: 4,
+      maxGroupSize: 10,
+      minDurationDays: 1,
+      maxDurationDays: 1,
+      minIndividualPrice: 250,
+      shortDescription:
+        "Une journée pour préparer des adhérents de club à l'encadrement : sécurité, manipulations, pédagogie.",
+      image: "service-formation-encadrement-club",
+      planning: pt("Journée sur mesure selon le niveau et les objectifs du club — contenu à discuter en amont."),
     },
     {
       _id: "service-decouverte-via-ferrata",
@@ -408,6 +461,9 @@ async function run() {
       maxPlaces: 6,
       registeredCount: 4,
       featured: true,
+      bookingOpen: true,
+      individualPrice: 95,
+      minParticipantsForConfirmed: 4,
       shortDescription:
         "Deux jours d'escalade sur le site mythique de Presles, en calcaire technique.",
       image: "sortie-presles-cover",
@@ -416,7 +472,7 @@ async function run() {
       _id: "sortie-verdon-2026",
       title: "Grandes voies dans les Gorges du Verdon",
       slug: "gorges-du-verdon-2026",
-      activity: "activity-grande-voie-trad",
+      activity: "activity-grande-voie",
       status: "upcoming",
       difficulty: "confirmed",
       startDate: "2026-10-03T08:00:00.000Z",
@@ -439,8 +495,12 @@ async function run() {
       startDate: "2026-09-20T09:00:00.000Z",
       location: "Massif de la Chartreuse",
       maxPlaces: 8,
-      registeredCount: 2,
+      registeredCount: 0,
       featured: true,
+      bookingOpen: true,
+      individualPrice: 55,
+      minParticipantsForConfirmed: 4,
+      privateGroupPrice: 380,
       shortDescription: "Une journée découverte accessible à tous, en petit groupe.",
       image: "sortie-chartreuse-cover",
     },
@@ -448,7 +508,7 @@ async function run() {
       _id: "sortie-ecrins-2025",
       title: "Course en grande voie dans les Écrins",
       slug: "ecrins-2025",
-      activity: "activity-grande-voie-trad",
+      activity: "activity-grande-voie",
       status: "completed",
       difficulty: "confirmed",
       startDate: "2025-07-14T07:00:00.000Z",
@@ -528,6 +588,12 @@ async function run() {
       maxPlaces: s.maxPlaces,
       registeredCount: s.registeredCount,
       featured: s.featured,
+      bookingOpen: s.bookingOpen ?? false,
+      ...(s.individualPrice !== undefined && { individualPrice: s.individualPrice }),
+      ...(s.minParticipantsForConfirmed !== undefined && {
+        minParticipantsForConfirmed: s.minParticipantsForConfirmed,
+      }),
+      ...(s.privateGroupPrice !== undefined && { privateGroupPrice: s.privateGroupPrice }),
       shortDescription: s.shortDescription,
       description: pt(s.shortDescription),
       coverImage: await image(s.image, s.title),
@@ -655,6 +721,49 @@ async function run() {
       await image("about-2", "En montagne lors d'une sortie encadrée"),
     ],
   });
+
+  await upsert({
+    _id: "faq",
+    _type: "faq",
+    title: "Questions fréquentes",
+    intro: "Les réponses aux questions les plus courantes avant de réserver une sortie ou un stage.",
+    items: [
+      {
+        _key: "faq-niveau",
+        question: "Je n'ai jamais grimpé, puis-je participer ?",
+        answer: pt(
+          "[Contenu d'exemple à remplacer] Oui, la plupart des sorties et stages sont ouverts aux débutants. L'encadrement et le rythme s'adaptent au niveau du groupe.",
+        ),
+      },
+      {
+        _key: "faq-materiel",
+        question: "Faut-il avoir son propre matériel ?",
+        answer: pt(
+          "[Contenu d'exemple à remplacer] Non, le matériel technique (baudrier, casque, corde, chaussons) est fourni. Prévoyez simplement une tenue adaptée à la météo et de bonnes chaussures de marche.",
+        ),
+      },
+      {
+        _key: "faq-annulation",
+        question: "Que se passe-t-il en cas de météo défavorable ?",
+        answer: pt(
+          "[Contenu d'exemple à remplacer] La sortie est reportée ou remplacée par une activité repli. Vous êtes prévenu·e au plus tard la veille.",
+        ),
+      },
+      {
+        _key: "faq-reservation",
+        question: "Comment réserver ma place ?",
+        answer: pt(
+          "[Contenu d'exemple à remplacer] Depuis la page d'une sortie ou d'une prestation, via le formulaire de contact, ou directement par WhatsApp.",
+        ),
+      },
+    ],
+  });
+
+  // Migration ponctuelle : "Grande voie / Trad" a été scindée en deux
+  // activités distinctes (ci-dessus). Suppression de l'ancien document
+  // combiné, une fois que les prestations/sorties qui le référençaient ont
+  // été réassignées — sans effet si le script est relancé (déjà supprimé).
+  await client.delete("activity-grande-voie-trad");
 
   console.log("\n✓ Import terminé.");
 }

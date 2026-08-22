@@ -28,13 +28,17 @@ export default defineConfig({
         access: "public",
         default: "2025-01-01",
       }),
-      SANITY_API_READ_TOKEN: envField.string({
-        context: "server",
-        access: "secret",
-        optional: true,
-      }),
+      // Requis : le dataset Sanity est privé (il contient des données de
+      // réservation — noms/e-mails/téléphones) — voir README §"Réservations en ligne".
+      SANITY_API_READ_TOKEN: envField.string({ context: "server", access: "secret" }),
+      // Réservé aux routes API (src/pages/api/) — jamais importé ailleurs.
+      SANITY_API_WRITE_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
       CONTACT_EMAIL_TO: envField.string({ context: "server", access: "secret", optional: true }),
       RESEND_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
+      // Réservation/paiement (optionnels — sans eux, le bouton "Réserver" ne s'active pas).
+      STRIPE_SECRET_KEY: envField.string({ context: "server", access: "secret", optional: true }),
+      STRIPE_WEBHOOK_SECRET: envField.string({ context: "server", access: "secret", optional: true }),
+      VERCEL_DEPLOY_HOOK_URL: envField.string({ context: "server", access: "secret", optional: true }),
     },
   },
 });

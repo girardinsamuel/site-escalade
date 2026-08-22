@@ -9,7 +9,7 @@
     "url": "git+https://github.com/girardinsamuel/site-escalade.git"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --host",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
@@ -31,6 +31,7 @@
     "astro": "^7.2.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "stripe": "^22.5.0",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {

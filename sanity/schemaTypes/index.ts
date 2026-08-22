@@ -6,8 +6,10 @@ import activity from "./activity";
 import service from "./service";
 import sortie from "./sortie";
 import article from "./article";
+import booking from "./booking";
 import home from "./home";
 import about from "./about";
+import faq from "./faq";
 import siteSettings from "./siteSettings";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
@@ -19,11 +21,13 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   service,
   sortie,
   article,
+  booking,
   // Singletons
   home,
   about,
+  faq,
   siteSettings,
 ];
 
 /** Noms des documents singletons — un seul exemplaire, pas de liste. */
-export const SINGLETON_TYPES = new Set(["home", "about", "siteSettings"]);
+export const SINGLETON_TYPES = new Set(["home", "about", "faq", "siteSettings"]);

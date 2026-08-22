@@ -159,7 +159,7 @@ function SortiePopoverCard({ sortie }: { sortie: SortieEvent }) {
             Plus d&rsquo;infos
           </a>
           <a
-            href="/contact"
+            href={`/contact?sujet=${encodeURIComponent(sortie.title)}`}
             className="bg-coral-500 text-paper hover:bg-coral-600 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors"
           >
             Réserver

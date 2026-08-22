@@ -1,0 +1,41 @@
+---
+import PortableText from "@/components/portabletext/PortableText.astro";
+import type { FaqItem } from "@/lib/sanity/types";
+
+/**
+ * Accordéon de questions/réponses — pur HTML (<details>/<summary>), sans JS,
+ * réutilisé sur la page /faq et en fin de page d'accueil.
+ */
+interface Props {
+  items: FaqItem[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<div class:list={["divide-y divide-stone-300/70 rounded-3xl border border-stone-300/70 bg-paper", className]}>
+  {
+    items.map((item) => (
+      <details class="group px-6 py-5 first:rounded-t-3xl last:rounded-b-3xl">
+        <summary class="text-ink flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+          {item.question}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            class="h-5 w-5 shrink-0 text-stone-500 transition-transform duration-200 group-open:rotate-45"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" d="M12 5v14M5 12h14" />
+          </svg>
+        </summary>
+        <div class="prose prose-sm mt-3 max-w-none">
+          <PortableText value={item.answer} />
+        </div>
+      </details>
+    ))
+  }
+</div>

@@ -109,11 +109,47 @@ export default defineType({
     defineField({
       name: "registeredCount",
       title: "Nombre de places déjà prises",
-      description: "Mis à jour manuellement pour le moment (aucun système de réservation branché).",
+      description:
+        "Incrémenté automatiquement à chaque réservation payée en ligne. Peut aussi être ajusté manuellement (inscriptions prises par un autre canal).",
       type: "number",
       group: "planning",
       initialValue: 0,
       validation: (rule) => rule.min(0).integer(),
+    }),
+    defineField({
+      name: "bookingOpen",
+      title: "Ouvrir cette sortie à la réservation en ligne",
+      description:
+        "Tant que ce n'est pas coché, le site affiche \"Demander des infos\" (vers le contact) à la place du bouton de réservation, même si un tarif est renseigné ci-dessous.",
+      type: "boolean",
+      group: "planning",
+      initialValue: false,
+    }),
+    defineField({
+      name: "individualPrice",
+      title: "Tarif individuel (€)",
+      description: "Prix par personne pour une inscription individuelle/collective. Nombre seul, sans le symbole €.",
+      type: "number",
+      group: "planning",
+      validation: (rule) => rule.min(0),
+    }),
+    defineField({
+      name: "minParticipantsForConfirmed",
+      title: "Seuil de départ assuré",
+      description:
+        "Nombre d'inscrits individuels à partir duquel la sortie est affichée comme \"Départ assuré\". Purement informatif : ne bloque pas les réservations en dessous du seuil.",
+      type: "number",
+      group: "planning",
+      validation: (rule) => rule.min(1).integer(),
+    }),
+    defineField({
+      name: "privateGroupPrice",
+      title: "Tarif de privatisation (€, forfait groupe)",
+      description:
+        "Prix forfaitaire pour racheter toute la sortie (rachète toutes les places restantes d'un coup). Laisser vide pour ne pas proposer la privatisation sur cette sortie. Non proposée si des inscriptions individuelles existent déjà.",
+      type: "number",
+      group: "planning",
+      validation: (rule) => rule.min(0),
     }),
     defineField({
       name: "shortDescription",

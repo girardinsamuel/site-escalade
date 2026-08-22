@@ -18,8 +18,10 @@ Site vitrine éditorial pour une activité de moniteur d'escalade en milieu natu
 10. [Gestion des images](#10-gestion-des-images)
 11. [Déploiement Vercel](#11-déploiement-vercel)
 12. [Webhook Sanity → Vercel](#12-webhook-sanity--vercel)
-13. [Build production](#13-build-production)
-14. [Décisions techniques](#14-décisions-techniques)
+13. [Dataset de test (development) vs production](#13-dataset-de-test-development-vs-production)
+14. [Build production](#14-build-production)
+15. [Décisions techniques](#15-décisions-techniques)
+16. [Réservations en ligne](#16-réservations-en-ligne)
 
 ---
 
@@ -31,7 +33,8 @@ Site vitrine éditorial pour une activité de moniteur d'escalade en milieu natu
 | Interactivité | React, uniquement pour les îlots qui en ont réellement besoin (lightbox photo)                    |
 | CMS           | [Sanity](https://sanity.io) + Sanity Studio (projet séparé, dossier `/sanity`)                    |
 | Hébergement   | [Vercel](https://vercel.com), déploiement statique                                                |
-| Rendu         | 100 % SSG, sauf `/api/contact` (fonction serverless — seule route qui exige du serveur)           |
+| Rendu         | 100 % SSG, sauf les routes qui exigent réellement du serveur : `/contact` (bannière/pré-remplissage selon l'URL), `/api/contact`, `/api/bookings/create`, `/api/stripe/webhook` |
+| Paiement      | [Stripe](https://stripe.com) Checkout — voir [§ 16](#16-réservations-en-ligne)                    |
 
 Le frontend (racine du dépôt) et le Studio (`/sanity`) sont deux projets Node indépendants, avec chacun leur `package.json` — voir [§ 6](#6-structure-du-projet).
 
@@ -58,12 +61,16 @@ cd sanity && npm install && cd ..
 PUBLIC_SANITY_PROJECT_ID=      # obligatoire — depuis sanity.io/manage
 PUBLIC_SANITY_DATASET=production
 PUBLIC_SANITY_API_VERSION=2025-01-01
-SANITY_API_READ_TOKEN=         # optionnel — uniquement pour lire du contenu en brouillon
+SANITY_API_READ_TOKEN=         # obligatoire — le dataset est privé (voir § 16)
+SANITY_API_WRITE_TOKEN=        # requis pour les réservations en ligne (voir § 16)
 CONTACT_EMAIL_TO=              # optionnel — voir § formulaire de contact
-RESEND_API_KEY=                # optionnel — idem
+RESEND_API_KEY=                # optionnel — idem (aussi utilisé pour les e-mails de réservation)
+STRIPE_SECRET_KEY=             # requis pour activer les réservations en ligne (voir § 16)
+STRIPE_WEBHOOK_SECRET=         # idem
+VERCEL_DEPLOY_HOOK_URL=        # idem
 ```
 
-Ces variables sont déclarées et validées dans `astro.config.ts` via `astro:env` — toute variable `PUBLIC_*` manquante et sans valeur par défaut fait échouer le build avec un message explicite (comportement volontaire : mieux vaut un échec clair qu'un site à moitié configuré déployé silencieusement).
+Ces variables sont déclarées et validées dans `astro.config.ts` via `astro:env` — toute variable `PUBLIC_*` ou requise manquante et sans valeur par défaut fait échouer le build avec un message explicite (comportement volontaire : mieux vaut un échec clair qu'un site à moitié configuré déployé silencieusement).
 
 ### `/sanity` (`sanity/.env`, à créer depuis `sanity/.env.example`)
 
@@ -117,14 +124,17 @@ cd sanity && npm run deploy
 │   │   ├── articles/       ArticleCard, ArticleHeader, ArticleContent
 │   │   ├── portabletext/   Renderer Portable Text → HTML du design system
 │   │   ├── seo/            JsonLd (données structurées Schema.org)
-│   │   └── react/          Lightbox.tsx (seul composant hydraté du site)
+│   │   └── react/          Lightbox.tsx, SortiesCalendar.tsx, BookingForm.tsx (îlots hydratés)
 │   ├── layouts/BaseLayout.astro   HTML, head SEO, Header/Footer
-│   ├── pages/                     routes (voir § 7)
+│   ├── pages/                     routes (voir § 7), api/ (contact, bookings, stripe)
 │   ├── lib/
-│   │   ├── sanity/          client.ts, queries.ts (GROQ centralisé), image.ts, types.ts
+│   │   ├── sanity/          client.ts (lecture), serverClient.ts (écriture, API only), queries.ts, image.ts, types.ts
 │   │   ├── contact/         validation.ts, provider.ts (abstraction fournisseur e-mail)
+│   │   ├── booking/         validation.ts, stripe.ts, notifications.ts, types.ts (voir § 16)
+│   │   ├── email.ts         envoi Resend générique (partagé contact + réservations)
 │   │   ├── format.ts        formatage prix/dates
 │   │   ├── seo.ts           résolution des métadonnées SEO par page
+│   │   ├── calendar.ts      grille de mois (calendrier interactif)
 │   │   └── sortie.ts        calcul des places restantes, libellés statut/niveau
 │   └── styles/global.css    tokens du design system (@theme Tailwind v4)
 ├── sanity/                  Studio Sanity (projet indépendant, voir § 5)
@@ -155,7 +165,7 @@ Routes publiques :
 
 Le nom **Sortie** est utilisé partout (code, Studio, CMS) — jamais "Trip". Une Sortie `upcoming` apparaît au calendrier, une Sortie `completed` apparaît dans Aventures ; c'est le **même document**, distingué par son statut. Une Sortie `cancelled` n'apparaît dans aucune liste publique mais reste accessible par son URL directe.
 
-Les places restantes ne sont **jamais stockées** : `remainingPlaces = maxPlaces − registeredCount`, calculé dans `src/lib/sortie.ts`. `registeredCount` se met à jour manuellement dans le Studio tant qu'aucun système de réservation externe n'est branché (voir § 14).
+Les places restantes ne sont **jamais stockées** : `remainingPlaces = maxPlaces − registeredCount`, calculé dans `src/lib/sortie.ts`. `registeredCount` se met à jour manuellement dans le Studio tant qu'aucun système de réservation externe n'est branché (voir § 16).
 
 ## 8. Ajouter/modifier une prestation
 
@@ -170,9 +180,10 @@ Les places restantes ne sont **jamais stockées** : `remainingPlaces = maxPlaces
 1. Studio → **Sorties** → nouveau document.
 2. Statut : `À venir` tant que la sortie n'a pas eu lieu, puis basculer en `Terminée` après coup (même document, pas de duplication). `Annulée` si besoin.
 3. Renseigner activité, dates, lieu, niveau, nombre maximum de places.
-4. `Nombre de places déjà prises` se met à jour manuellement au fil des inscriptions (reçues par un canal externe au site pour l'instant — voir § 14).
+4. `Nombre de places déjà prises` s'incrémente automatiquement à chaque réservation payée en ligne (voir § 16) ; reste aussi modifiable à la main pour des inscriptions reçues par un autre canal.
 5. Cocher **Mettre en avant** pour la faire apparaître dans les sélections manuelles de la Home.
-6. Une fois la sortie terminée, ajouter une galerie photo et repasser le statut en `Terminée` pour l'afficher dans Aventures.
+6. Pour activer la réservation en ligne sur cette sortie : cocher **Ouvrir cette sortie à la réservation en ligne** et renseigner au moins le **Tarif individuel** (voir § 16 pour le détail des champs et le flux complet). Sans ça, le site affiche "Demander des infos" à la place du bouton de réservation.
+7. Une fois la sortie terminée, ajouter une galerie photo et repasser le statut en `Terminée` pour l'afficher dans Aventures.
 
 ## 10. Gestion des images
 
@@ -200,7 +211,55 @@ Pour qu'une publication dans le Studio déclenche un nouveau build automatiqueme
 
 Aucun polling n'est utilisé — le rebuild est entièrement piloté par événement.
 
-## 13. Build production
+## 13. Dataset de test (development) vs production
+
+Le nom du dataset n'est jamais codé en dur : il vient uniquement de `SANITY_STUDIO_DATASET` (Studio) et `PUBLIC_SANITY_DATASET` (site), voir [§ 3](#3-variables-denvironnement). Par défaut, ce dépôt n'en référence qu'un seul, `production`, utilisé à la fois par le Studio local et par le site déployé. Conséquence directe : **éditer/publier dans le Studio local édite déjà la production**, et si le webhook du [§ 12](#12-webhook-sanity--vercel) est actif, chaque publication — y compris pendant qu'on bricole du contenu de test — déclenche un rebuild du site live.
+
+### Créer un dataset de test
+
+1. [sanity.io/manage](https://sanity.io/manage) → votre projet → **Datasets** → **Add dataset** → nommer par ex. `development`, même visibilité privée que `production`.
+2. Pointer l'environnement **local uniquement** dessus (Vercel garde `production`, ses variables d'environnement sont indépendantes des fichiers `.env` locaux) :
+   - `sanity/.env` → `SANITY_STUDIO_DATASET=development`
+   - `.env` (racine) → `PUBLIC_SANITY_DATASET=development`
+3. Peupler avec les données de démo ([§ Données de démonstration](#données-de-démonstration)) et itérer librement — le Studio local (`http://localhost:3333`) pointe désormais sur `development`, sans aucun impact sur le site en ligne.
+
+### ⚠️ Restreindre le webhook à `production`
+
+Sur le webhook créé au [§ 12](#12-webhook-sanity--vercel), vérifier que son champ **Dataset** est bien fixé à `production`. Sans ça, publier dans `development` déclenche quand même un rebuild Vercel du site live.
+
+### Promouvoir le contenu `development` → `production`
+
+Une fois une base cohérente construite dans `development`, la migrer avec les commandes natives Sanity CLI (`npx sanity dataset …`, depuis `sanity/`) — **pas** en maintenant `import-demo-data.mjs` à jour à la main : ce script reste un générateur de données fictives de démo (voir [§ Données de démonstration](#données-de-démonstration)), pas un outil de migration de contenu réel.
+
+```bash
+cd sanity
+
+# 1. Sauvegarde de production AVANT toute opération — indispensable, aucun
+#    "undo" possible une fois l'import lancé.
+npx sanity dataset export production ./backup-production-$(date +%Y%m%d).tar.gz
+
+# 2. Export du dataset de test
+npx sanity dataset export development ./development.tar.gz
+
+# 3. Import dans production — --replace écrase silencieusement tout document
+#    existant partageant le même _id, sans confirmation supplémentaire.
+npx sanity dataset import ./development.tar.gz production --replace
+```
+
+**⚠️ Opérations dangereuses — à lire avant de lancer un import :**
+
+- `--replace` écrase les documents de `production` qui partagent le même `_id` que ceux de `development` — **irréversible** sans la sauvegarde de l'étape 1. Sans `--replace`, l'import échoue simplement sur les `_id` déjà existants (comportement par défaut, plus sûr pour un essai).
+- **Dès que le site est en ligne avec de vraies réservations**, ne plus jamais promouvoir les types `sortie` et `booking` depuis `development` :
+  - `booking` contient les réservations réelles des visiteurs (nom, e-mail, téléphone, paiement) — un dataset de test ne doit jamais en contenir de vraies, et un import risquerait de les écraser ou de les dupliquer.
+  - `sortie` porte `registeredCount`, incrémenté par le webhook Stripe à chaque paiement réel (voir [§ 16](#16-réservations-en-ligne)) — resynchroniser ce type depuis `development` **effacerait les inscriptions réelles déjà enregistrées**, même sans toucher aux documents `booking` eux-mêmes.
+  - Restreindre alors l'export aux seuls types de contenu éditorial :
+    ```bash
+    npx sanity dataset export development ./development.tar.gz \
+      --types activity,service,article,home,about,faq,siteSettings
+    ```
+- Avant la mise en ligne (aucune vraie réservation dans `production`), un `--replace` complet, sorties comprises, est sans risque — c'est le cas d'usage normal pour la toute première promotion du contenu.
+
+## 14. Build production
 
 ```bash
 npm install
@@ -209,7 +268,7 @@ npm run build    # build statique + fonction serverless /api/contact
 npm run preview  # sert dist/ localement pour vérification finale
 ```
 
-## 14. Décisions techniques
+## 15. Décisions techniques
 
 Choix pris lorsque le cahier des charges ne tranchait pas, documentés ici plutôt que dans le code :
 
@@ -218,9 +277,60 @@ Choix pris lorsque le cahier des charges ne tranchait pas, documentés ici plut�
 - **Portable Text** : renderer maison (`src/lib/portabletext.ts` + `PortableText.astro`), sans dépendance externe — le besoin éditorial reste simple (paragraphes, titres, listes, citations, liens, images). Le texte est toujours échappé avant réinjection HTML.
 - **Lightbox galerie** : composant React maison (`src/components/react/Lightbox.tsx`, `client:idle`), pas de librairie externe.
 - **Formulaire de contact** : `src/lib/contact/provider.ts` définit une interface `ContactProvider` ; par défaut les messages sont journalisés côté serveur. Pour un envoi réel, renseigner `CONTACT_EMAIL_TO` et `RESEND_API_KEY` (intégration [Resend](https://resend.com) via API REST directe, sans dépendance npm supplémentaire). Anti-spam : honeypot + délai minimum de soumission posé côté client — aucun CAPTCHA imposé.
-- **Réservations** : hors périmètre, volontairement. `registeredCount` est géré à la main dans le Studio. Le modèle `Sortie` reste assez sobre pour qu'un outil externe (YoPlanning ou autre) puisse être branché plus tard sans migration de schéma.
+- **Réservations** : implémentées nativement (Stripe Checkout), pas de YoPlanning — voir [§ 16](#16-réservations-en-ligne). `registeredCount` reste modifiable à la main dans le Studio pour les inscriptions reçues par un autre canal.
 - **Polices** : Fraunces (titres) + Inter (texte courant), auto-hébergées via `@fontsource-variable` — pas de requête vers Google Fonts.
 - **Lint/format** : Prettier (+ plugins Astro/Tailwind) uniquement ; pas d'ESLint ajouté pour l'instant, `astro check` couvrant déjà la vérification de types.
+
+## 16. Réservations en ligne
+
+Un visiteur peut réserver et payer une Sortie en ligne (Stripe Checkout), sans passer par un outil tiers (YoPlanning ou autre). Pas de backend dédié : deux routes serverless Vercel de plus (même mécanisme que `/api/contact`), Sanity comme unique base de données, Stripe pour le paiement, Resend pour les e-mails.
+
+### Deux modes de réservation
+
+- **Individuel** : chacun réserve sa place au **Tarif individuel**, dans la limite des places restantes.
+- **Privatisation** : un groupe rachète *toutes* les places restantes au **Tarif de privatisation** (un forfait total, pas un prix par personne). Seulement proposée si `Nombre de places déjà prises` est encore à 0 — impossible de privatiser une sortie déjà partagée avec des inconnus.
+
+Le seuil **Départ assuré** (`minParticipantsForConfirmed`) est purement informatif (badge sur la sortie) : il ne bloque pas les réservations en dessous du seuil. Gérer un seuil non atteint (rembourser, reporter) se fait à la main.
+
+### Activer la réservation sur une sortie
+
+Sur le document Sortie (groupe "Planning & places") : cocher **Ouvrir cette sortie à la réservation en ligne** et renseigner **Tarif individuel** (et éventuellement **Seuil de départ assuré** / **Tarif de privatisation**). Sans les deux premiers, le bouton "Réserver" n'apparaît jamais — le site affiche "Demander des infos" (vers `/contact`) à la place.
+
+### Configuration Stripe
+
+1. Créer un compte [Stripe](https://stripe.com) (gratuit). En mode **test**, tout est utilisable immédiatement sans vérification d'identité.
+2. Récupérer la **clé secrète** (Developers → API keys) → `STRIPE_SECRET_KEY`.
+3. Créer un endpoint webhook (Developers → Webhooks → Add endpoint) : URL = `https://votre-domaine/api/stripe/webhook`, événement à écouter : `checkout.session.completed`. Récupérer le **secret de signature** → `STRIPE_WEBHOOK_SECRET`.
+4. En local, tester avec [Stripe CLI](https://stripe.com/docs/stripe-cli) : `stripe login` **d'abord** (sans ça, `stripe listen` écoute sur un autre compte Stripe que celui de vos clés `.env` et ne transmet jamais rien — la console reste silencieuse, sans erreur explicite), puis `stripe listen --forward-to localhost:4321/api/stripe/webhook`, carte de test `4242 4242 4242 4242`.
+5. Coût : ~1,5 % + 0,25 € par paiement carte réussi (tarif standard Stripe UE), aucun abonnement ni frais fixe.
+
+### Configuration Resend (e-mails)
+
+Resend envoie à la fois les e-mails du formulaire de contact et ceux liés aux réservations (confirmation client + notification moniteur). Tout passe par `src/lib/email.ts` (un simple appel `fetch` vers l'API REST de Resend, sans dépendance npm).
+
+1. Créer un compte [Resend](https://resend.com) (gratuit — 100 e-mails/jour, 3 000/mois dans la limite du plan gratuit, largement suffisant ici).
+2. Récupérer une **clé API** (Dashboard → API Keys → Create API Key) → `RESEND_API_KEY` dans `.env`.
+3. Renseigner `CONTACT_EMAIL_TO` avec la **vraie boîte mail du moniteur** — c'est l'adresse qui recevra les messages du formulaire de contact et les notifications de nouvelle réservation. Sans `RESEND_API_KEY` ni `CONTACT_EMAIL_TO`, les e-mails sont simplement journalisés côté serveur (aucun envoi réel) — pratique en développement, insuffisant en production.
+4. **Limite importante tant qu'aucun domaine n'est vérifié** : Resend n'autorise l'envoi qu'avec l'adresse d'expéditeur "bac à sable" `onboarding@resend.dev` (codée en dur dans `src/lib/email.ts`), et seulement **vers l'adresse e-mail du compte Resend lui-même** — pas vers les vrais clients. Autrement dit, tant que l'étape 5 n'est pas faite, le module de réservation et le formulaire de contact ne peuvent pas encore envoyer de vrais e-mails à de vrais visiteurs. Concrètement, si `CONTACT_EMAIL_TO` (la boîte du moniteur) est différente de l'adresse du compte Resend, l'envoi vers `CONTACT_EMAIL_TO` échoue avec une erreur `403` (visible en local dans la console : `Échec de l'envoi via Resend (403)`) — alors que l'e-mail de confirmation client passe très bien si le client de test utilise cette même adresse de compte. C'est le comportement attendu, pas un bug : pour tester la notification moniteur avant l'étape 5, renseignez temporairement `CONTACT_EMAIL_TO` avec l'adresse de votre compte Resend.
+5. **Vérifier un domaine** (à faire quand le domaine du site est prêt) : Dashboard Resend → Domains → Add Domain → renseigner le domaine (ex. `mon-domaine.fr`) → ajouter les enregistrements DNS proposés (SPF, DKIM, éventuellement DMARC) chez le registrar/hébergeur DNS → attendre la vérification (quelques minutes à quelques heures selon la propagation DNS).
+6. Une fois le domaine vérifié, modifier la ligne `from:` dans [`src/lib/email.ts`](src/lib/email.ts) (actuellement `"Site escalade <onboarding@resend.dev>"`) pour utiliser une adresse du domaine vérifié, par exemple `"Site escalade <contact@mon-domaine.fr>"`. C'est le seul changement de code nécessaire — tout le reste (formulaire de contact, e-mails de réservation) fonctionne déjà sans modification.
+
+### Rebuild après paiement
+
+Le webhook (`src/pages/api/stripe/webhook.ts`) incrémente `registeredCount` de façon atomique dans Sanity, puis déclenche le **Deploy Hook Vercel** (`VERCEL_DEPLOY_HOOK_URL`, voir § 12) pour republier le site avec les places à jour. Le nombre de places affiché sur le site statique se met donc à jour après un rebuild (~1–2 min), pas instantanément — cohérent avec le choix SSG du projet.
+
+### Dataset Sanity privé
+
+Le dataset contient désormais des données personnelles de réservation (noms, e-mails, téléphones). Il doit donc être **privé** (sanity.io/manage → votre projet → Datasets → visibilité), avec `SANITY_API_READ_TOKEN` renseigné pour que le build puisse quand même tout lire. **Ce n'est pas une fonctionnalité payante** — le choix public/privé est disponible sur le plan gratuit de Sanity ; seuls le volume (requêtes/mois, utilisateurs du Studio) sont limités par les paliers payants, largement suffisants ici (~20 sorties/an).
+
+### Suivre les réservations
+
+- **Sanity Studio** : ouvrir une Sortie propose un sous-menu **Réservations** avec la liste de celles qui s'y rattachent (qui, combien de personnes, statut). La liste globale **Réservations** (menu principal) donne une vue transverse, triée par date.
+- **Dashboard Stripe** : historique des paiements, montants, remboursement en un clic, reçus automatiques — rien à développer pour ça.
+
+### Limites assumées (v1)
+
+Pas d'auto-remboursement/annulation en self-service (se fait à la main : remboursement dans Stripe, statut mis à jour dans le Studio) ; pas d'acompte (paiement intégral uniquement) ; un seul contact par réservation (nom/e-mail/téléphone) plutôt qu'un e-mail par participant.
 
 ## Données de démonstration
 
@@ -233,3 +343,5 @@ npm run demo:seed      # génère les visuels (ImageMagick requis) puis importe 
 ```
 
 Le script est idempotent (`_id` fixes, `createOrReplace`) : le relancer met simplement à jour le même contenu. Toutes les données sont explicitement fictives (noms, tarifs, textes marqués "à remplacer") — **aucune coordonnée, tarif ou qualification réelle n'a été inventée**, à remplacer avant mise en ligne.
+
+Deux sorties de démo ont la réservation en ligne activée (`bookingOpen`) pour tester le flux de bout en bout : une en mode individuel uniquement, une avec privatisation également proposée (voir [§ 16](#16-réservations-en-ligne)).

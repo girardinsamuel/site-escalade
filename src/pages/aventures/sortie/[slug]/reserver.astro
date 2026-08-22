@@ -1,0 +1,55 @@
+---
+import BookingForm from "@/components/react/BookingForm";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { formatDateRange } from "@/lib/format";
+import { getBookableSortieSlugs, getSortieBySlug } from "@/lib/sanity/queries";
+import { getRemainingPlaces } from "@/lib/sortie";
+
+export async function getStaticPaths() {
+  const slugs = await getBookableSortieSlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const sortie = await getSortieBySlug(slug);
+
+// Double vérification (getStaticPaths filtre déjà) : une sortie peut être
+// devenue complète/fermée entre le build et la visite.
+if (!sortie || !sortie.bookingOpen || sortie.individualPrice === undefined || getRemainingPlaces(sortie) <= 0) {
+  return Astro.redirect(`/aventures/sortie/${slug}`, 302);
+}
+---
+
+<BaseLayout title={`Réserver — ${sortie.title}`} description={sortie.shortDescription}>
+  <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-16 sm:pb-16 lg:pb-20">
+    <Container class="max-w-2xl">
+      <a href={`/aventures/sortie/${sortie.slug}`} class="text-coral-600 hover:text-coral-700 text-sm font-medium">
+        ← Retour à la sortie
+      </a>
+
+      <h1 class="font-display text-ink mt-4 text-3xl sm:text-4xl">Réserver : {sortie.title}</h1>
+      <p class="text-ink-soft mt-2">
+        {formatDateRange(sortie.startDate, sortie.endDate)} · {sortie.location}
+      </p>
+
+      <div class="bg-paper-dim mt-10 rounded-3xl border border-stone-300/70 p-6 lg:p-8">
+        <BookingForm
+          sortie={{
+            _id: sortie._id,
+            maxPlaces: sortie.maxPlaces,
+            registeredCount: sortie.registeredCount,
+            individualPrice: sortie.individualPrice,
+            privateGroupPrice: sortie.privateGroupPrice,
+          }}
+          client:load
+        />
+      </div>
+
+      <p class="text-stone-500 mt-6 text-xs">
+        Paiement sécurisé par Stripe. Vous recevrez un e-mail de confirmation une fois le paiement validé.
+      </p>
+    </Container>
+  </Section>
+</BaseLayout>

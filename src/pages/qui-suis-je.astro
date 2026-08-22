@@ -61,6 +61,15 @@ const about = await getAbout();
           </Section>
         )}
 
+        {about.engagementSyndical && about.engagementSyndical.length > 0 && (
+          <Section tone="paper">
+            <Container class="max-w-3xl border-t border-stone-300/70 pt-16">
+              <h2 class="font-display text-ink text-2xl sm:text-3xl">Engagement syndical</h2>
+              <PortableText value={about.engagementSyndical} class="prose prose-lg mt-6" />
+            </Container>
+          </Section>
+        )}
+
         {about.gallery && about.gallery.length > 0 && (
           <Section tone="dim">
             <Container>

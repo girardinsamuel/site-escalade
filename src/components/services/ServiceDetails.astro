@@ -1,7 +1,9 @@
 ---
 import Button from "@/components/ui/Button.astro";
+import WhatsAppButton from "@/components/ui/WhatsAppButton.astro";
 import { formatDuration, formatGroupSize, formatPriceFrom } from "@/lib/format";
 import { DIFFICULTY_LABELS } from "@/lib/sortie";
+import { buildActivityInquiryMessage } from "@/lib/whatsapp";
 import type { Service } from "@/lib/sanity/types";
 
 interface Props {
@@ -63,5 +65,12 @@ const durationLabel = formatDuration(service.minDurationDays, service.maxDuratio
     }
   </dl>
 
-  <Button href="/contact" class="mt-6 w-full"> Me contacter pour réserver </Button>
+  <Button href={`/contact?sujet=${encodeURIComponent(service.title)}`} class="mt-6 w-full">
+    Me contacter pour réserver
+  </Button>
+  <WhatsAppButton
+    label="Demander des infos"
+    message={buildActivityInquiryMessage(service.title)}
+    class="mt-3 w-full"
+  />
 </aside>

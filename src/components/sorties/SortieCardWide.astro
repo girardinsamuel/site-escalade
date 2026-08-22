@@ -1,4 +1,5 @@
 ---
+import ActivityIcon from "@/components/activities/ActivityIcon.astro";
 import DifficultyBadge from "@/components/sorties/DifficultyBadge.astro";
 import SortieStatus from "@/components/sorties/SortieStatus.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
@@ -32,6 +33,9 @@ const full = isFull(sortie);
       <SortieStatus status={sortie.status} />
       <DifficultyBadge difficulty={sortie.difficulty} />
     </div>
+    <span class="bg-paper/90 text-coral-600 absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full shadow backdrop-blur-sm">
+      <ActivityIcon slug={sortie.activity.slug} />
+    </span>
   </div>
 
   <div class="flex flex-1 flex-col justify-center gap-1.5 p-5 sm:p-6">
