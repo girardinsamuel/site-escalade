@@ -1,0 +1,46 @@
+---
+import SanityImage from "@/components/ui/SanityImage.astro";
+import Lightbox from "@/components/react/Lightbox";
+import { buildResponsiveImage } from "@/lib/sanity/image";
+import type { SanityImage as SanityImageType } from "@/lib/sanity/types";
+
+interface Props {
+  images: SanityImageType[];
+  class?: string;
+}
+
+const { images, class: className } = Astro.props;
+---
+
+{
+  images.length > 0 && (
+    <div class:list={["grid grid-cols-2 gap-3 sm:grid-cols-3", className]}>
+      {images.map((image) => {
+        const { width, height } = image.asset.metadata.dimensions;
+        const full = buildResponsiveImage(image, width, height, 1800);
+        return (
+          <button
+            type="button"
+            data-lightbox
+            data-full-src={full.src}
+            data-full-srcset={full.srcset}
+            data-width={full.width}
+            data-height={full.height}
+            data-alt={image.alt}
+            class="group bg-paper-dim focus-visible:outline-petrol-500 aspect-square overflow-hidden rounded-md focus-visible:outline-2 focus-visible:outline-offset-2"
+            aria-label={`Agrandir la photo : ${image.alt}`}
+          >
+            <SanityImage
+              image={image}
+              aspectRatio={1}
+              maxWidth={500}
+              sizes="(min-width: 640px) 30vw, 45vw"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+            />
+          </button>
+        );
+      })}
+      <Lightbox client:idle />
+    </div>
+  )
+}

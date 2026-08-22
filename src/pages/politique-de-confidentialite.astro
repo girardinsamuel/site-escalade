@@ -1,0 +1,62 @@
+---
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getSiteSettings } from "@/lib/sanity/queries";
+
+const siteSettings = await getSiteSettings();
+---
+
+<BaseLayout
+  title="Politique de confidentialité"
+  description="Politique de confidentialité et gestion des données personnelles."
+>
+  <Section tone="paper" class="pt-14 pb-16 lg:pt-20 lg:pb-24">
+    <Container class="max-w-3xl">
+      <h1 class="font-display text-ink text-3xl sm:text-4xl">Politique de confidentialité</h1>
+
+      <div class="prose prose-lg mt-8">
+        <p>
+          <em
+            >Page à relire et compléter avant mise en ligne selon les traitements de données
+            réellement en place.</em
+          >
+        </p>
+
+        <h2>Données collectées</h2>
+        <p>
+          Le formulaire de contact de ce site collecte les informations suivantes : nom, adresse
+          e-mail, numéro de téléphone (facultatif), sujet et contenu du message. Ces informations
+          sont utilisées uniquement pour répondre à votre demande.
+        </p>
+
+        <h2>Destinataire des données</h2>
+        <p>
+          Les messages envoyés via le formulaire de contact sont transmis directement à {
+            siteSettings?.siteName ?? "l'éditeur du site"
+          } par e-mail. Aucune donnée n'est vendue ni transmise à des tiers à des fins commerciales.
+        </p>
+
+        <h2>Durée de conservation</h2>
+        <p>
+          Les messages sont conservés le temps nécessaire au traitement de votre demande, puis
+          supprimés.
+        </p>
+
+        <h2>Vos droits</h2>
+        <p>
+          Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un
+          droit d'accès, de rectification et de suppression des données vous concernant. Pour
+          l'exercer, contactez{" "}
+          {siteSettings?.email ?? "[email]"}.
+        </p>
+
+        <h2>Cookies</h2>
+        <p>
+          Ce site n'utilise pas de cookies de suivi ni d'outils d'analyse tiers. Le stockage local
+          du navigateur n'est utilisé, le cas échéant, que pour des besoins strictement techniques.
+        </p>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

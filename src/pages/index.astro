@@ -1,0 +1,139 @@
+---
+import ActivityCard from "@/components/activities/ActivityCard.astro";
+import ServiceCard from "@/components/services/ServiceCard.astro";
+import SortieCard from "@/components/sorties/SortieCard.astro";
+import PortableText from "@/components/portabletext/PortableText.astro";
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/ui/Container.astro";
+import SanityImage from "@/components/ui/SanityImage.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getHome } from "@/lib/sanity/queries";
+
+const home = await getHome();
+---
+
+<BaseLayout
+  title={home?.heroTitle ?? "Moniteur d'escalade en milieu naturel"}
+  description={home?.heroSubtitle}
+  seo={home?.seo}
+  image={home?.heroImage}
+>
+  {
+    home ? (
+      <>
+        <section class="relative">
+          <div class="aspect-[4/5] w-full sm:aspect-[16/9] lg:aspect-[21/9]">
+            <SanityImage
+              image={home.heroImage}
+              maxWidth={2000}
+              sizes="100vw"
+              loading="eager"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="from-ink/70 via-ink/10 absolute inset-0 bg-gradient-to-t to-transparent" />
+          <div class="absolute inset-x-0 bottom-0">
+            <Container class="pb-10 sm:pb-14 lg:pb-20">
+              <h1 class="font-display text-paper max-w-3xl text-4xl font-medium sm:text-5xl lg:text-6xl">
+                {home.heroTitle}
+              </h1>
+              {home.heroSubtitle && (
+                <p class="text-paper/90 mt-4 max-w-xl text-lg">{home.heroSubtitle}</p>
+              )}
+            </Container>
+          </div>
+        </section>
+
+        {home.introduction && (
+          <Section tone="paper">
+            <Container class="max-w-3xl">
+              <PortableText value={home.introduction} class="prose prose-lg" />
+            </Container>
+          </Section>
+        )}
+
+        {home.featuredActivities?.length > 0 && (
+          <Section tone="dim">
+            <Container>
+              <div class="flex items-end justify-between gap-4">
+                <h2 class="font-display text-ink text-2xl sm:text-3xl">Les activités</h2>
+                <a
+                  href="/activites"
+                  class="text-petrol-600 hover:text-petrol-700 text-sm font-medium"
+                >
+                  Toutes les activités →
+                </a>
+              </div>
+              <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {home.featuredActivities.map((activity) => (
+                  <ActivityCard activity={activity} />
+                ))}
+              </div>
+            </Container>
+          </Section>
+        )}
+
+        {home.featuredServices?.length > 0 && (
+          <Section tone="paper">
+            <Container>
+              <div class="flex items-end justify-between gap-4">
+                <h2 class="font-display text-ink text-2xl sm:text-3xl">Prestations à découvrir</h2>
+              </div>
+              <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {home.featuredServices.map((service) => (
+                  <ServiceCard service={service} />
+                ))}
+              </div>
+            </Container>
+          </Section>
+        )}
+
+        {home.featuredSorties?.length > 0 && (
+          <Section tone="dim">
+            <Container>
+              <div class="flex items-end justify-between gap-4">
+                <h2 class="font-display text-ink text-2xl sm:text-3xl">Sorties à ne pas manquer</h2>
+                <a
+                  href="/calendrier"
+                  class="text-petrol-600 hover:text-petrol-700 text-sm font-medium"
+                >
+                  Voir le calendrier →
+                </a>
+              </div>
+              <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {home.featuredSorties.map((sortie) => (
+                  <SortieCard sortie={sortie} />
+                ))}
+              </div>
+            </Container>
+          </Section>
+        )}
+
+        <Section tone="ink">
+          <Container class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <h2 class="font-display text-paper max-w-xl text-2xl sm:text-3xl">
+              Envie de grimper ensemble&nbsp;? Parlons de votre projet.
+            </h2>
+            <Button
+              href={home.ctaHref ?? "/contact"}
+              variant="secondary"
+              class="!border-paper/40 !text-paper hover:!border-paper"
+            >
+              {home.ctaLabel ?? "Me contacter"}
+            </Button>
+          </Container>
+        </Section>
+      </>
+    ) : (
+      <Section tone="paper" class="min-h-[60vh]">
+        <Container class="flex min-h-[50vh] flex-col items-center justify-center text-center">
+          <h1 class="font-display text-ink text-3xl">Moniteur d'escalade en milieu naturel</h1>
+          <p class="text-ink-soft mt-4 max-w-md">
+            Le contenu de la page d'accueil n'a pas encore été renseigné dans Sanity Studio.
+          </p>
+        </Container>
+      </Section>
+    )
+  }
+</BaseLayout>

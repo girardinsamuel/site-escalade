@@ -1,0 +1,45 @@
+---
+import DifficultyBadge from "@/components/sorties/DifficultyBadge.astro";
+import SortieStatus from "@/components/sorties/SortieStatus.astro";
+import SanityImage from "@/components/ui/SanityImage.astro";
+import { formatDateRange } from "@/lib/format";
+import { getRemainingPlaces, isFull } from "@/lib/sortie";
+import type { SortieSummary } from "@/lib/sanity/types";
+
+interface Props {
+  sortie: SortieSummary;
+}
+
+const { sortie } = Astro.props;
+const remaining = getRemainingPlaces(sortie);
+const full = isFull(sortie);
+---
+
+<a href={`/aventures/sortie/${sortie.slug}`} class="group block">
+  <div class="bg-paper-dim aspect-[3/2] overflow-hidden rounded-md">
+    <SanityImage
+      image={sortie.coverImage}
+      aspectRatio={3 / 2}
+      maxWidth={800}
+      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+    />
+  </div>
+  <div class="mt-4 flex flex-wrap items-center gap-2">
+    <SortieStatus status={sortie.status} />
+    <DifficultyBadge difficulty={sortie.difficulty} />
+  </div>
+  <h3 class="font-display text-ink mt-2 text-xl">{sortie.title}</h3>
+  <p class="mt-1 text-sm text-stone-500">
+    {formatDateRange(sortie.startDate, sortie.endDate)} · {sortie.location}
+  </p>
+  {
+    sortie.status === "upcoming" && (
+      <p class:list={["mt-2 text-sm font-medium", full ? "text-clay-600" : "text-petrol-600"]}>
+        {full
+          ? "Complet"
+          : `${remaining} place${remaining > 1 ? "s" : ""} restante${remaining > 1 ? "s" : ""}`}
+      </p>
+    )
+  }
+</a>

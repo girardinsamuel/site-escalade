@@ -1,0 +1,68 @@
+---
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getSiteSettings } from "@/lib/sanity/queries";
+
+const siteSettings = await getSiteSettings();
+---
+
+<BaseLayout title="Mentions légales" description="Mentions légales du site.">
+  <Section tone="paper" class="pt-14 pb-16 lg:pt-20 lg:pb-24">
+    <Container class="max-w-3xl">
+      <h1 class="font-display text-ink text-3xl sm:text-4xl">Mentions légales</h1>
+
+      <div class="prose prose-lg mt-8">
+        <p>
+          <em>
+            Page à compléter avec les informations réelles avant mise en ligne — les champs entre
+            crochets sont des exemples de structure, pas des informations réelles.
+          </em>
+        </p>
+
+        <h2>Éditeur du site</h2>
+        <p>
+          [Prénom Nom] — Moniteur d'escalade, [statut juridique, ex. entreprise individuelle]
+          <br />
+          SIRET : [numéro SIRET]
+          <br />
+          Adresse : {siteSettings?.address ?? "[adresse]"}
+          <br />
+          E-mail : {siteSettings?.email ?? "[email]"}
+          {
+            siteSettings?.phone && (
+              <>
+                <br />
+                Téléphone : {siteSettings.phone}
+              </>
+            )
+          }
+        </p>
+
+        <h2>Directeur de la publication</h2>
+        <p>[Prénom Nom]</p>
+
+        <h2>Hébergement</h2>
+        <p>
+          Le site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723,
+          États-Unis.
+          <br />
+          Le contenu éditorial est géré via Sanity.io (Sanity Inc.).
+        </p>
+
+        <h2>Propriété intellectuelle</h2>
+        <p>
+          L'ensemble des contenus présents sur ce site (textes, photographies, logos) est la
+          propriété de [Prénom Nom] sauf mention contraire, et ne peut être reproduit sans
+          autorisation préalable.
+        </p>
+
+        <h2>Qualifications professionnelles</h2>
+        <p>
+          Les diplômes et qualifications mentionnés sur le site sont détaillés sur la page{" "}
+          <a href="/qui-suis-je">Qui suis-je</a>.
+        </p>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import ActivityList from "@/components/activities/ActivityList.astro";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getActivities } from "@/lib/sanity/queries";
+
+const activities = await getActivities();
+---
+
+<BaseLayout
+  title="Activités"
+  description="Escalade, grande voie et via ferrata en milieu naturel, encadrées en petit groupe."
+>
+  <Section tone="paper" class="pt-14 pb-10 lg:pt-20">
+    <Container>
+      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">Activités</h1>
+      <p class="text-ink-soft mt-4 max-w-xl text-lg">
+        Trois façons d'aborder la falaise et la montagne, du premier contact avec le rocher aux
+        courses engagées.
+      </p>
+    </Container>
+  </Section>
+
+  <Section tone="paper" class="pt-0">
+    <Container>
+      <ActivityList activities={activities} />
+    </Container>
+  </Section>
+</BaseLayout>

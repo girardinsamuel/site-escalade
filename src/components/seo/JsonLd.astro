@@ -1,0 +1,11 @@
+---
+interface Props {
+  data: Record<string, unknown>;
+}
+
+const { data } = Astro.props;
+// Échappe les "<" pour empêcher qu'un texte issu du CMS ne referme la balise <script>.
+const json = JSON.stringify(data).replace(/</g, "\\u003c");
+---
+
+<script type="application/ld+json" set:html={json} is:inline />

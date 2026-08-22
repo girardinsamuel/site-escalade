@@ -1,0 +1,47 @@
+---
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "ghost";
+  size?: "sm" | "md";
+  class?: string;
+  type?: "button" | "submit";
+  disabled?: boolean;
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  class: className,
+  type = "button",
+  disabled = false,
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol-500 disabled:cursor-not-allowed disabled:opacity-50";
+
+const sizes = {
+  sm: "px-4 py-2 text-sm",
+  md: "px-6 py-3 text-[0.95rem]",
+};
+
+const variants = {
+  primary: "bg-ink text-paper hover:bg-petrol-700",
+  secondary: "bg-transparent text-ink border border-ink/30 hover:border-ink",
+  ghost: "bg-transparent text-ink hover:bg-paper-dim",
+};
+
+const classes = [base, sizes[size], variants[variant], className];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes} aria-disabled={disabled}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={classes} disabled={disabled}>
+      <slot />
+    </button>
+  )
+}

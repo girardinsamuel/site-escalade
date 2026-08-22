@@ -1,0 +1,51 @@
+---
+import { buildResponsiveImage } from "@/lib/sanity/image";
+import type { SanityImage } from "@/lib/sanity/types";
+
+interface Props {
+  image: SanityImage;
+  /** Ratio largeur/hauteur souhaité (ex. 4/3, 16/9, 1). Par défaut : ratio d'origine. */
+  aspectRatio?: number;
+  /** Plus grande taille réellement affichée pour cet usage (évite de générer une image inutilement grande). */
+  maxWidth?: number;
+  sizes?: string;
+  loading?: "lazy" | "eager";
+  class?: string;
+  /** Texte alternatif de remplacement (par défaut : celui renseigné dans Sanity). */
+  alt?: string;
+}
+
+const {
+  image,
+  aspectRatio,
+  maxWidth = 2000,
+  sizes = "100vw",
+  loading = "lazy",
+  class: className,
+  alt,
+} = Astro.props;
+
+const { width: originalWidth, height: originalHeight } = image.asset.metadata.dimensions;
+const ratio = aspectRatio ?? originalWidth / originalHeight;
+const targetWidth = Math.min(originalWidth, maxWidth);
+const targetHeight = Math.round(targetWidth / ratio);
+
+const { src, srcset, width, height } = buildResponsiveImage(
+  image,
+  targetWidth,
+  targetHeight,
+  maxWidth,
+);
+---
+
+<img
+  src={src}
+  srcset={srcset}
+  sizes={sizes}
+  width={width}
+  height={height}
+  alt={alt ?? image.alt}
+  loading={loading}
+  decoding="async"
+  class={className}
+/>

@@ -1,0 +1,24 @@
+---
+interface Props {
+  tone?: "petrol" | "stone" | "clay";
+  class?: string;
+}
+
+const { tone = "stone", class: className } = Astro.props;
+
+const tones: Record<NonNullable<Props["tone"]>, string> = {
+  petrol: "bg-petrol-50 text-petrol-700",
+  stone: "bg-stone-100 text-stone-700",
+  clay: "bg-clay-100 text-clay-600",
+};
+---
+
+<span
+  class:list={[
+    "inline-flex items-center rounded-sm px-2.5 py-1 text-xs font-medium tracking-wide uppercase",
+    tones[tone],
+    className,
+  ]}
+>
+  <slot />
+</span>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  class?: string;
+  /** Fond alterné pour rythmer les sections éditoriales. */
+  tone?: "paper" | "dim" | "ink";
+  as?: keyof HTMLElementTagNameMap;
+}
+
+const { class: className, tone = "paper", as: Tag = "section" } = Astro.props;
+
+const toneClasses: Record<NonNullable<Props["tone"]>, string> = {
+  paper: "bg-paper text-ink",
+  dim: "bg-paper-dim text-ink",
+  ink: "bg-ink text-paper",
+};
+---
+
+<Tag class:list={["py-16 sm:py-20 lg:py-28", toneClasses[tone], className]}>
+  <slot />
+</Tag>

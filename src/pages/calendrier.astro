@@ -1,0 +1,51 @@
+---
+import SortieCard from "@/components/sorties/SortieCard.astro";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getUpcomingSorties } from "@/lib/sanity/queries";
+
+const sorties = await getUpcomingSorties();
+---
+
+<BaseLayout
+  title="Calendrier"
+  description="Les prochaines sorties encadrées, dates, lieux et places disponibles."
+>
+  <Section tone="paper" class="pt-14 pb-10 lg:pt-20">
+    <Container>
+      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">Calendrier</h1>
+      <p class="text-ink-soft mt-4 max-w-xl text-lg">
+        Les prochaines sorties encadrées. Les inscriptions se font par contact direct.
+      </p>
+    </Container>
+  </Section>
+
+  <Section tone="paper" class="pt-0">
+    <Container>
+      {
+        sorties.length > 0 ? (
+          <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {sorties.map((sortie) => (
+              <SortieCard sortie={sortie} />
+            ))}
+          </div>
+        ) : (
+          <div class="flex flex-col items-center gap-3 rounded-lg border border-dashed border-stone-300 py-20 text-center">
+            <p class="font-display text-ink text-xl">Aucune sortie programmée pour le moment</p>
+            <p class="text-ink-soft max-w-md">
+              Le calendrier est mis à jour régulièrement — revenez bientôt, ou contactez-moi pour
+              organiser une sortie sur mesure.
+            </p>
+            <a
+              href="/contact"
+              class="text-petrol-600 hover:text-petrol-700 mt-2 text-sm font-medium"
+            >
+              Me contacter →
+            </a>
+          </div>
+        )
+      }
+    </Container>
+  </Section>
+</BaseLayout>

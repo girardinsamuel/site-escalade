@@ -1,0 +1,67 @@
+---
+import Button from "@/components/ui/Button.astro";
+import { formatDateRange } from "@/lib/format";
+import { DIFFICULTY_LABELS, getRemainingPlaces, isFull } from "@/lib/sortie";
+import type { Sortie } from "@/lib/sanity/types";
+
+interface Props {
+  sortie: Sortie;
+}
+
+const { sortie } = Astro.props;
+const remaining = getRemainingPlaces(sortie);
+const full = isFull(sortie);
+---
+
+<aside class="bg-paper-dim rounded-lg border border-stone-300/70 p-6 lg:p-8">
+  <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Informations pratiques</h2>
+
+  <dl class="mt-5 space-y-4 text-sm">
+    <div>
+      <dt class="text-stone-500">Dates</dt>
+      <dd class="text-ink mt-0.5 font-medium">
+        {formatDateRange(sortie.startDate, sortie.endDate)}
+      </dd>
+    </div>
+    <div>
+      <dt class="text-stone-500">Lieu</dt>
+      <dd class="text-ink mt-0.5 font-medium">{sortie.location}</dd>
+    </div>
+    <div>
+      <dt class="text-stone-500">Niveau</dt>
+      <dd class="text-ink mt-0.5 font-medium">{DIFFICULTY_LABELS[sortie.difficulty]}</dd>
+    </div>
+    {
+      sortie.status === "upcoming" && (
+        <div>
+          <dt class="text-stone-500">Places</dt>
+          <dd class:list={["mt-0.5 font-medium", full ? "text-clay-600" : "text-ink"]}>
+            {full
+              ? "Complet"
+              : `${remaining} place${remaining > 1 ? "s" : ""} restante${remaining > 1 ? "s" : ""} sur ${sortie.maxPlaces}`}
+          </dd>
+        </div>
+      )
+    }
+  </dl>
+
+  {
+    sortie.status === "upcoming" && !full && (
+      <Button href="/contact" class="mt-6 w-full">
+        Me contacter pour s'inscrire
+      </Button>
+    )
+  }
+  {
+    sortie.status === "upcoming" && full && (
+      <p class="mt-6 text-sm text-stone-500">
+        Cette sortie est complète. Contactez-moi pour être prévenu·e d'une prochaine date.
+      </p>
+    )
+  }
+  {
+    sortie.status === "cancelled" && (
+      <p class="text-clay-600 mt-6 text-sm">Cette sortie a été annulée.</p>
+    )
+  }
+</aside>

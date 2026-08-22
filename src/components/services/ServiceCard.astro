@@ -1,0 +1,36 @@
+---
+import Badge from "@/components/ui/Badge.astro";
+import SanityImage from "@/components/ui/SanityImage.astro";
+import { formatPriceFrom } from "@/lib/format";
+import type { ServiceSummary } from "@/lib/sanity/types";
+
+interface Props {
+  service: ServiceSummary;
+}
+
+const { service } = Astro.props;
+const price = service.minIndividualPrice ?? service.minGroupPrice;
+---
+
+<a href={`/prestations/${service.slug}`} class="group block">
+  <div class="bg-paper-dim aspect-[3/2] overflow-hidden rounded-md">
+    <SanityImage
+      image={service.coverImage}
+      aspectRatio={3 / 2}
+      maxWidth={800}
+      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+    />
+  </div>
+  <Badge tone="petrol" class="mt-4">{service.activity.title}</Badge>
+  <h3 class="font-display text-ink mt-2 text-xl">{service.title}</h3>
+  <p class="text-ink-soft mt-1 text-sm">{service.shortDescription}</p>
+  <div class="mt-2 flex items-center justify-between text-sm">
+    {service.location && <span class="text-stone-500">{service.location}</span>}
+    {
+      price !== undefined && (
+        <span class="text-petrol-600 font-medium">{formatPriceFrom(price)}</span>
+      )
+    }
+  </div>
+</a>

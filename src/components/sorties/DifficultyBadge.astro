@@ -1,0 +1,13 @@
+---
+import Badge from "@/components/ui/Badge.astro";
+import { DIFFICULTY_LABELS } from "@/lib/sortie";
+import type { Difficulty } from "@/lib/sanity/types";
+
+interface Props {
+  difficulty: Difficulty;
+}
+
+const { difficulty } = Astro.props;
+---
+
+<Badge tone="stone">{DIFFICULTY_LABELS[difficulty]}</Badge>

@@ -1,0 +1,66 @@
+/** Formatage centralisé des prix et dates — le CMS ne stocke que des nombres/ISO. */
+
+const priceFormatter = new Intl.NumberFormat("fr-FR", {
+  style: "currency",
+  currency: "EUR",
+  maximumFractionDigits: 0,
+});
+
+/** 120 → "120 €" */
+export function formatPrice(amount: number): string {
+  return priceFormatter.format(amount);
+}
+
+/** 120 → "À partir de 120 €" */
+export function formatPriceFrom(amount: number): string {
+  return `À partir de ${formatPrice(amount)}`;
+}
+
+const dateFormatter = new Intl.DateTimeFormat("fr-FR", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+const dateTimeFormatter = new Intl.DateTimeFormat("fr-FR", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+const dayMonthFormatter = new Intl.DateTimeFormat("fr-FR", {
+  day: "numeric",
+  month: "long",
+});
+
+/** ISO date → "21 août 2026" */
+export function formatDate(iso: string): string {
+  return dateFormatter.format(new Date(iso));
+}
+
+/** ISO date → "21 août 2026, 09:00" */
+export function formatDateTime(iso: string): string {
+  return dateTimeFormatter.format(new Date(iso));
+}
+
+/**
+ * Formate une plage de dates pour une Sortie. Si startDate et endDate
+ * tombent le même mois/année, condense l'affichage ("21 → 23 août 2026").
+ */
+export function formatDateRange(startIso: string, endIso?: string): string {
+  if (!endIso) return formatDate(startIso);
+
+  const start = new Date(startIso);
+  const end = new Date(endIso);
+  if (start.toDateString() === end.toDateString()) return formatDate(startIso);
+
+  const sameMonthYear =
+    start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear();
+  if (sameMonthYear) {
+    return `${dayMonthFormatter.format(start).split(" ")[0]} → ${formatDate(endIso)}`;
+  }
+
+  return `${formatDate(startIso)} → ${formatDate(endIso)}`;
+}

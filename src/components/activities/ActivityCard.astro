@@ -1,0 +1,30 @@
+---
+import SanityImage from "@/components/ui/SanityImage.astro";
+import { formatPriceFrom } from "@/lib/format";
+import type { ActivitySummary } from "@/lib/sanity/types";
+
+interface Props {
+  activity: ActivitySummary;
+}
+
+const { activity } = Astro.props;
+---
+
+<a href={`/activites/${activity.slug}`} class="group block">
+  <div class="bg-paper-dim aspect-[4/5] overflow-hidden rounded-md">
+    <SanityImage
+      image={activity.coverImage}
+      aspectRatio={4 / 5}
+      maxWidth={800}
+      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+    />
+  </div>
+  <h3 class="font-display text-ink mt-4 text-xl">{activity.title}</h3>
+  <p class="text-ink-soft mt-1 text-sm">{activity.shortDescription}</p>
+  {
+    activity.minPrice !== undefined && (
+      <p class="text-petrol-600 mt-2 text-sm font-medium">{formatPriceFrom(activity.minPrice)}</p>
+    )
+  }
+</a>

@@ -1,0 +1,15 @@
+---
+import PortableText from "@/components/portabletext/PortableText.astro";
+import Container from "@/components/ui/Container.astro";
+import type { Article } from "@/lib/sanity/types";
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+---
+
+<Container class="max-w-3xl py-12 lg:py-16">
+  <PortableText value={article.content} class="prose prose-lg" />
+</Container>

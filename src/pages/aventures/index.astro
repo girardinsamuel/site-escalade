@@ -1,0 +1,56 @@
+---
+import ArticleCard from "@/components/articles/ArticleCard.astro";
+import SortieCard from "@/components/sorties/SortieCard.astro";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getArticles, getCompletedSorties } from "@/lib/sanity/queries";
+
+const [sorties, articles] = await Promise.all([getCompletedSorties(), getArticles()]);
+---
+
+<BaseLayout
+  title="Aventures"
+  description="Le récit des sorties passées et quelques carnets de route."
+>
+  <Section tone="paper" class="pt-14 pb-10 lg:pt-20">
+    <Container>
+      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">Aventures</h1>
+      <p class="text-ink-soft mt-4 max-w-xl text-lg">
+        Le récit en images des dernières sorties, et quelques carnets de route.
+      </p>
+    </Container>
+  </Section>
+
+  <Section tone="paper" class="pt-0">
+    <Container>
+      <h2 class="font-display text-ink text-2xl sm:text-3xl">Dernières sorties</h2>
+      {
+        sorties.length > 0 ? (
+          <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {sorties.map((sortie) => (
+              <SortieCard sortie={sortie} />
+            ))}
+          </div>
+        ) : (
+          <p class="text-ink-soft mt-6">Aucune sortie passée à afficher pour le moment.</p>
+        )
+      }
+    </Container>
+  </Section>
+
+  {
+    articles.length > 0 && (
+      <Section tone="dim">
+        <Container>
+          <h2 class="font-display text-ink text-2xl sm:text-3xl">Articles</h2>
+          <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article) => (
+              <ArticleCard article={article} />
+            ))}
+          </div>
+        </Container>
+      </Section>
+    )
+  }
+</BaseLayout>

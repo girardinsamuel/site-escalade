@@ -1,0 +1,67 @@
+---
+import ActivityHeader from "@/components/activities/ActivityHeader.astro";
+import ServiceList from "@/components/services/ServiceList.astro";
+import Gallery from "@/components/ui/Gallery.astro";
+import PortableText from "@/components/portabletext/PortableText.astro";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getActivityBySlug, getActivitySlugs, getServicesByActivity } from "@/lib/sanity/queries";
+
+export async function getStaticPaths() {
+  const slugs = await getActivitySlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const activity = await getActivityBySlug(slug);
+
+if (!activity) {
+  return Astro.redirect("/activites", 404);
+}
+
+const services = await getServicesByActivity(activity._id);
+---
+
+<BaseLayout
+  title={activity.title}
+  description={activity.shortDescription}
+  seo={activity.seo}
+  image={activity.coverImage}
+>
+  <ActivityHeader activity={activity} />
+
+  {
+    activity.description && (
+      <Section tone="paper">
+        <Container class="max-w-3xl">
+          <PortableText value={activity.description} class="prose prose-lg" />
+        </Container>
+      </Section>
+    )
+  }
+
+  {
+    services.length > 0 && (
+      <Section tone="dim">
+        <Container>
+          <h2 class="font-display text-ink text-2xl sm:text-3xl">Prestations</h2>
+          <div class="mt-10">
+            <ServiceList services={services} />
+          </div>
+        </Container>
+      </Section>
+    )
+  }
+
+  {
+    activity.gallery && activity.gallery.length > 0 && (
+      <Section tone="paper">
+        <Container>
+          <h2 class="font-display text-ink text-2xl sm:text-3xl">En images</h2>
+          <Gallery images={activity.gallery} class="mt-10" />
+        </Container>
+      </Section>
+    )
+  }
+</BaseLayout>

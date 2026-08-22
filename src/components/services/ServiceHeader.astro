@@ -1,0 +1,36 @@
+---
+import Badge from "@/components/ui/Badge.astro";
+import Container from "@/components/ui/Container.astro";
+import SanityImage from "@/components/ui/SanityImage.astro";
+import type { Service } from "@/lib/sanity/types";
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+---
+
+<section class="relative">
+  <div class="aspect-[4/5] w-full sm:aspect-[16/9] lg:aspect-[21/9]">
+    <SanityImage
+      image={service.coverImage}
+      maxWidth={2000}
+      sizes="100vw"
+      loading="eager"
+      class="h-full w-full object-cover"
+    />
+  </div>
+  <div class="from-ink/70 via-ink/10 absolute inset-0 bg-gradient-to-t to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0">
+    <Container class="pb-10 sm:pb-14 lg:pb-16">
+      <a href={`/activites/${service.activity.slug}`}>
+        <Badge tone="petrol">{service.activity.title}</Badge>
+      </a>
+      <h1 class="font-display text-paper mt-3 max-w-3xl text-4xl font-medium sm:text-5xl">
+        {service.title}
+      </h1>
+      {service.location && <p class="text-paper/90 mt-3 text-lg">{service.location}</p>}
+    </Container>
+  </div>
+</section>

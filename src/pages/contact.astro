@@ -1,0 +1,304 @@
+---
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getSiteSettings } from "@/lib/sanity/queries";
+
+const siteSettings = await getSiteSettings();
+const initialStatus = Astro.url.searchParams.get("status");
+---
+
+<BaseLayout
+  title="Contact"
+  description="Une question, un projet de sortie ou de stage ? Écrivez-moi."
+>
+  <Section tone="paper" class="pt-14 pb-10 lg:pt-20">
+    <Container>
+      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">Contact</h1>
+      <p class="text-ink-soft mt-4 max-w-xl text-lg">
+        Une question, un projet de sortie ou de stage&nbsp;? Écrivez-moi, je réponds sous quelques
+        jours.
+      </p>
+    </Container>
+  </Section>
+
+  <Section tone="paper" class="pt-0">
+    <Container class="grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
+      <div>
+        <div
+          id="form-banner"
+          role="status"
+          class:list={[
+            "mb-6 rounded-md border px-4 py-3 text-sm",
+            initialStatus === "success" && "border-petrol-500/30 bg-petrol-50 text-petrol-700",
+            initialStatus === "error" && "border-clay-500/30 bg-clay-100 text-clay-600",
+            !initialStatus && "hidden",
+          ]}
+        >
+          {
+            initialStatus === "success" &&
+              "Votre message a bien été envoyé, merci ! Je reviens vers vous rapidement."
+          }
+          {
+            initialStatus === "error" &&
+              "Une erreur est survenue. Vérifiez les champs du formulaire ou écrivez-moi directement par e-mail."
+          }
+        </div>
+
+        <form id="contact-form" method="POST" action="/api/contact" novalidate class="space-y-6">
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div>
+              <label for="name" class="text-ink block text-sm font-medium"
+                >Nom<span aria-hidden="true"> *</span></label
+              >
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                aria-describedby="name-error"
+                class="bg-paper text-ink focus:border-petrol-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+              />
+              <p id="name-error" class="text-clay-600 mt-1.5 text-sm empty:hidden"></p>
+            </div>
+
+            <div>
+              <label for="email" class="text-ink block text-sm font-medium"
+                >E-mail<span aria-hidden="true"> *</span></label
+              >
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                aria-describedby="email-error"
+                class="bg-paper text-ink focus:border-petrol-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+              />
+              <p id="email-error" class="text-clay-600 mt-1.5 text-sm empty:hidden"></p>
+            </div>
+          </div>
+
+          <div>
+            <label for="phone" class="text-ink block text-sm font-medium"
+              >Téléphone <span class="text-stone-500">(facultatif)</span></label
+            >
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              aria-describedby="phone-error"
+              class="bg-paper text-ink focus:border-petrol-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+            />
+            <p id="phone-error" class="text-clay-600 mt-1.5 text-sm empty:hidden"></p>
+          </div>
+
+          <div>
+            <label for="subject" class="text-ink block text-sm font-medium"
+              >Sujet<span aria-hidden="true"> *</span></label
+            >
+            <input
+              id="subject"
+              name="subject"
+              type="text"
+              required
+              placeholder="Ex. Stage découverte falaise pour 2 personnes"
+              aria-describedby="subject-error"
+              class="bg-paper text-ink focus:border-petrol-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+            />
+            <p id="subject-error" class="text-clay-600 mt-1.5 text-sm empty:hidden"></p>
+          </div>
+
+          <div>
+            <label for="message" class="text-ink block text-sm font-medium"
+              >Message<span aria-hidden="true"> *</span></label
+            >
+            <textarea
+              id="message"
+              name="message"
+              required
+              rows="6"
+              aria-describedby="message-error"
+              class="bg-paper text-ink focus:border-petrol-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+            ></textarea>
+            <p id="message-error" class="text-clay-600 mt-1.5 text-sm empty:hidden"></p>
+          </div>
+
+          <div>
+            <div class="flex items-start gap-3">
+              <input
+                id="consent"
+                name="consent"
+                type="checkbox"
+                required
+                aria-describedby="consent-error"
+                class="text-petrol-600 focus-visible:outline-petrol-500 mt-1 h-4 w-4 shrink-0 rounded border-stone-300 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+              />
+              <label for="consent" class="text-ink-soft text-sm">
+                J'accepte que les informations saisies dans ce formulaire soient utilisées pour me
+                répondre. Elles ne sont ni conservées au-delà du traitement de la demande, ni
+                transmises à des tiers.
+              </label>
+            </div>
+            <p id="consent-error" class="text-clay-600 mt-1.5 text-sm empty:hidden"></p>
+          </div>
+
+          <!-- Piège à robots : champ invisible pour les humains, laissé vide. -->
+          <div
+            aria-hidden="true"
+            class="absolute top-auto -left-[9999px] h-px w-px overflow-hidden"
+          >
+            <label for="company">Ne pas remplir ce champ</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="formRenderedAt" id="form-rendered-at" value="0" />
+
+          <button
+            type="submit"
+            id="submit-button"
+            class="bg-ink text-paper hover:bg-petrol-700 focus-visible:outline-petrol-500 inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-[0.95rem] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Envoyer le message
+          </button>
+        </form>
+      </div>
+
+      <aside class="bg-paper-dim rounded-lg border border-stone-300/70 p-6 lg:p-8">
+        <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Coordonnées</h2>
+        <dl class="mt-5 space-y-4 text-sm">
+          {
+            siteSettings?.email && (
+              <div>
+                <dt class="text-stone-500">E-mail</dt>
+                <dd class="mt-0.5">
+                  <a
+                    href={`mailto:${siteSettings.email}`}
+                    class="text-ink hover:text-petrol-600 font-medium"
+                  >
+                    {siteSettings.email}
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+          {
+            siteSettings?.phone && (
+              <div>
+                <dt class="text-stone-500">Téléphone</dt>
+                <dd class="mt-0.5">
+                  <a
+                    href={`tel:${siteSettings.phone.replace(/\s+/g, "")}`}
+                    class="text-ink hover:text-petrol-600 font-medium"
+                  >
+                    {siteSettings.phone}
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+          {
+            siteSettings?.address && (
+              <div>
+                <dt class="text-stone-500">Adresse</dt>
+                <dd class="text-ink mt-0.5 font-medium whitespace-pre-line">
+                  {siteSettings.address}
+                </dd>
+              </div>
+            )
+          }
+          {
+            siteSettings?.instagram && (
+              <div>
+                <dt class="text-stone-500">Instagram</dt>
+                <dd class="mt-0.5">
+                  <a
+                    href={siteSettings.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-ink hover:text-petrol-600 font-medium"
+                  >
+                    Voir le profil
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </aside>
+    </Container>
+  </Section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const banner = document.getElementById("form-banner");
+  const submitButton = document.getElementById("submit-button") as HTMLButtonElement | null;
+  const renderedAtInput = document.getElementById("form-rendered-at") as HTMLInputElement | null;
+
+  if (renderedAtInput) renderedAtInput.value = String(Date.now());
+
+  const fieldNames = ["name", "email", "phone", "subject", "message", "consent"] as const;
+
+  function setFieldError(field: string, message: string) {
+    const el = document.getElementById(`${field}-error`);
+    if (el) el.textContent = message;
+  }
+
+  function clearErrors() {
+    fieldNames.forEach((field) => setFieldError(field, ""));
+  }
+
+  function showBanner(kind: "success" | "error", message: string) {
+    if (!banner) return;
+    banner.textContent = message;
+    banner.classList.remove(
+      "hidden",
+      "border-petrol-500/30",
+      "bg-petrol-50",
+      "text-petrol-700",
+      "border-clay-500/30",
+      "bg-clay-100",
+      "text-clay-600",
+    );
+    if (kind === "success")
+      banner.classList.add("border-petrol-500/30", "bg-petrol-50", "text-petrol-700");
+    else banner.classList.add("border-clay-500/30", "bg-clay-100", "text-clay-600");
+  }
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearErrors();
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        showBanner(
+          "success",
+          "Votre message a bien été envoyé, merci ! Je reviens vers vous rapidement.",
+        );
+        form.reset();
+        if (renderedAtInput) renderedAtInput.value = String(Date.now());
+      } else if (result.errors) {
+        Object.entries(result.errors).forEach(([field, message]) =>
+          setFieldError(field, message as string),
+        );
+        showBanner("error", "Merci de corriger les champs indiqués ci-dessous.");
+      } else {
+        showBanner("error", result.message ?? "Une erreur est survenue. Merci de réessayer.");
+      }
+    } catch {
+      showBanner("error", "Impossible d'envoyer le message pour le moment. Merci de réessayer.");
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
+</script>

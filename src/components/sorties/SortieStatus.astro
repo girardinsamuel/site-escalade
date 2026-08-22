@@ -1,0 +1,19 @@
+---
+import Badge from "@/components/ui/Badge.astro";
+import { STATUS_LABELS } from "@/lib/sortie";
+import type { SortieStatus } from "@/lib/sanity/types";
+
+interface Props {
+  status: SortieStatus;
+}
+
+const { status } = Astro.props;
+
+const tones: Record<SortieStatus, "petrol" | "stone" | "clay"> = {
+  upcoming: "petrol",
+  completed: "stone",
+  cancelled: "clay",
+};
+---
+
+<Badge tone={tones[status]}>{STATUS_LABELS[status]}</Badge>

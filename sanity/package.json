@@ -1,0 +1,29 @@
+{
+  "name": "site-escalade-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sanity Studio — gestion de contenu du site moniteur d'escalade",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "demo:images": "./scripts/generate-demo-images.sh ./demo-images",
+    "demo:import": "DEMO_IMAGES_DIR=./demo-images node scripts/import-demo-data.mjs",
+    "demo:seed": "npm run demo:images && npm run demo:import"
+  },
+  "dependencies": {
+    "@sanity/vision": "^6.10.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "sanity": "^6.10.1",
+    "styled-components": "^6.5.3"
+  },
+  "devDependencies": {
+    "@sanity/client": "^8.2.0",
+    "@types/react": "^19.2.18",
+    "dotenv": "^17.4.2",
+    "typescript": "^5.9.3"
+  }
+}

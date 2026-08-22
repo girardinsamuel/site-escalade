@@ -1,0 +1,21 @@
+# build
+dist/
+.astro/
+.vercel/
+
+# deps
+node_modules/
+
+# env
+.env
+.env.local
+.env.*.local
+
+# editor / os
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+
+# sanity (a son propre .gitignore, mais au cas où)
+sanity/dist/

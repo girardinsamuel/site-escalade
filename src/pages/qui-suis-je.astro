@@ -1,0 +1,84 @@
+---
+import Gallery from "@/components/ui/Gallery.astro";
+import PortableText from "@/components/portabletext/PortableText.astro";
+import Container from "@/components/ui/Container.astro";
+import SanityImage from "@/components/ui/SanityImage.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getAbout } from "@/lib/sanity/queries";
+
+const about = await getAbout();
+---
+
+<BaseLayout
+  title={about?.title ?? "Qui suis-je"}
+  description={about?.introduction}
+  seo={about?.seo}
+  image={about?.portrait}
+>
+  {
+    about ? (
+      <>
+        <Section tone="paper" class="pt-14 pb-0 lg:pt-20">
+          <Container class="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h1 class="font-display text-ink text-3xl sm:text-4xl">{about.title}</h1>
+              {about.introduction && <p class="text-ink-soft mt-5 text-lg">{about.introduction}</p>}
+
+              {about.qualifications && about.qualifications.length > 0 && (
+                <ul class="mt-8 space-y-2 border-t border-stone-300/70 pt-6">
+                  {about.qualifications.map((qualification) => (
+                    <li class="text-ink-soft flex items-start gap-3 text-sm">
+                      <span
+                        aria-hidden="true"
+                        class="bg-petrol-500 mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                      />
+                      {qualification}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div class="bg-paper-dim aspect-[4/5] overflow-hidden rounded-md">
+              <SanityImage
+                image={about.portrait}
+                aspectRatio={4 / 5}
+                maxWidth={1000}
+                sizes="(min-width: 1024px) 45vw, 90vw"
+                loading="eager"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </Container>
+        </Section>
+
+        {about.biography && (
+          <Section tone="paper">
+            <Container class="max-w-3xl">
+              <PortableText value={about.biography} class="prose prose-lg" />
+            </Container>
+          </Section>
+        )}
+
+        {about.gallery && about.gallery.length > 0 && (
+          <Section tone="dim">
+            <Container>
+              <h2 class="font-display text-ink text-2xl sm:text-3xl">En images</h2>
+              <Gallery images={about.gallery} class="mt-10" />
+            </Container>
+          </Section>
+        )}
+      </>
+    ) : (
+      <Section tone="paper">
+        <Container class="flex min-h-[50vh] flex-col items-center justify-center text-center">
+          <h1 class="font-display text-ink text-3xl">Qui suis-je</h1>
+          <p class="text-ink-soft mt-4 max-w-md">
+            Cette page n'a pas encore été renseignée dans Sanity Studio.
+          </p>
+        </Container>
+      </Section>
+    )
+  }
+</BaseLayout>

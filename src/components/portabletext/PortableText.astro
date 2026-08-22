@@ -1,0 +1,42 @@
+---
+import type { PortableTextBlock } from "@portabletext/types";
+
+import SanityImage from "@/components/ui/SanityImage.astro";
+import { groupPortableTextBlocks } from "@/lib/portabletext";
+
+interface Props {
+  value?: PortableTextBlock[];
+  class?: string;
+}
+
+const { value, class: className } = Astro.props;
+const items = groupPortableTextBlocks(value as never);
+---
+
+<div class:list={["prose", className]}>
+  {
+    items.map((item) => {
+      if (item.kind === "image") {
+        return (
+          <figure class="not-prose my-8">
+            <SanityImage image={item.image} class="w-full rounded-md" maxWidth={1200} />
+          </figure>
+        );
+      }
+
+      if (item.kind === "list") {
+        const ListTag = item.style === "number" ? "ol" : "ul";
+        return (
+          <ListTag>
+            {item.items.map((li) => (
+              <li set:html={li.html} />
+            ))}
+          </ListTag>
+        );
+      }
+
+      const Tag = item.tag;
+      return <Tag set:html={item.html} />;
+    })
+  }
+</div>
