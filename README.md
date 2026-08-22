@@ -104,10 +104,12 @@ Le Studio (`/sanity`) est un projet Sanity v3 autonome, structuré ainsi :
 - `lib/structure.ts` — structure du menu du Studio (singletons en tête, collections en dessous)
 - `sanity.config.ts` / `sanity.cli.ts` — configuration du projet
 
-Il n'est **pas** couplé au frontend Astro : il peut être développé, déployé et administré indépendamment. Pour le déployer sur `*.sanity.studio` :
+Il n'est **pas** couplé au frontend Astro : il peut être développé, déployé et administré indépendamment.
+
+Le Studio hébergé (**https://ecole-verticale.sanity.studio**) est l'éditeur de contenu de **production** — accessible de partout, sans rien lancer en local. Il ne doit **jamais** être redéployé avec le dataset `development` : le dataset du Studio hébergé est figé au moment du build, indépendamment de `sanity/.env` (qui reste sur `development` pour l'usage local, voir [§ 13](#13-dataset-de-test-development-vs-production)). Toujours forcer `production` explicitement au déploiement :
 
 ```bash
-cd sanity && npm run deploy
+cd sanity && SANITY_STUDIO_DATASET=production npm run deploy
 ```
 
 ## 6. Structure du projet

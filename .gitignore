@@ -19,3 +19,5 @@ node_modules/
 
 # sanity (a son propre .gitignore, mais au cas où)
 sanity/dist/
+.vercel
+.env*

@@ -3,8 +3,6 @@
  * un simple lien ouvrant une conversation avec un message pré-rempli.
  */
 
-// TODO: remplacer par le vrai numéro du moniteur (format international,
-// sans "+" ni espaces, ex. "33612345678" pour un 06 français).
 const WHATSAPP_NUMBER = "33752673234";
 
 /** Lien vers la conversation WhatsApp du moniteur (bouton "Me contacter"). */
