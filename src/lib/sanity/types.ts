@@ -111,6 +111,21 @@ export interface SortieFeedItem {
   endDate?: string;
 }
 
+export interface FeedParticipant {
+  firstName: string;
+  lastName: string;
+  phone?: string;
+}
+
+/**
+ * Participants d'une réservation payée, pour l'inclusion (protégée par
+ * jeton) dans le flux iCalendar — voir src/pages/calendrier.ics.ts.
+ */
+export interface BookingParticipantsFeedItem {
+  sortieId: string;
+  participants: FeedParticipant[];
+}
+
 export interface ArticleSummary {
   _id: string;
   title: string;

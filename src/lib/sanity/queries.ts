@@ -5,6 +5,7 @@ import type {
   ActivitySummary,
   Article,
   ArticleSummary,
+  BookingParticipantsFeedItem,
   Faq,
   Home,
   Service,
@@ -256,6 +257,20 @@ export async function getUpcomingSortiesForFeed(): Promise<SortieFeedItem[]> {
       location,
       startDate,
       endDate
+    }`,
+  );
+}
+
+/**
+ * Participants des réservations payées, groupés par sortie via `sortieId`
+ * — voir src/pages/calendrier.ics.ts (flux protégé par jeton, jamais
+ * appelée sans authentification : ce sont des données personnelles).
+ */
+export async function getPaidBookingParticipantsForFeed(): Promise<BookingParticipantsFeedItem[]> {
+  return sanityClient.fetch(
+    /* groq */ `*[_type == "booking" && status == "paid"]{
+      "sortieId": sortie._ref,
+      participants[]{ firstName, lastName, phone }
     }`,
   );
 }

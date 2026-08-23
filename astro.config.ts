@@ -4,9 +4,10 @@ import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
 
-// Le site est déployé en SSG (build statique) — voir README §"Rendu".
-// Seule /api/contact est marquée `prerender = false` pour tourner en fonction
-// serverless Vercel ; tout le reste est pré-rendu au build.
+// Le site est déployé en SSG (build statique) — voir README §"Rendu". Les
+// quelques routes qui exigent réellement du serveur (contact, réservations,
+// webhook Stripe, /calendrier.ics avec jeton) sont marquées `prerender = false`
+// pour tourner en fonction serverless Vercel ; tout le reste est pré-rendu au build.
 export default defineConfig({
   // TODO : remplacer par le domaine perso le jour où il est branché (voir
   // README §11 Déploiement Vercel).
@@ -41,6 +42,9 @@ export default defineConfig({
       STRIPE_SECRET_KEY: envField.string({ context: "server", access: "secret", optional: true }),
       STRIPE_WEBHOOK_SECRET: envField.string({ context: "server", access: "secret", optional: true }),
       VERCEL_DEPLOY_HOOK_URL: envField.string({ context: "server", access: "secret", optional: true }),
+      // Jeton du flux /calendrier.ics (voir README §17) — sans lui, le flux
+      // reste public mais sans les participants (données personnelles).
+      CALENDAR_FEED_SECRET: envField.string({ context: "server", access: "secret", optional: true }),
     },
   },
 });

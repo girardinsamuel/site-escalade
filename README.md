@@ -69,6 +69,7 @@ RESEND_API_KEY=                # optionnel — idem (aussi utilisé pour les e-m
 STRIPE_SECRET_KEY=             # requis pour activer les réservations en ligne (voir § 16)
 STRIPE_WEBHOOK_SECRET=         # idem
 VERCEL_DEPLOY_HOOK_URL=        # idem
+CALENDAR_FEED_SECRET=          # optionnel — voir § 17, active les participants dans /calendrier.ics
 ```
 
 Ces variables sont déclarées et validées dans `astro.config.ts` via `astro:env` — toute variable `PUBLIC_*` ou requise manquante et sans valeur par défaut fait échouer le build avec un message explicite (comportement volontaire : mieux vaut un échec clair qu'un site à moitié configuré déployé silencieusement).
@@ -223,10 +224,16 @@ Pour qu'une publication dans le Studio déclenche un nouveau build automatiqueme
    - URL : coller l'URL du deploy hook Vercel
    - Dataset : `production`
    - Trigger on : Create, Update, Delete
-   - Filter (optionnel, pour ne rebuild que sur les types publics) : `_type in ["activity", "service", "sortie", "article", "home", "about", "siteSettings"]`
+   - Filter : `_type in ["activity", "service", "sortie", "article", "home", "about", "siteSettings"] && !(_id in path("drafts.**"))`
 3. Enregistrer. Chaque publication déclenche désormais : `Sanity publish → Webhook → Vercel deploy hook → astro build → nouveau site`.
 
 Aucun polling n'est utilisé — le rebuild est entièrement piloté par événement.
+
+### ⚠️ Ne pas oublier `!(_id in path("drafts.**"))`
+
+Sans cette exclusion, le webhook se déclenche aussi sur les **brouillons** — Sanity enregistre automatiquement un brouillon (`drafts.xxx`) quelques secondes après chaque pause de frappe pendant l'édition, **avant même de cliquer sur "Publier"**. Sans filtre sur les brouillons, chaque session d'édition un peu longue déclenche donc un rebuild Vercel toutes les quelques dizaines de secondes, pas seulement les vraies publications — inutile et source de confusion ("pourquoi le site rebuild autant ?").
+
+Pas de "publication groupée" native dans Sanity (chaque document a son propre cycle brouillon/publication indépendant). Pour éditer longuement sans déclencher de rebuild à chaque publication, désactiver temporairement le webhook (sanity.io/manage → API → Webhooks) le temps des modifications, puis le réactiver et déclencher un déploiement manuel une fois fini (Vercel → Deployments → Redeploy).
 
 ## 13. Dataset de test (development) vs production
 
@@ -352,17 +359,28 @@ Pas d'auto-remboursement/annulation en self-service (se fait à la main : rembou
 
 ## 17. Agenda personnel (.ics)
 
-Le site expose un flux iCalendar public, pensé pour un usage **personnel** (pas pour les clients) : s'abonner dedans depuis son propre agenda fait apparaître automatiquement toutes les sorties "à venir" (titre, lieu, dates), sans ressaisie manuelle.
+Le site expose un flux iCalendar, pensé pour un usage **personnel** (pas pour les clients) : s'abonner dedans depuis son propre agenda fait apparaître automatiquement toutes les sorties "à venir" (titre, lieu, horaires), sans ressaisie manuelle.
 
 **URL du flux :** `https://<domaine>/calendrier.ics`
 
 - Ne contient que les sorties de statut `À venir` — une sortie qui passe en `Terminée` ou `Annulée` disparaît du flux à la prochaine resynchronisation.
-- Généré au build (comme `robots.txt`), pas en temps réel : reste à jour aussi souvent que le reste du site republie, c'est-à-dire à chaque publication dans le Studio (webhook Sanity → Vercel, voir [§ 12](#12-webhook-sanity--vercel)).
+- Horaires fixes : chaque sortie apparaît de **8h à 19h, heure de Paris** (pas les horaires bruts stockés dans Sanity, souvent arbitraires) ; pour une sortie sur plusieurs jours, du jour de début 8h au jour de fin 19h.
+- Route serveur (`prerender = false`) plutôt que statique, contrairement au reste du site — nécessaire pour vérifier le jeton `?key=` à la requête (voir ci-dessous). Sans ce contrôle, le flux resterait à jour à chaque republication du site (webhook Sanity → Vercel, voir [§ 12](#12-webhook-sanity--vercel)) exactement comme une route statique.
 - La fréquence à laquelle Google/Proton **re-interrogent** cette URL ne dépend pas de nous (généralement plusieurs heures) — un `X-PUBLISHED-TTL` est fourni en indication, mais pas toujours respecté par les clients calendrier.
 
 **S'abonner (Google Agenda) :** Autres agendas → **+** → "À partir d'une URL" → coller l'URL du flux.
 
 **S'abonner (Proton Calendar) :** Paramètres → Agendas → agendas abonnés → "Ajouter un agenda" → "Abonnement par URL" → coller l'URL du flux.
+
+### Participants (optionnel, données personnelles)
+
+Renseigner `CALENDAR_FEED_SECRET` (une longue chaîne aléatoire) active l'inclusion, dans la description de chaque événement, de la liste des participants (prénom, nom, téléphone) des réservations **payées** de cette sortie — pratique pour avoir les coordonnées sous la main sans ouvrir le Studio.
+
+**⚠️ Ce sont des données personnelles de vos clients.** Sans `CALENDAR_FEED_SECRET` configuré, le flux reste public et n'inclut jamais les participants — comportement par défaut, sans risque. Dès que la variable est renseignée :
+
+- L'URL exige `?key=<valeur de CALENDAR_FEED_SECRET>` — sans elle ou avec une mauvaise valeur, `403 Forbidden` (y compris pour le contenu "public" titre/lieu : un seul flux protégé, plutôt que deux versions à maintenir).
+- Réponse jamais mise en cache par un intermédiaire (`Cache-Control: private, no-store`).
+- L'URL à utiliser pour l'abonnement devient donc `https://<domaine>/calendrier.ics?key=<secret>` — à garder strictement privée (elle donne accès aux coordonnées clients), et à changer (nouvelle valeur de `CALENDAR_FEED_SECRET`, puis mettre à jour l'abonnement) si jamais elle a pu fuiter.
 
 Génération : `src/lib/ics.ts` (écrit à la main, voir [§ 15](#15-décisions-techniques)) + `src/pages/calendrier.ics.ts`.
 
