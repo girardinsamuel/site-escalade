@@ -1,0 +1,40 @@
+---
+import ArticleCard from "@/components/articles/ArticleCard.astro";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getArticles } from "@/lib/sanity/queries";
+
+const articles = await getArticles("boite-a-outils");
+---
+
+<BaseLayout
+  title="Boîte à outils"
+  description="Tips, tutoriels, manips simples et conseils — aussi utile pour préparer une sortie que pour se rafraîchir la mémoire après un stage."
+>
+  <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-8 sm:pb-8 lg:pb-8">
+    <Container>
+      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">Boîte à outils</h1>
+      <p class="text-ink-soft mt-4 max-w-xl text-lg">
+        Tips, tutoriels, manips simples et conseils — aussi utile pour préparer une sortie que
+        pour se rafraîchir la mémoire après un stage.
+      </p>
+    </Container>
+  </Section>
+
+  <Section tone="paper" class="pt-0 sm:pt-0 lg:pt-0">
+    <Container>
+      {
+        articles.length > 0 ? (
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {articles.map((article) => (
+              <ArticleCard article={article} basePath="/boite-a-outils" />
+            ))}
+          </div>
+        ) : (
+          <p class="text-ink-soft">Rien à afficher pour le moment — revenez bientôt.</p>
+        )
+      }
+    </Container>
+  </Section>
+</BaseLayout>

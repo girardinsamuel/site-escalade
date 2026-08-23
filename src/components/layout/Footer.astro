@@ -1,6 +1,8 @@
 ---
 import Container from "@/components/ui/Container.astro";
-import { NAV_LINKS } from "@/lib/nav";
+import ContactIcon from "@/components/ui/ContactIcon.astro";
+import { FOOTER_NAV_LABELS, NAV_LINKS } from "@/lib/nav";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 import type { SiteSettings } from "@/lib/sanity/types";
 
 interface Props {
@@ -22,15 +24,13 @@ const year = new Date().getFullYear();
           <p class="text-ink-soft mt-3 text-sm whitespace-pre-line">{siteSettings.address}</p>
         )
       }
-    </div>
 
-    <div>
-      <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Contact</h2>
-      <ul class="text-ink-soft mt-3 space-y-2 text-sm">
+      <ul class="text-ink-soft mt-5 space-y-2 text-sm">
         {
           siteSettings?.email && (
             <li>
-              <a href={`mailto:${siteSettings.email}`} class="hover:text-coral-600">
+              <a href={`mailto:${siteSettings.email}`} class="hover:text-coral-600 flex items-center gap-2">
+                <ContactIcon name="email" class="text-stone-500 h-4 w-4 shrink-0" />
                 {siteSettings.email}
               </a>
             </li>
@@ -41,8 +41,9 @@ const year = new Date().getFullYear();
             <li>
               <a
                 href={`tel:${siteSettings.phone.replace(/\s+/g, "")}`}
-                class="hover:text-coral-600"
+                class="hover:text-coral-600 flex items-center gap-2"
               >
+                <ContactIcon name="phone" class="text-stone-500 h-4 w-4 shrink-0" />
                 {siteSettings.phone}
               </a>
             </li>
@@ -55,41 +56,63 @@ const year = new Date().getFullYear();
                 href={siteSettings.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-coral-600"
+                class="hover:text-coral-600 flex items-center gap-2"
               >
+                <ContactIcon name="instagram" class="text-stone-500 h-4 w-4 shrink-0" />
                 Instagram
               </a>
             </li>
           )
         }
+        <li>
+          <a
+            href={getWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-coral-600 flex items-center gap-2"
+          >
+            <ContactIcon name="whatsapp" class="text-stone-500 h-4 w-4 shrink-0" />
+            WhatsApp
+          </a>
+        </li>
       </ul>
     </div>
 
     <div>
-      <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Navigation</h2>
+      <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Liens</h2>
       <ul class="text-ink-soft mt-3 space-y-2 text-sm">
         {
-          NAV_LINKS.map((link) => (
+          // "Boîte à outils" est déjà listée dans la colonne "Infos utiles"
+          // ci-dessous — pas de doublon ici.
+          NAV_LINKS.filter((link) => link.href !== "/boite-a-outils").map((link) => (
             <li>
               <a href={link.href} class="hover:text-coral-600">
-                {link.label}
+                {FOOTER_NAV_LABELS[link.href] ?? link.label}
               </a>
             </li>
           ))
         }
+        <li><a href="/contact" class="hover:text-coral-600">Comment me contacter&nbsp;?</a></li>
       </ul>
     </div>
 
     <div>
-      <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Informations</h2>
+      <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Infos utiles</h2>
       <ul class="text-ink-soft mt-3 space-y-2 text-sm">
         <li><a href="/faq" class="hover:text-coral-600">FAQ</a></li>
+        <li><a href="/boite-a-outils" class="hover:text-coral-600">Boîte à outils</a></li>
         <li><a href="/mentions-legales" class="hover:text-coral-600">Mentions légales</a></li>
+        <li><a href="/cgv" class="hover:text-coral-600">Conditions générales de vente</a></li>
         <li>
           <a href="/politique-de-confidentialite" class="hover:text-coral-600"
             >Politique de confidentialité</a>
         </li>
-        <li><a href="/cgv" class="hover:text-coral-600">Conditions générales de vente</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Partenaires</h2>
+      <ul class="text-ink-soft mt-3 space-y-2 text-sm">
         <li>
           <a href="https://epitranquille.com" target="_blank" rel="noopener noreferrer" class="hover:text-coral-600"
             >Découvrir EPI Tranquille</a>

@@ -5,16 +5,18 @@ import type { ArticleSummary } from "@/lib/sanity/types";
 
 interface Props {
   article: ArticleSummary;
+  /** Racine du lien vers la page de détail — diffère selon la rubrique (Aventures vs Boîte à outils). */
+  basePath?: string;
 }
 
-const { article } = Astro.props;
+const { article, basePath = "/aventures/article" } = Astro.props;
 ---
 
 <a
-  href={`/aventures/article/${article.slug}`}
-  class="group block overflow-hidden rounded-3xl bg-paper shadow-[var(--shadow-card)] ring-1 ring-stone-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+  href={`${basePath}/${article.slug}`}
+  class="group block overflow-hidden rounded-3xl bg-card shadow-[var(--shadow-card)] ring-1 ring-stone-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
 >
-  <div class="aspect-[4/3] overflow-hidden bg-paper-dim">
+  <div class="aspect-[16/9] overflow-hidden bg-paper-dim sm:aspect-[4/3]">
     <SanityImage
       image={article.coverImage}
       aspectRatio={4 / 3}

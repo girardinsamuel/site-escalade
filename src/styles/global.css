@@ -2,7 +2,7 @@
 @plugin "@tailwindcss/typography";
 
 /* Polices auto-hébergées (voir décision README §Performance) */
-@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/outfit";
 @import "@fontsource-variable/inter";
 
 /*
@@ -13,7 +13,7 @@
  * arrondies (cartes, boutons, badges).
  */
 @theme {
-  --font-display: "Fraunces Variable", "Iowan Old Style", ui-serif, Georgia, serif;
+  --font-display: "Outfit Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   --color-ink: #1b1815;
@@ -21,16 +21,28 @@
   --color-paper: #fffbf6;
   --color-paper-dim: #fff1e6;
   --color-paper-line: #f3d9c4;
+  /* Fond des cartes / de la navbar — distincts de `paper` pour pouvoir être
+     recolorés indépendamment du fond de section si besoin un jour. Même
+     valeur que `paper` actuellement. */
+  --color-card: #fffbf6;
+  --color-nav: #fffbf6;
+  /* Fond de l'item actif de la navbar, et couleur de survol des autres liens
+     — délibérément plus doux que `ink`. */
+  --color-nav-active: #596869;
+  --color-nav-hover: #7e898a;
 
   --color-stone-100: #f5efe8;
   --color-stone-300: #e4d6c8;
   --color-stone-500: #9c8f82;
   --color-stone-700: #5e5349;
 
-  --color-coral-50: #fff1ec;
-  --color-coral-500: #ff5a3c;
-  --color-coral-600: #e8431f;
-  --color-coral-700: #c22f10;
+  /* "coral" reste le nom du token (CTA, liens, accent principal) même si sa
+     valeur n'est plus corail — coût d'un renommage jugé disproportionné par
+     rapport à un simple changement de teinte. */
+  --color-coral-50: #ebf4f1;
+  --color-coral-500: #077852;
+  --color-coral-600: #066a48;
+  --color-coral-700: #05583c;
 
   --color-teal-100: #dbf5f0;
   --color-teal-500: #12b3a0;
@@ -101,6 +113,23 @@
 }
 
 @layer components {
+  /*
+   * Espace au-dessus du titre d'une section qui suit un autre bloc de
+   * contenu (pas juste après le header/hero, pas non plus collée à la
+   * section précédente) — valeur unique, modifiable ici uniquement.
+   * `!important` : garantit de battre le padding par défaut de
+   * `Section.astro` (py-16 sm:py-20 lg:py-28) quelle que soit la couche
+   * Tailwind où celui-ci finit par atterrir.
+   */
+  .section-title-gap {
+    padding-top: 2.5rem !important; /* pt-10 */
+  }
+  @media (width >= 64rem) {
+    .section-title-gap {
+      padding-top: 3.5rem !important; /* lg:pt-14 */
+    }
+  }
+
   /*
    * Voile appliqué sur les photos de couverture (accueil, activité,
    * prestation, sortie) : assombrit le haut (pour la lisibilité du header

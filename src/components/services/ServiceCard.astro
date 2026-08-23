@@ -19,9 +19,9 @@ const durationLabel = formatDuration(service.minDurationDays, service.maxDuratio
 <!-- Carte pleine largeur : pensée pour comparer plusieurs prestations d'une même activité d'un coup d'œil (lieux, niveau, effectif, durée, prix). -->
 <a
   href={`/prestations/${service.slug}`}
-  class="group bg-paper shadow-[var(--shadow-card)] ring-stone-100 flex flex-col overflow-hidden rounded-3xl ring-1 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:flex-row"
+  class="group bg-card shadow-[var(--shadow-card)] ring-stone-100 flex flex-col overflow-hidden rounded-3xl ring-1 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:flex-row"
 >
-  <div class="bg-paper-dim relative aspect-[4/3] overflow-hidden sm:aspect-auto sm:w-64 sm:shrink-0">
+  <div class="bg-paper-dim relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:w-64 sm:shrink-0">
     <SanityImage
       image={service.coverImage}
       aspectRatio={4 / 3}

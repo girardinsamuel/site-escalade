@@ -22,6 +22,7 @@ Site vitrine éditorial pour une activité de moniteur d'escalade en milieu natu
 14. [Build production](#14-build-production)
 15. [Décisions techniques](#15-décisions-techniques)
 16. [Réservations en ligne](#16-réservations-en-ligne)
+17. [Agenda personnel (.ics)](#17-agenda-personnel-ics)
 
 ---
 
@@ -137,6 +138,7 @@ cd sanity && SANITY_STUDIO_DATASET=production npm run deploy
 │   │   ├── format.ts        formatage prix/dates
 │   │   ├── seo.ts           résolution des métadonnées SEO par page
 │   │   ├── calendar.ts      grille de mois (calendrier interactif)
+│   │   ├── ics.ts           génération du flux iCalendar personnel (voir § 17)
 │   │   └── sortie.ts        calcul des places restantes, libellés statut/niveau
 │   └── styles/global.css    tokens du design system (@theme Tailwind v4)
 ├── sanity/                  Studio Sanity (projet indépendant, voir § 5)
@@ -151,6 +153,8 @@ Singletons : **Home**, **About** (qui suis-je), **SiteSettings**.
 
 Relations : une `Service` référence une `Activity` ; une `Sortie` référence une `Activity`. `Home` référence manuellement des activités/prestations/sorties à mettre en avant (aucune sélection automatique).
 
+Le type `Article` porte un champ **`section`** (`aventures` | `boite-a-outils`) qui détermine où il apparaît — carnets de route sous `/aventures`, ou tips/tutoriels/conseils sous `/boite-a-outils`. Un même type de contenu, deux rubriques éditoriales distinctes.
+
 Routes publiques :
 
 | Route                             | Source                                    |
@@ -159,9 +163,10 @@ Routes publiques :
 | `/qui-suis-je`                    | `about`                                   |
 | `/activites`, `/activites/[slug]` | `activity`                                |
 | `/prestations/[slug]`             | `service`                                 |
-| `/aventures`                      | `sortie` (status `completed`) + `article` |
+| `/aventures`                      | `sortie` (status `completed`) + `article` (section `aventures`) |
 | `/aventures/sortie/[slug]`        | `sortie`                                  |
-| `/aventures/article/[slug]`       | `article`                                 |
+| `/aventures/article/[slug]`       | `article` (section `aventures`)           |
+| `/boite-a-outils`, `/boite-a-outils/[slug]` | `article` (section `boite-a-outils`) |
 | `/calendrier`                     | `sortie` (status `upcoming`)              |
 | `/contact`                        | `siteSettings` (coordonnées)              |
 
@@ -198,6 +203,16 @@ Côté frontend, `src/lib/sanity/image.ts` centralise la génération d'URLs (`@
 1. Importer le dépôt GitHub dans Vercel (Framework preset : Astro, détecté automatiquement).
 2. Renseigner les variables d'environnement listées en [§ 3](#3-variables-denvironnement) dans Vercel → Project Settings → Environment Variables.
 3. Déployer. Le build (`astro build`) génère un site statique ; la seule route serveur (`/api/contact`) tourne en fonction serverless Vercel — aucune configuration `vercel.json` supplémentaire n'est nécessaire, `@astrojs/vercel` s'en charge.
+
+### ⚠️ `robots.txt` — indexation bloquée tant qu'on est en test
+
+`public/robots.txt` bloque actuellement **toute indexation** (`Disallow: /`) — volontaire, le déploiement Vercel actuel est une préproduction sur un domaine provisoire. `public/robots-prod.txt` contient la version à utiliser en production réelle (autorise l'indexation, sauf `/api/`, `/reservation/` et le flux de réservation). **Au moment du passage en ligne définitif**, écraser l'un par l'autre :
+
+```bash
+cp public/robots-prod.txt public/robots.txt
+```
+
+Penser aussi à mettre à jour `site` dans `astro.config.ts` (actuellement `https://www.example-escalade.fr`, un domaine placeholder) — `robots-prod.txt` référence ce même domaine pour son `Sitemap:`, à corriger en même temps.
 
 ## 12. Webhook Sanity → Vercel
 
@@ -280,7 +295,8 @@ Choix pris lorsque le cahier des charges ne tranchait pas, documentés ici plut�
 - **Lightbox galerie** : composant React maison (`src/components/react/Lightbox.tsx`, `client:idle`), pas de librairie externe.
 - **Formulaire de contact** : `src/lib/contact/provider.ts` définit une interface `ContactProvider` ; par défaut les messages sont journalisés côté serveur. Pour un envoi réel, renseigner `CONTACT_EMAIL_TO` et `RESEND_API_KEY` (intégration [Resend](https://resend.com) via API REST directe, sans dépendance npm supplémentaire). Anti-spam : honeypot + délai minimum de soumission posé côté client — aucun CAPTCHA imposé.
 - **Réservations** : implémentées nativement (Stripe Checkout), pas de YoPlanning — voir [§ 16](#16-réservations-en-ligne). `registeredCount` reste modifiable à la main dans le Studio pour les inscriptions reçues par un autre canal.
-- **Polices** : Fraunces (titres) + Inter (texte courant), auto-hébergées via `@fontsource-variable` — pas de requête vers Google Fonts.
+- **Polices** : Outfit (titres) + Inter (texte courant), auto-hébergées via `@fontsource-variable` — pas de requête vers Google Fonts.
+- **Flux iCalendar** : généré à la main (`src/lib/ics.ts`), sans dépendance externe — même logique que `src/lib/calendar.ts` (besoin trop simple pour justifier une librairie). Voir [§ 17](#17-agenda-personnel-ics).
 - **Lint/format** : Prettier (+ plugins Astro/Tailwind) uniquement ; pas d'ESLint ajouté pour l'instant, `astro check` couvrant déjà la vérification de types.
 
 ## 16. Réservations en ligne
@@ -333,6 +349,22 @@ Le dataset contient désormais des données personnelles de réservation (noms, 
 ### Limites assumées (v1)
 
 Pas d'auto-remboursement/annulation en self-service (se fait à la main : remboursement dans Stripe, statut mis à jour dans le Studio) ; pas d'acompte (paiement intégral uniquement) ; un seul contact par réservation (nom/e-mail/téléphone) plutôt qu'un e-mail par participant.
+
+## 17. Agenda personnel (.ics)
+
+Le site expose un flux iCalendar public, pensé pour un usage **personnel** (pas pour les clients) : s'abonner dedans depuis son propre agenda fait apparaître automatiquement toutes les sorties "à venir" (titre, lieu, dates), sans ressaisie manuelle.
+
+**URL du flux :** `https://<domaine>/calendrier.ics`
+
+- Ne contient que les sorties de statut `À venir` — une sortie qui passe en `Terminée` ou `Annulée` disparaît du flux à la prochaine resynchronisation.
+- Généré au build (comme `robots.txt`), pas en temps réel : reste à jour aussi souvent que le reste du site republie, c'est-à-dire à chaque publication dans le Studio (webhook Sanity → Vercel, voir [§ 12](#12-webhook-sanity--vercel)).
+- La fréquence à laquelle Google/Proton **re-interrogent** cette URL ne dépend pas de nous (généralement plusieurs heures) — un `X-PUBLISHED-TTL` est fourni en indication, mais pas toujours respecté par les clients calendrier.
+
+**S'abonner (Google Agenda) :** Autres agendas → **+** → "À partir d'une URL" → coller l'URL du flux.
+
+**S'abonner (Proton Calendar) :** Paramètres → Agendas → agendas abonnés → "Ajouter un agenda" → "Abonnement par URL" → coller l'URL du flux.
+
+Génération : `src/lib/ics.ts` (écrit à la main, voir [§ 15](#15-décisions-techniques)) + `src/pages/calendrier.ics.ts`.
 
 ## Données de démonstration
 

@@ -6,7 +6,7 @@ import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getArticles, getCompletedSorties } from "@/lib/sanity/queries";
 
-const [sorties, articles] = await Promise.all([getCompletedSorties(), getArticles()]);
+const [sorties, articles] = await Promise.all([getCompletedSorties(), getArticles("aventures")]);
 ---
 
 <BaseLayout

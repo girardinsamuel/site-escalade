@@ -44,6 +44,8 @@ export interface ActivitySummary {
 export interface Activity extends ActivitySummary {
   description?: PortableTextBlock[];
   gallery?: SanityImage[];
+  /** Fond texturé (expérimental) du bandeau "Nos activités" de l'accueil — voir ActivityBand.astro. */
+  textureImage?: SanityImage;
   order: number;
   seo?: Seo;
 }
@@ -97,6 +99,16 @@ export interface Sortie extends SortieSummary {
   individualPrice?: number;
   minParticipantsForConfirmed?: number;
   privateGroupPrice?: number;
+}
+
+/** Champs minimaux pour le flux iCalendar — voir src/pages/calendrier.ics.ts. */
+export interface SortieFeedItem {
+  _id: string;
+  title: string;
+  slug: string;
+  location: string;
+  startDate: string;
+  endDate?: string;
 }
 
 export interface ArticleSummary {

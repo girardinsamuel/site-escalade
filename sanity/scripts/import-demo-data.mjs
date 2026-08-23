@@ -136,6 +136,7 @@ async function run() {
     ],
     minPrice: 35,
     coverImage: await image("activity-escalade-cover", "Falaise d'escalade en lumière du matin"),
+    textureImage: await image("activity-escalade-texture", "Texture de roche calcaire"),
     gallery: [
       await image("activity-escalade-1", "Grimpeur en cours d'ascension sur une voie en falaise"),
     ],
@@ -165,6 +166,7 @@ async function run() {
       "activity-grandevoie-cover",
       "Cordée en cours d'ascension sur une grande voie",
     ),
+    textureImage: await image("activity-grandevoie-texture", "Texture de roche granit"),
     gallery: [await image("activity-grandevoie-1", "Grimpeur au relais sur une grande voie")],
     order: 1,
   });
@@ -189,6 +191,7 @@ async function run() {
     ],
     minPrice: 150,
     coverImage: await image("activity-trad-cover", "Grimpeur posant une protection amovible"),
+    textureImage: await image("activity-trad-texture", "Texture de roche grès"),
     gallery: [await image("activity-trad-1", "Coinceurs et friends sur un baudrier")],
     order: 2,
   });
@@ -212,6 +215,7 @@ async function run() {
     ],
     minPrice: 40,
     coverImage: await image("activity-viaferrata-cover", "Parcours de via ferrata en paroi"),
+    textureImage: await image("activity-viaferrata-texture", "Texture de roche conglomérat"),
     gallery: [
       await image("activity-viaferrata-1", "Passage aérien sur un parcours de via ferrata"),
     ],
@@ -653,12 +657,39 @@ async function run() {
         "Le matériel spécifique (baudrier, longe, casque) est fourni lors des sorties encadrées.",
       ),
     },
+    {
+      _id: "article-noeud-huit",
+      section: "boite-a-outils",
+      title: "Le nœud en huit, pas à pas",
+      slug: "noeud-en-huit-pas-a-pas",
+      publishedAt: "2026-03-02T08:00:00.000Z",
+      excerpt: "Le nœud d'encordement de base, expliqué étape par étape — à réviser sans modération.",
+      image: "article-noeud-huit",
+      body: pt(
+        "Le nœud en huit (ou huit double) est le nœud d'encordement standard en escalade : simple, fiable, et facilement vérifiable au coup d'œil.",
+        "Comme toute manip de sécurité, il s'apprend en présence d'un encadrant puis se pratique régulièrement — y compris longtemps après un stage.",
+      ),
+    },
+    {
+      _id: "article-verification-partenaire",
+      section: "boite-a-outils",
+      title: "La vérification partenaire, un réflexe",
+      slug: "verification-partenaire-un-reflexe",
+      publishedAt: "2026-04-18T08:00:00.000Z",
+      excerpt: "Trois points à vérifier systématiquement avant de partir dans une voie, en quelques secondes.",
+      image: "article-verification-partenaire",
+      body: pt(
+        "Nœud, baudrier, système d'assurage : la vérification croisée entre partenaires de cordée ne prend que quelques secondes et évite l'essentiel des incidents évitables.",
+        "Un bon réflexe à garder à vie, quel que soit le niveau ou l'ancienneté de la cordée.",
+      ),
+    },
   ];
 
   for (const a of articles) {
     await upsert({
       _id: a._id,
       _type: "article",
+      section: a.section ?? "aventures",
       title: a.title,
       slug: { current: a.slug },
       publishedAt: a.publishedAt,

@@ -3,6 +3,7 @@ import ActivityHeader from "@/components/activities/ActivityHeader.astro";
 import ServiceList from "@/components/services/ServiceList.astro";
 import Gallery from "@/components/ui/Gallery.astro";
 import PortableText from "@/components/portabletext/PortableText.astro";
+import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -30,25 +31,60 @@ const services = await getServicesByActivity(activity._id);
   image={activity.coverImage}
   heroHeader
 >
-  <ActivityHeader activity={activity} />
+  <ActivityHeader activity={activity} hasDescription={Boolean(activity.description)} />
 
   {
     activity.description && (
-      <Section tone="paper" class="pt-8 sm:pt-8 lg:pt-8">
-        <Container class="max-w-3xl">
-          <PortableText value={activity.description} class="prose prose-lg" />
-        </Container>
-      </Section>
+      <div class="relative">
+        <div
+          id="activity-description-wrapper"
+          class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-in-out"
+        >
+          <div class="overflow-hidden">
+            <Section tone="paper" class="pt-10 sm:pt-10 lg:pt-10">
+              <Container class="max-w-3xl">
+                <PortableText value={activity.description} class="prose-lg" />
+                <button
+                  type="button"
+                  id="activity-description-close"
+                  class="text-coral-600 hover:text-coral-700 mt-8 flex items-center gap-1.5 text-sm font-semibold"
+                >
+                  Remonter
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    class="h-4 w-4"
+                  >
+                    <path d="M6 15l6-6 6 6" />
+                  </svg>
+                </button>
+              </Container>
+            </Section>
+          </div>
+        </div>
+      </div>
     )
   }
 
   {
     services.length > 0 && (
-      <Section tone="dim">
+      <Section tone="dim" class="section-title-gap">
         <Container>
-          <h2 class="font-display text-ink text-2xl sm:text-3xl">Prestations</h2>
+          <h2 class="font-display text-ink text-2xl sm:text-3xl">Je vous propose</h2>
           <div class="mt-10">
             <ServiceList services={services} />
+          </div>
+          <div class="mt-10 flex flex-col items-center gap-4 text-center">
+            <p class="text-ink-soft max-w-md">
+              Vous souhaitez apprendre autre chose, sur un autre lieu ou dans un format
+              différent&nbsp;? Pas de problème&nbsp;!
+            </p>
+            <Button href="/contact">Discutons-en</Button>
           </div>
         </Container>
       </Section>
@@ -57,7 +93,7 @@ const services = await getServicesByActivity(activity._id);
 
   {
     activity.gallery && activity.gallery.length > 0 && (
-      <Section tone="paper">
+      <Section tone="paper" class="section-title-gap">
         <Container>
           <h2 class="font-display text-ink text-2xl sm:text-3xl">En images</h2>
           <Gallery images={activity.gallery} class="mt-10" />
@@ -66,3 +102,28 @@ const services = await getServicesByActivity(activity._id);
     )
   }
 </BaseLayout>
+
+
+<script>
+  // No-op si la sortie/activité n'a pas de description (éléments absents du DOM).
+  const toggle = document.getElementById("activity-description-toggle");
+  const wrapper = document.getElementById("activity-description-wrapper");
+  const chevron = document.getElementById("activity-description-chevron");
+  const closeButton = document.getElementById("activity-description-close");
+
+  function setOpen(open: boolean) {
+    if (!wrapper) return;
+    wrapper.style.gridTemplateRows = open ? "1fr" : "0fr";
+    toggle?.setAttribute("aria-expanded", String(open));
+    chevron?.classList.toggle("rotate-180", open);
+  }
+
+  toggle?.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  closeButton?.addEventListener("click", () => {
+    setOpen(false);
+    toggle?.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+</script>

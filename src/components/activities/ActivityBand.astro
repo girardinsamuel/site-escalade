@@ -1,4 +1,5 @@
 ---
+import ActivityIcon from "@/components/activities/ActivityIcon.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
 import { groupPortableTextBlocks } from "@/lib/portabletext";
 import type { Activity, ServiceSummary } from "@/lib/sanity/types";
@@ -6,7 +7,7 @@ import type { Activity, ServiceSummary } from "@/lib/sanity/types";
 interface Props {
   activity: Activity;
   services: ServiceSummary[];
-  /** Alterne le côté de la photo (impair → photo à droite). */
+  /** Alterne le côté du contenu (impair → contenu à droite). */
   reverse?: boolean;
 }
 
@@ -18,31 +19,147 @@ const featuredServices = services.slice(0, 3);
 const hasMoreServices = services.length > 3;
 ---
 
-<div class:list={["flex flex-col items-center gap-8 lg:flex-row lg:gap-16", reverse && "lg:flex-row-reverse"]}>
-  <div class="w-full lg:w-1/2">
-    <div class="aspect-[4/3] overflow-hidden rounded-3xl bg-paper-dim">
-      <SanityImage
-        image={activity.coverImage}
-        aspectRatio={4 / 3}
-        maxWidth={800}
-        sizes="(min-width: 1024px) 45vw, 90vw"
-        class="h-full w-full object-cover"
-      />
+{
+  /*
+    Ancienne version du bandeau (photo à côté du texte, texte sombre sur
+    fond papier) — conservée en commentaire pour référence/retour arrière.
+    Voir la version active juste en dessous : fond plein cadre (texture de
+    l'activité), sans photo dédiée, texte clair, alternance gauche/droite
+    reportée sur la position du bloc de contenu plutôt que sur une photo.
+
+  <div
+    class:list={[
+      "relative flex flex-col items-center gap-8 overflow-hidden rounded-[2rem] p-6 lg:flex-row lg:gap-16 lg:p-10",
+      reverse && "lg:flex-row-reverse",
+    ]}
+  >
+    {
+      activity.textureImage && (
+        <>
+          <SanityImage
+            image={activity.textureImage}
+            maxWidth={1600}
+            sizes="100vw"
+            class="absolute inset-0 h-full w-full object-cover opacity-85"
+          />
+          <div class="bg-paper/20 absolute inset-0" />
+        </>
+      )
+    }
+
+    <div class="relative w-full lg:w-1/2">
+      <div class="aspect-[4/3] overflow-hidden rounded-3xl bg-paper-dim">
+        <SanityImage
+          image={activity.coverImage}
+          aspectRatio={4 / 3}
+          maxWidth={800}
+          sizes="(min-width: 1024px) 45vw, 90vw"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    </div>
+
+    <div class="relative w-full lg:w-1/2">
+      <div class="flex items-center gap-4">
+        <span class="ring-black/5 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-[#077852] shadow-sm ring-1">
+          <ActivityIcon slug={activity.slug} class="h-8 w-8" />
+        </span>
+        <h3 class="font-display text-2xl sm:text-3xl">
+          <a href={`/activites/${activity.slug}`} class="text-ink hover:text-coral-600 transition-colors">
+            {activity.title}
+          </a>
+        </h3>
+      </div>
+
+      {
+        checklist && checklist.kind === "list" ? (
+          <ul class="checklist text-ink-soft mt-4 space-y-2">
+            {checklist.items.map((li) => (
+              <li set:html={li.html} />
+            ))}
+          </ul>
+        ) : (
+          <p class="text-ink-soft mt-4">{activity.shortDescription}</p>
+        )
+      }
+
+      {
+        featuredServices.length > 0 && (
+          <div class="mt-6 flex flex-wrap items-center gap-2">
+            {featuredServices.map((service) => (
+              <a
+                href={`/prestations/${service.slug}`}
+                class="bg-paper-dim text-ink-soft hover:bg-coral-50 hover:text-coral-600 rounded-full px-4 py-2 text-sm font-medium transition-colors"
+              >
+                {service.title}
+              </a>
+            ))}
+            {hasMoreServices && (
+              <a
+                href={`/activites/${activity.slug}`}
+                class="text-coral-600 hover:text-coral-700 rounded-full px-4 py-2 text-sm font-semibold"
+              >
+                Voir plus →
+              </a>
+            )}
+          </div>
+        )
+      }
     </div>
   </div>
 
-  <div class="w-full lg:w-1/2">
-    <h3 class="font-display text-ink text-2xl sm:text-3xl">{activity.title}</h3>
+  */
+}
 
+<div class="relative flex min-h-[22rem] flex-col items-start overflow-hidden rounded-[2rem] p-8 sm:min-h-[26rem] sm:p-10 lg:min-h-[28rem] lg:p-14">
+  {
+    // Fond texturé plein cadre (photo de roche propre à l'activité) — voir
+    // schéma Activity §textureImage. Voile sombre par-dessus pour garder le
+    // texte clair lisible partout dans la carte, pas seulement en haut/bas.
+    activity.textureImage && (
+      <>
+        <SanityImage
+          image={activity.textureImage}
+          maxWidth={1600}
+          sizes="100vw"
+          class="absolute inset-0 h-full w-full object-cover opacity-100"
+        />
+        <div class="bg-ink/55 absolute inset-0" />
+      </>
+    )
+  }
+
+  {
+    // Titre + logo seuls alternent de côté (gauche/droite selon `reverse`) ;
+    // description et prestations restent toujours calées à gauche, voir
+    // plus bas.
+  }
+  <div
+    class:list={[
+      "relative flex w-full items-center gap-4",
+      reverse ? "justify-end text-right" : "justify-start text-left",
+    ]}
+  >
+    <span class="ring-black/5 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-[#077852] shadow-sm ring-1">
+      <ActivityIcon slug={activity.slug} class="h-8 w-8" />
+    </span>
+    <h3 class="font-display text-2xl sm:text-3xl">
+      <a href={`/activites/${activity.slug}`} class="text-paper hover:text-coral-50 transition-colors">
+        {activity.title}
+      </a>
+    </h3>
+  </div>
+
+  <div class="relative mt-4 flex max-w-xl flex-col items-start text-left">
     {
       checklist && checklist.kind === "list" ? (
-        <ul class="checklist text-ink-soft mt-4 space-y-2">
+        <ul class="checklist text-paper/85 space-y-2">
           {checklist.items.map((li) => (
             <li set:html={li.html} />
           ))}
         </ul>
       ) : (
-        <p class="text-ink-soft mt-4">{activity.shortDescription}</p>
+        <p class="text-paper/85">{activity.shortDescription}</p>
       )
     }
 
@@ -52,7 +169,7 @@ const hasMoreServices = services.length > 3;
           {featuredServices.map((service) => (
             <a
               href={`/prestations/${service.slug}`}
-              class="bg-paper-dim text-ink-soft hover:bg-coral-50 hover:text-coral-600 rounded-full px-4 py-2 text-sm font-medium transition-colors"
+              class="bg-white/10 text-paper hover:bg-white/20 rounded-full px-4 py-2 text-sm font-medium backdrop-blur-sm transition-colors"
             >
               {service.title}
             </a>
@@ -60,7 +177,7 @@ const hasMoreServices = services.length > 3;
           {hasMoreServices && (
             <a
               href={`/activites/${activity.slug}`}
-              class="text-coral-600 hover:text-coral-700 rounded-full px-4 py-2 text-sm font-semibold"
+              class="text-paper hover:text-coral-50 rounded-full px-4 py-2 text-sm font-semibold"
             >
               Voir plus →
             </a>

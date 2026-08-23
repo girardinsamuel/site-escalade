@@ -34,7 +34,7 @@ function isActive(href: string) {
 
     <nav
       aria-label="Navigation principale"
-      class="bg-paper/95 ring-black/5 hidden items-center gap-1 rounded-full p-1.5 shadow-lg ring-1 backdrop-blur-sm md:flex"
+      class="bg-nav/95 ring-black/5 hidden items-center gap-1 rounded-full p-1.5 shadow-lg ring-1 backdrop-blur-sm md:flex"
     >
       {
         NAV_LINKS.map((link) => (
@@ -43,7 +43,7 @@ function isActive(href: string) {
             aria-current={isActive(link.href) ? "page" : undefined}
             class:list={[
               "rounded-full px-4 py-2 text-sm font-medium transition-colors",
-              isActive(link.href) ? "bg-ink text-paper" : "text-ink-soft hover:bg-paper-dim",
+              isActive(link.href) ? "bg-nav-active text-paper" : "text-ink-soft hover:bg-nav-hover hover:text-paper",
             ]}
           >
             {link.label}
@@ -54,13 +54,13 @@ function isActive(href: string) {
 
     <div class="hidden items-center gap-2 md:flex">
       <WhatsAppButton size="sm" />
-      <Button href="/contact" size="sm">Me contacter</Button>
+      <Button href="/contact" size="sm" class="shadow-none!">Contactez-moi</Button>
     </div>
 
     <button
       id="nav-toggle"
       type="button"
-      class="bg-paper text-ink ring-black/5 flex h-11 w-11 items-center justify-center rounded-full shadow-lg ring-1 md:hidden"
+      class="bg-nav text-ink ring-black/5 flex h-11 w-11 items-center justify-center rounded-full shadow-lg ring-1 md:hidden"
       aria-expanded="false"
       aria-controls="mobile-nav"
     >
@@ -97,7 +97,7 @@ function isActive(href: string) {
 
   <nav id="mobile-nav" aria-label="Navigation mobile" class="hidden md:hidden">
     <Container class="pb-4">
-      <div class="bg-paper ring-black/5 flex flex-col gap-1 rounded-3xl p-3 shadow-lg ring-1">
+      <div class="bg-nav ring-black/5 flex flex-col gap-1 rounded-3xl p-3 shadow-lg ring-1">
         {
           NAV_LINKS.map((link) => (
             <a
@@ -105,7 +105,7 @@ function isActive(href: string) {
               aria-current={isActive(link.href) ? "page" : undefined}
               class:list={[
                 "rounded-2xl px-4 py-3 text-base font-medium",
-                isActive(link.href) ? "bg-ink text-paper" : "text-ink-soft hover:bg-paper-dim",
+                isActive(link.href) ? "bg-nav-active text-paper" : "text-ink-soft hover:bg-nav-hover hover:text-paper",
               ]}
             >
               {link.label}
@@ -117,7 +117,7 @@ function isActive(href: string) {
             href="/contact"
             class="bg-coral-500 text-paper flex-1 rounded-2xl px-4 py-3 text-center text-base font-semibold"
           >
-            Me contacter
+            Contactez-moi
           </a>
           <WhatsAppButton size="md" class="shrink-0" />
         </div>

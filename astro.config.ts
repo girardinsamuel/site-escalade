@@ -8,7 +8,9 @@ import tailwindcss from "@tailwindcss/vite";
 // Seule /api/contact est marquée `prerender = false` pour tourner en fonction
 // serverless Vercel ; tout le reste est pré-rendu au build.
 export default defineConfig({
-  site: "https://www.example-escalade.fr",
+  // TODO : remplacer par le domaine perso le jour où il est branché (voir
+  // README §11 Déploiement Vercel).
+  site: "https://site-escalade-two.vercel.app",
   output: "static",
   adapter: vercel(),
   integrations: [react(), sitemap()],

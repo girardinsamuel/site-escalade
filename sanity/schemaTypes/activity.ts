@@ -43,6 +43,13 @@ export default defineType({
       of: [{ type: "block" }],
     }),
     defineField({
+      name: "textureImage",
+      title: "Photo de texture (fond, expérimental)",
+      description:
+        "Optionnel — une photo de la roche typique de cette activité (calcaire, grès, granit...), affichée en fond très atténué derrière le bandeau \"Nos activités\" de l'accueil. Sans effet ailleurs.",
+      type: "imageWithAlt",
+    }),
+    defineField({
       name: "minPrice",
       title: "Prix à partir de (€)",
       description: "Nombre uniquement, sans le symbole € — le site l'ajoute automatiquement.",

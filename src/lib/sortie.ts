@@ -15,6 +15,16 @@ export function isFull(sortie: Pick<SortieSummary, "maxPlaces" | "registeredCoun
   return getRemainingPlaces(sortie) <= 0;
 }
 
+/** Nombre de jours couverts par la sortie (1 si pas de date de fin). */
+export function getDaysCount(startDate: string, endDate?: string): number {
+  if (!endDate) return 1;
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+  start.setHours(0, 0, 0, 0);
+  end.setHours(0, 0, 0, 0);
+  return Math.round((end.getTime() - start.getTime()) / 86_400_000) + 1;
+}
+
 export const STATUS_LABELS: Record<SortieStatus, string> = {
   upcoming: "À venir",
   completed: "Terminée",

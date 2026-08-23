@@ -10,7 +10,7 @@ import { socialImageUrl } from "@/lib/sanity/image";
 import { getArticleBySlug, getArticleSlugs } from "@/lib/sanity/queries";
 
 export async function getStaticPaths() {
-  const slugs = await getArticleSlugs();
+  const slugs = await getArticleSlugs("aventures");
   return slugs.map((slug) => ({ params: { slug } }));
 }
 

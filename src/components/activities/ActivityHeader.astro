@@ -6,31 +6,64 @@ import type { Activity } from "@/lib/sanity/types";
 
 interface Props {
   activity: Activity;
+  /** Affiche le bouton "C'est quoi ?" flottant en bas du hero (voir [slug].astro pour le panneau qu'il déplie). */
+  hasDescription?: boolean;
 }
 
-const { activity } = Astro.props;
+const { activity, hasDescription = false } = Astro.props;
 ---
 
-<section class="bg-ink relative overflow-hidden">
-  <div class="absolute inset-0">
-    <SanityImage
-      image={activity.coverImage}
-      maxWidth={2000}
-      sizes="100vw"
-      loading="eager"
-      class="h-full w-full object-cover"
-    />
-  </div>
-  <div class="hero-scrim absolute inset-0"></div>
-  <Container class="relative z-10 flex min-h-[26rem] flex-col justify-end pt-32 pb-10 sm:min-h-[22rem] sm:pb-14 lg:min-h-[26rem] lg:pb-16">
-    <h1 class="font-display text-paper max-w-3xl text-4xl font-medium sm:text-5xl">
-      {activity.title}
-    </h1>
-    <p class="text-paper/90 mt-3 max-w-xl text-lg">{activity.shortDescription}</p>
-    {
-      activity.minPrice !== undefined && (
-        <p class="text-paper/90 mt-4 text-sm font-medium">{formatPriceFrom(activity.minPrice)}</p>
-      )
-    }
-  </Container>
-</section>
+<div class="relative">
+  <section class="bg-ink relative overflow-hidden">
+    <div class="absolute inset-0">
+      <SanityImage
+        image={activity.coverImage}
+        maxWidth={2000}
+        sizes="100vw"
+        loading="eager"
+        class="h-full w-full object-cover"
+      />
+    </div>
+    <div class="hero-scrim absolute inset-0"></div>
+    <Container class="relative z-10 flex min-h-[26rem] flex-col justify-end pt-32 pb-10 sm:min-h-[22rem] sm:pb-14 lg:min-h-[26rem] lg:pb-16">
+      <h1 class="font-display text-paper max-w-3xl text-4xl font-medium sm:text-5xl">
+        {activity.title}
+      </h1>
+      <p class="text-paper/90 mt-3 max-w-xl text-lg">{activity.shortDescription}</p>
+      {
+        activity.minPrice !== undefined && (
+          <p class="text-paper/90 mt-4 text-sm font-medium">{formatPriceFrom(activity.minPrice)}</p>
+        )
+      }
+    </Container>
+  </section>
+
+  {
+    // Hors de la section (qui a `overflow-hidden` pour la photo) : ce bouton
+    // dépasse volontairement en dessous du hero, il serait sinon rogné.
+    hasDescription && (
+      <button
+        type="button"
+        id="activity-description-toggle"
+        aria-expanded="false"
+        aria-controls="activity-description-wrapper"
+        class="bg-coral-500 text-paper hover:bg-coral-600 absolute -bottom-5 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold shadow-lg transition-colors"
+      >
+        C&rsquo;est quoi&nbsp;?
+        <svg
+          id="activity-description-chevron"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="h-4 w-4 transition-transform duration-300"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+    )
+  }
+</div>

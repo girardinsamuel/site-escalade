@@ -4,6 +4,7 @@ import ActivityChip from "@/components/activities/ActivityChip.astro";
 import FaqList from "@/components/faq/FaqList.astro";
 import ServiceCard from "@/components/services/ServiceCard.astro";
 import SortieCardWide from "@/components/sorties/SortieCardWide.astro";
+import AppStoreBadges from "@/components/ui/AppStoreBadges.astro";
 import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
@@ -51,7 +52,7 @@ const nextSorties = upcomingSorties.slice(0, 3);
             />
           </div>
           <div class="hero-scrim absolute inset-0" />
-          <Container class="relative z-10 flex min-h-[34rem] flex-col justify-end pt-32 pb-10 sm:min-h-[30rem] sm:pb-14 lg:min-h-[36rem] lg:pb-20">
+          <Container class="relative z-10 flex min-h-[26rem] flex-col justify-end pt-32 pb-10 sm:min-h-[30rem] sm:pb-14 lg:min-h-[36rem] lg:pb-20">
             <h1 class="font-display text-paper max-w-2xl text-3xl font-medium sm:text-4xl lg:text-5xl">
               {home.heroTitle}
             </h1>
@@ -59,17 +60,46 @@ const nextSorties = upcomingSorties.slice(0, 3);
               <p class="text-paper/90 mt-4 max-w-xl text-lg">{home.heroSubtitle}</p>
             )}
             {activities.length > 0 && (
-              <div class="-mx-5 mt-6 flex gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-                {activities.map((activity) => (
-                  <ActivityChip activity={activity} />
-                ))}
+              <div class="relative mt-6">
+                <div
+                  id="activity-chips-scroll"
+                  class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
+                >
+                  {activities.map((activity) => (
+                    <ActivityChip activity={activity} class="snap-start" />
+                  ))}
+                </div>
+                {activities.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      id="activity-chips-prev"
+                      aria-label="Activité précédente"
+                      class="bg-paper/90 text-ink absolute top-1/2 left-1 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full shadow-lg sm:hidden"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4">
+                        <path d="M15 18l-6-6 6-6" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      id="activity-chips-next"
+                      aria-label="Activité suivante"
+                      class="bg-paper/90 text-ink absolute top-1/2 right-1 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full shadow-lg sm:hidden"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4">
+                        <path d="M9 18l6-6-6-6" />
+                      </svg>
+                    </button>
+                  </>
+                )}
               </div>
             )}
           </Container>
         </section>
 
         {nextSorties.length > 0 && (
-          <Section tone="paper">
+          <Section tone="paper" class="section-title-gap">
             <Container>
               <div class="flex items-end justify-between gap-4">
                 <h2 class="font-display text-ink text-2xl sm:text-3xl">Prochaines sorties</h2>
@@ -90,7 +120,7 @@ const nextSorties = upcomingSorties.slice(0, 3);
         )}
 
         {home.featuredServices?.length > 0 && (
-          <Section tone="dim">
+          <Section tone="dim" class="section-title-gap">
             <Container>
               <div class="flex items-end justify-between gap-4">
                 <h2 class="font-display text-ink text-2xl sm:text-3xl">Activités à découvrir</h2>
@@ -104,7 +134,7 @@ const nextSorties = upcomingSorties.slice(0, 3);
           </Section>
         )}
 
-        <Section tone="ink">
+        <Section tone="ink" class="section-title-gap">
           <Container class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
             <h2 class="font-display text-paper max-w-xl text-2xl sm:text-3xl">
               Envie de grimper ensemble&nbsp;? Parlons de votre projet.
@@ -116,10 +146,10 @@ const nextSorties = upcomingSorties.slice(0, 3);
         </Section>
 
         {activitiesWithDescription.length > 0 && (
-          <Section tone="paper">
+          <Section tone="paper" class="section-title-gap">
             <Container>
               <h2 class="font-display text-ink text-2xl sm:text-3xl">Nos activités</h2>
-              <div class="mt-10 flex flex-col gap-16 lg:gap-20">
+              <div class="mt-10 flex flex-col gap-8 lg:gap-10">
                 {activitiesWithDescription.map((activity, index) => (
                   <ActivityBand
                     activity={activity}
@@ -133,7 +163,7 @@ const nextSorties = upcomingSorties.slice(0, 3);
         )}
 
         {faq && faq.items.length > 0 && (
-          <Section tone="dim">
+          <Section tone="dim" class="section-title-gap">
             <Container class="max-w-3xl">
               <div class="flex items-end justify-between gap-4">
                 <h2 class="font-display text-ink text-2xl sm:text-3xl">Questions fréquentes</h2>
@@ -146,16 +176,26 @@ const nextSorties = upcomingSorties.slice(0, 3);
           </Section>
         )}
 
-        <Section tone="dim">
+        <Section tone="paper" class="section-title-gap">
           <Container class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <h2 class="font-display text-ink max-w-xl text-2xl sm:text-3xl">
-              Vous cherchez un outil de gestion des EPI&nbsp;? Découvrez EPI Tranquille.
-            </h2>
+            <div class="flex flex-col items-start gap-6">
+              <div>
+                <h2 class="font-display text-ink max-w-2xl text-2xl sm:text-3xl">
+                  Vous cherchez un outil de gestion des EPI&nbsp;?<br />
+                  Découvrez <span class="text-[#08c770]">EPI Tranquille</span>
+                </h2>
+                <p class="text-ink-soft mt-4 max-w-xl text-lg">
+                  Une app simple et pratique pensée pour le terrain, créée par un moniteur
+                  d'escalade.
+                </p>
+              </div>
+              <AppStoreBadges />
+            </div>
             <a
               href="https://epitranquille.com"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 rounded-full bg-[#08c770] px-6 py-3 text-[0.95rem] font-semibold text-white shadow-[0_6px_20px_-6px_rgba(8,199,112,0.55)] transition-all duration-150 hover:bg-[#079c5c] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08c770]"
+              class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#08c770] px-6 py-3 text-[0.95rem] font-semibold text-white shadow-[0_6px_20px_-6px_rgba(8,199,112,0.55)] transition-all duration-150 hover:bg-[#079c5c] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08c770]"
             >
               Découvrir
             </a>
@@ -174,3 +214,19 @@ const nextSorties = upcomingSorties.slice(0, 3);
     )
   }
 </BaseLayout>
+
+<script>
+  // No-op si la home n'a pas d'activités à afficher (éléments absents du DOM).
+  const scroller = document.getElementById("activity-chips-scroll");
+  const prevButton = document.getElementById("activity-chips-prev");
+  const nextButton = document.getElementById("activity-chips-next");
+
+  function scrollByChip(delta: number) {
+    const chip = scroller?.querySelector("a");
+    const step = chip ? chip.getBoundingClientRect().width + 12 : 200;
+    scroller?.scrollBy({ left: delta * step, behavior: "smooth" });
+  }
+
+  prevButton?.addEventListener("click", () => scrollByChip(-1));
+  nextButton?.addEventListener("click", () => scrollByChip(1));
+</script>

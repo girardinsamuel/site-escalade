@@ -1,54 +1,95 @@
 ---
 import ActivityIcon from "@/components/activities/ActivityIcon.astro";
+import Badge from "@/components/ui/Badge.astro";
+import Button from "@/components/ui/Button.astro";
 import DifficultyBadge from "@/components/sorties/DifficultyBadge.astro";
-import SortieStatus from "@/components/sorties/SortieStatus.astro";
-import SanityImage from "@/components/ui/SanityImage.astro";
+import ServiceIcon from "@/components/services/ServiceIcon.astro";
 import { formatDateRange } from "@/lib/format";
-import { getRemainingPlaces, isFull } from "@/lib/sortie";
+import { getDaysCount, getRemainingPlaces, isFull } from "@/lib/sortie";
 import type { SortieSummary } from "@/lib/sanity/types";
 
 interface Props {
   sortie: SortieSummary;
+  /** Ancre utilisée par le calendrier interactif pour faire défiler jusqu'à cette carte. */
+  id?: string;
 }
 
-const { sortie } = Astro.props;
+const { sortie, id } = Astro.props;
 const remaining = getRemainingPlaces(sortie);
 const full = isFull(sortie);
+const days = getDaysCount(sortie.startDate, sortie.endDate);
+const detailUrl = `/aventures/sortie/${sortie.slug}`;
 ---
 
-<!-- Carte "allongée" : image large sur le côté, pensée pour une liste verticale (contrairement à SortieCard, pensée pour une grille). -->
-<a
-  href={`/aventures/sortie/${sortie.slug}`}
-  class="group bg-paper shadow-[var(--shadow-card)] ring-stone-100 flex flex-col overflow-hidden rounded-3xl ring-1 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:flex-row"
+<!--
+  Carte compacte (sans photo, pensée pour une liste verticale dense — ex.
+  "Prochaines sorties" de l'accueil). Racine en `<div>` (pas `<a>`) : le
+  bouton "Réserver"/"Dates futures" est lui-même un lien vers la même page —
+  imbriquer un `<a>` dans un `<a>` serait invalide. Le reste de la carte
+  (icône + texte) reste cliquable via un `<a>` interne séparé.
+-->
+<div
+  id={id}
+  class="group bg-card shadow-[var(--shadow-card)] ring-stone-100 scroll-mt-8 rounded-3xl p-4 ring-1 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
 >
-  <div class="bg-paper-dim relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:w-72 sm:shrink-0">
-    <SanityImage
-      image={sortie.coverImage}
-      aspectRatio={16 / 9}
-      maxWidth={600}
-      sizes="(min-width: 640px) 288px, 100vw"
-      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-    />
-    <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-      <SortieStatus status={sortie.status} />
-      <DifficultyBadge difficulty={sortie.difficulty} />
-    </div>
-    <span class="bg-paper/90 text-coral-600 absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full shadow backdrop-blur-sm">
-      <ActivityIcon slug={sortie.activity.slug} />
-    </span>
-  </div>
+  <div class="flex items-center gap-4">
+    <a href={detailUrl} class="flex min-w-0 flex-1 items-center gap-4">
+      <div class="bg-paper-dim text-coral-600 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105">
+        <ActivityIcon slug={sortie.activity.slug} class="h-6 w-6" />
+      </div>
 
-  <div class="flex flex-1 flex-col justify-center gap-1.5 p-5 sm:p-6">
-    <h3 class="font-display text-ink text-xl leading-snug">{sortie.title}</h3>
-    <p class="text-sm text-stone-500">
-      {formatDateRange(sortie.startDate, sortie.endDate)} · {sortie.location}
-    </p>
-    <p class:list={["text-sm font-semibold", full ? "text-coral-600" : "text-teal-600"]}>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2">
+          <h3 class="font-display text-ink truncate text-lg leading-snug">{sortie.title}</h3>
+          <div class="flex shrink-0 gap-1.5">
+            <Badge tone="stone">{days} jour{days > 1 ? "s" : ""}</Badge>
+            <DifficultyBadge difficulty={sortie.difficulty} />
+          </div>
+        </div>
+        <p class="text-ink-soft mt-1 flex items-center gap-3 truncate text-sm">
+          <span class="flex items-center gap-1.5 truncate">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="text-coral-500 h-4 w-4 shrink-0"
+            >
+              <rect x="4" y="5" width="16" height="15" rx="2.5" />
+              <path d="M8 3v4M16 3v4M4 9.5h16" />
+            </svg>
+            {formatDateRange(sortie.startDate, sortie.endDate)}
+          </span>
+          <span class="flex items-center gap-1.5 truncate">
+            <ServiceIcon name="location" class="text-coral-500 h-4 w-4 shrink-0" />
+            {sortie.location}
+          </span>
+        </p>
+        <p class:list={["mt-1 text-sm font-semibold", full ? "text-red-600" : "text-teal-600"]}>
+          {
+            full
+              ? "Complet"
+              : `${remaining} place${remaining > 1 ? "s" : ""} restante${remaining > 1 ? "s" : ""}`
+          }
+        </p>
+      </div>
+    </a>
+
+    <div class="shrink-0 self-center">
       {
-        full
-          ? "Complet"
-          : `${remaining} place${remaining > 1 ? "s" : ""} restante${remaining > 1 ? "s" : ""}`
+        full ? (
+          <Button href={detailUrl} variant="secondary" size="sm">
+            Dates futures
+          </Button>
+        ) : (
+          <Button href={detailUrl} variant="primary" size="sm" class="!shadow-none">
+            Réserver
+          </Button>
+        )
       }
-    </p>
+    </div>
   </div>
-</a>
+</div>

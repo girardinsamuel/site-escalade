@@ -1,0 +1,12 @@
+# Version PRODUCTION — à copier vers public/robots.txt (en écrasant le
+# fichier qui bloque tout) au moment du passage en ligne définitif. Voir
+# README §"Déploiement Vercel".
+#
+# cp public/robots-prod.txt public/robots.txt
+
+User-agent: *
+Disallow: /api/
+Disallow: /reservation/
+Disallow: /aventures/sortie/*/reserver
+
+Sitemap: https://www.example-escalade.fr/sitemap-index.xml

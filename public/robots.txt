@@ -1,0 +1,6 @@
+# Site en cours de test (déploiement Vercel de préproduction) — indexation
+# bloquée volontairement tant que le domaine définitif n'est pas en ligne.
+# Voir public/robots-prod.txt : à copier ici (en écrasant ce fichier) au
+# moment du passage en production — voir README §"Déploiement Vercel".
+User-agent: *
+Disallow: /

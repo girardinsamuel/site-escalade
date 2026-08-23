@@ -1,5 +1,5 @@
 ---
-import SortieCard from "@/components/sorties/SortieCard.astro";
+import SortieCardWide from "@/components/sorties/SortieCardWide.astro";
 import SortiesCalendar from "@/components/react/SortiesCalendar";
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
@@ -43,14 +43,14 @@ const calendarEvents = sorties.map((sortie) => ({
     </Container>
   </Section>
 
-  <Section tone="dim" class="pt-10 sm:pt-12 lg:pt-16">
+  <Section tone="dim" class="section-title-gap">
     <Container>
       <h2 class="font-display text-ink text-2xl sm:text-3xl">Sorties programmées</h2>
       {
         sorties.length > 0 ? (
-          <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div class="mt-8 flex flex-col gap-4">
             {sorties.map((sortie) => (
-              <SortieCard sortie={sortie} id={`sortie-${sortie.slug}`} />
+              <SortieCardWide sortie={sortie} id={`sortie-${sortie.slug}`} />
             ))}
           </div>
         ) : (

@@ -3,8 +3,9 @@ import { defineField, defineType } from "sanity";
 
 /**
  * Un Article est un contenu éditorial indépendant (récit, conseil,
- * actualité...), distinct d'une Sortie. Affiché dans /aventures et sur sa
- * propre page /aventures/article/[slug].
+ * actualité...), distinct d'une Sortie. Le champ `section` détermine où il
+ * apparaît : /aventures (+ /aventures/article/[slug]) ou /boite-a-outils
+ * (+ /boite-a-outils/[slug]).
  */
 export default defineType({
   name: "article",
@@ -16,6 +17,22 @@ export default defineType({
       name: "title",
       title: "Titre",
       type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "section",
+      title: "Rubrique",
+      description:
+        "Où l'article apparaît : \"Aventures\" (carnets de route, /aventures) ou \"Boîte à outils\" (tips, tutoriels, conseils — /boite-a-outils).",
+      type: "string",
+      options: {
+        list: [
+          { title: "Aventures (carnets de route)", value: "aventures" },
+          { title: "Boîte à outils (tips, tutoriels, conseils)", value: "boite-a-outils" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "aventures",
       validation: (rule) => rule.required(),
     }),
     defineField({

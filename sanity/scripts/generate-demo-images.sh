@@ -37,6 +37,10 @@ gen "activity-viaferrata-cover" "#96592F" "#B8703F" "Via Ferrata"
 gen "activity-viaferrata-1" "#B8703F" "#96592F" "Via Ferrata"
 gen "activity-formationsclubs-cover" "#5C584F" "#8B877E" "Formations clubs"
 gen "activity-formationsclubs-1" "#8B877E" "#5C584F" "Formations clubs"
+gen "activity-escalade-texture" "#D9CBB4" "#B8A888" "Calcaire"
+gen "activity-grandevoie-texture" "#A9A9A4" "#87857E" "Granit"
+gen "activity-trad-texture" "#C99B6A" "#A87A4B" "Grès"
+gen "activity-viaferrata-texture" "#B0A392" "#8C7E6A" "Conglomérat"
 
 # Prestations
 gen "service-petits-chats" "#3C6068" "#2A464D" "Les petits chats"
@@ -68,6 +72,8 @@ gen "article-1" "#8B877E" "#5C584F" "Bien choisir son premier baudrier"
 gen "article-2" "#5C584F" "#3C6068" "Carnet de sortie — Écrins"
 gen "article-3" "#3C6068" "#8B877E" "Grimper en automne"
 gen "article-4" "#8B877E" "#2A464D" "Préparer sa première via ferrata"
+gen "article-noeud-huit" "#2A464D" "#5C584F" "Le nœud en huit"
+gen "article-verification-partenaire" "#5C584F" "#2A464D" "Vérification partenaire"
 
 # Home + About
 gen "home-hero" "#17181A" "#3C6068" "Moniteur d'escalade"

@@ -1,0 +1,43 @@
+---
+/** Petits pictos devant les coordonnées du footer (e-mail, téléphone, Instagram, WhatsApp). */
+interface Props {
+  name: "email" | "phone" | "instagram" | "whatsapp";
+  class?: string;
+}
+
+const { name, class: className = "h-4 w-4" } = Astro.props;
+
+const common = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": "1.75",
+  "stroke-linecap": "round" as const,
+  "stroke-linejoin": "round" as const,
+  "aria-hidden": true,
+};
+---
+
+{
+  name === "email" ? (
+    <svg {...common} class={className}>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 6.5 8 6.5 8-6.5" />
+    </svg>
+  ) : name === "phone" ? (
+    <svg {...common} class={className}>
+      <path d="M6.5 3.5h2.8l1.4 4.2-2 1.7a11.8 11.8 0 0 0 5.9 5.9l1.7-2 4.2 1.4v2.8c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 4.5 5.5c0-1.1.9-2 2-2z" />
+    </svg>
+  ) : name === "instagram" ? (
+    <svg {...common} class={className}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  ) : (
+    <svg {...common} class={className}>
+      <path d="M4 20.5 5.3 16A8.4 8.4 0 1 1 8.6 19l-4.6 1.5z" />
+      <path d="M9 10.3c0 3 2.7 5.7 5.7 5.7.9 0 1.2-.5 1.2-1v-.9c0-.4-.3-.7-.6-.8l-1.6-.5c-.3 0-.6 0-.8.3l-.4.5a5 5 0 0 1-2.4-2.4l.5-.4c.2-.2.3-.5.3-.8l-.5-1.6c-.1-.3-.4-.6-.8-.6h-.9c-.5 0-1 .3-1 1.2z" />
+    </svg>
+  )
+}

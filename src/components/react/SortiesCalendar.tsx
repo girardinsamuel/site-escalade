@@ -67,6 +67,7 @@ function MonthGrid({
   eventsByDay,
   selectedIso,
   onDayClick,
+  className = "",
 }: {
   year: number;
   month: number;
@@ -74,11 +75,12 @@ function MonthGrid({
   eventsByDay: Map<string, SortieEvent[]>;
   selectedIso: string | null;
   onDayClick: (iso: string, target: HTMLButtonElement) => void;
+  className?: string;
 }) {
   const days = useMemo<CalendarDay[]>(() => getMonthGrid(year, month, today), [year, month, today]);
 
   return (
-    <section>
+    <section className={className}>
       <h3 className="text-ink text-center text-sm font-semibold capitalize">{monthLabel(year, month)}</h3>
       <div className="text-stone-500 mt-3 grid grid-cols-7 text-center text-xs">
         {WEEKDAYS.map((label, i) => (
@@ -261,43 +263,46 @@ export default function SortiesCalendar({ sorties }: Props) {
 
   return (
     <div ref={containerRef} className="relative">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="font-display text-ink text-lg capitalize">
+      <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:text-left">
+        {/* Sur mobile, le mois affiché est déjà répété dans l'en-tête de la grille (MonthGrid) — inutile ici. */}
+        <p className="font-display text-ink hidden text-lg capitalize sm:block">
           {monthLabel(months[0].year, months[0].month)} — {monthLabel(months[1].year, months[1].month)}
         </p>
-        <div className="flex items-center gap-2">
-          {!isCurrentPeriod && (
-            <button
-              type="button"
-              onClick={goToToday}
-              className="text-ink-soft hover:bg-paper-dim rounded-full px-4 py-2 text-sm font-medium transition-colors"
-            >
-              Aujourd&rsquo;hui
-            </button>
-          )}
-          <div className="bg-paper-dim flex items-center gap-1 rounded-full p-1">
-            <button
-              type="button"
-              onClick={() => shiftMonths(-1)}
-              aria-label="Mois précédents"
-              className="text-ink hover:bg-paper flex h-9 w-9 items-center justify-center rounded-full transition-colors"
-            >
-              <ChevronIcon direction="left" />
-            </button>
-            <button
-              type="button"
-              onClick={() => shiftMonths(1)}
-              aria-label="Mois suivants"
-              className="text-ink hover:bg-paper flex h-9 w-9 items-center justify-center rounded-full transition-colors"
-            >
-              <ChevronIcon direction="right" />
-            </button>
-          </div>
+
+        {!isCurrentPeriod && (
+          <button
+            type="button"
+            onClick={goToToday}
+            className="text-ink-soft hover:bg-paper-dim rounded-full px-4 py-2 text-sm font-medium transition-colors"
+          >
+            Aujourd&rsquo;hui
+          </button>
+        )}
+
+        <div className="flex w-full items-center gap-2 sm:w-auto sm:gap-1">
+          <button
+            type="button"
+            onClick={() => shiftMonths(-1)}
+            aria-label="Mois précédent"
+            className="bg-coral-500 text-paper hover:bg-coral-600 flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-3 transition-colors sm:h-9 sm:w-9 sm:flex-none sm:p-0"
+          >
+            <ChevronIcon direction="left" />
+            <span className="text-sm font-medium sm:hidden">Mois précédent</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => shiftMonths(1)}
+            aria-label="Mois suivant"
+            className="bg-coral-500 text-paper hover:bg-coral-600 flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-3 transition-colors sm:h-9 sm:w-9 sm:flex-none sm:p-0"
+          >
+            <span className="text-sm font-medium sm:hidden">Mois suivant</span>
+            <ChevronIcon direction="right" />
+          </button>
         </div>
       </div>
 
       <div className="mt-4 grid gap-x-6 gap-y-6 sm:grid-cols-2">
-        {months.map(({ year, month }) => (
+        {months.map(({ year, month }, index) => (
           <MonthGrid
             key={`${year}-${month}`}
             year={year}
@@ -306,6 +311,8 @@ export default function SortiesCalendar({ sorties }: Props) {
             eventsByDay={eventsByDay}
             selectedIso={selectedIso}
             onDayClick={handleDayClick}
+            // Un seul mois affiché sur mobile (le courant) — les deux dès `sm:`.
+            className={index === 1 ? "hidden sm:block" : ""}
           />
         ))}
       </div>

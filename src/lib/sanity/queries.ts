@@ -11,6 +11,7 @@ import type {
   ServiceSummary,
   SiteSettings,
   Sortie,
+  SortieFeedItem,
   SortieSummary,
 } from "./types";
 
@@ -160,6 +161,7 @@ export async function getActivitiesWithDescription(): Promise<Activity[]> {
       description,
       minPrice,
       coverImage ${imageFragment},
+      textureImage ${imageFragment},
       order
     }`,
   );
@@ -244,6 +246,20 @@ export async function getUpcomingSorties(): Promise<SortieSummary[]> {
   );
 }
 
+/** Champs minimaux pour le flux iCalendar — voir src/pages/calendrier.ics.ts. */
+export async function getUpcomingSortiesForFeed(): Promise<SortieFeedItem[]> {
+  return sanityClient.fetch(
+    /* groq */ `*[_type == "sortie" && status == "upcoming"] | order(startDate asc){
+      _id,
+      title,
+      "slug": slug.current,
+      location,
+      startDate,
+      endDate
+    }`,
+  );
+}
+
 export async function getCompletedSorties(): Promise<SortieSummary[]> {
   return sanityClient.fetch(
     /* groq */ `*[_type == "sortie" && status == "completed"] | order(startDate desc)${sortieSummaryFragment}`,
@@ -300,15 +316,19 @@ export async function getSortieBySlug(slug: string): Promise<Sortie | null> {
 
 // ---- Articles -----------------------------------------------------------
 
-export async function getArticles(): Promise<ArticleSummary[]> {
+export type ArticleSection = "aventures" | "boite-a-outils";
+
+export async function getArticles(section: ArticleSection): Promise<ArticleSummary[]> {
   return sanityClient.fetch(
-    /* groq */ `*[_type == "article"] | order(publishedAt desc)${articleSummaryFragment}`,
+    /* groq */ `*[_type == "article" && section == $section] | order(publishedAt desc)${articleSummaryFragment}`,
+    { section },
   );
 }
 
-export async function getArticleSlugs(): Promise<string[]> {
+export async function getArticleSlugs(section: ArticleSection): Promise<string[]> {
   return sanityClient.fetch(
-    /* groq */ `*[_type == "article" && defined(slug.current)].slug.current`,
+    /* groq */ `*[_type == "article" && section == $section && defined(slug.current)].slug.current`,
+    { section },
   );
 }
 
