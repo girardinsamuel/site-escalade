@@ -29,11 +29,12 @@ const common = {
       <path d="M6 18v-3M12 18V11M18 18V7" />
     </svg>
   ) : name === "group" ? (
+    // Deux silhouettes clairement identifiables comme "deux personnes".
     <svg {...common} class={className}>
-      <circle cx="8.5" cy="9" r="2.5" />
-      <circle cx="16" cy="9.5" r="2" />
-      <path d="M3.5 19c0-3 2.2-5 5-5s5 2 5 5" />
-      <path d="M13 14.3c1.8.4 3 2 3 4.7" />
+      <circle cx="8" cy="8" r="2.5" />
+      <circle cx="16" cy="8" r="2.5" />
+      <path d="M3.5 19c0-3.3 2-5.5 4.5-5.5s4.5 2.2 4.5 5.5" />
+      <path d="M11.5 19c0-3.3 2-5.5 4.5-5.5s4.5 2.2 4.5 5.5" />
     </svg>
   ) : (
     <svg {...common} class={className}>

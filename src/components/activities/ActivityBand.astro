@@ -130,14 +130,15 @@ const hasMoreServices = services.length > 3;
   }
 
   {
-    // Titre + logo seuls alternent de côté (gauche/droite selon `reverse`) ;
-    // description et prestations restent toujours calées à gauche, voir
-    // plus bas.
+    // Titre + logo alternent de côté (gauche/droite selon `reverse`) à
+    // partir de `sm` seulement — sur mobile, tout reste à gauche, sans
+    // alternance. Description et prestations restent toujours calées à
+    // gauche, voir plus bas.
   }
   <div
     class:list={[
-      "relative flex w-full items-center gap-4",
-      reverse ? "justify-end text-right" : "justify-start text-left",
+      "relative flex w-full items-center justify-start gap-4 text-left",
+      reverse && "sm:justify-end sm:text-right",
     ]}
   >
     <span class="ring-black/5 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-[#077852] shadow-sm ring-1">

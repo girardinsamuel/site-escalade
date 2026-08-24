@@ -247,6 +247,14 @@ export async function getUpcomingSorties(): Promise<SortieSummary[]> {
   );
 }
 
+/** Sorties à venir de la même activité qu'une prestation — voir /prestations/[slug]. */
+export async function getUpcomingSortiesByActivity(activityId: string): Promise<SortieSummary[]> {
+  return sanityClient.fetch(
+    /* groq */ `*[_type == "sortie" && status == "upcoming" && activity._ref == $activityId] | order(startDate asc)${sortieSummaryFragment}`,
+    { activityId },
+  );
+}
+
 /** Champs minimaux pour le flux iCalendar — voir src/pages/calendrier.ics.ts. */
 export async function getUpcomingSortiesForFeed(): Promise<SortieFeedItem[]> {
   return sanityClient.fetch(

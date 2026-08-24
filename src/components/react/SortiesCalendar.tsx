@@ -9,7 +9,7 @@ import type { Difficulty } from "@/lib/sanity/types";
  * Calendrier sur deux mois (courant + suivant par défaut), navigable dans le
  * temps sans limite — aucun mois n'est codé en dur, la grille est calculée
  * à la volée (voir src/lib/calendar.ts). Les jours contenant une sortie
- * programmée sont marqués (turquoise = places dispo, corail = complet) ;
+ * programmée sont marqués (turquoise = places dispo, rouge = complet) ;
  * cliquer dessus ouvre un popover avec un résumé et les actions.
  */
 
@@ -119,7 +119,7 @@ function MonthGrid({
               {hasEvent && (
                 <span
                   aria-hidden="true"
-                  className={["absolute bottom-1 h-1.5 w-1.5 rounded-full", allFull ? "bg-coral-500" : "bg-teal-500"].join(
+                  className={["absolute bottom-1 h-1.5 w-1.5 rounded-full", allFull ? "bg-red-600" : "bg-teal-500"].join(
                     " ",
                   )}
                 />
@@ -148,7 +148,7 @@ function SortiePopoverCard({ sortie }: { sortie: SortieEvent }) {
           {formatDateRange(sortie.startDate, sortie.endDate)} · {sortie.location}
         </p>
         <p className="text-stone-500 mt-0.5 text-xs">{DIFFICULTY_LABELS[sortie.difficulty]}</p>
-        <p className={["mt-1 text-xs font-semibold", sortie.full ? "text-coral-600" : "text-teal-600"].join(" ")}>
+        <p className={["mt-1 text-xs font-semibold", sortie.full ? "text-red-600" : "text-teal-600"].join(" ")}>
           {sortie.full
             ? "Complet"
             : `${sortie.remainingPlaces} place${sortie.remainingPlaces > 1 ? "s" : ""} restante${sortie.remainingPlaces > 1 ? "s" : ""}`}
@@ -269,22 +269,21 @@ export default function SortiesCalendar({ sorties }: Props) {
           {monthLabel(months[0].year, months[0].month)} — {monthLabel(months[1].year, months[1].month)}
         </p>
 
-        {!isCurrentPeriod && (
-          <button
-            type="button"
-            onClick={goToToday}
-            className="text-ink-soft hover:bg-paper-dim rounded-full px-4 py-2 text-sm font-medium transition-colors"
-          >
-            Aujourd&rsquo;hui
-          </button>
-        )}
-
-        <div className="flex w-full items-center gap-2 sm:w-auto sm:gap-1">
+        <div className="flex w-full items-center sm:w-auto">
+          {!isCurrentPeriod && (
+            <button
+              type="button"
+              onClick={goToToday}
+              className="text-ink border-ink/15 hover:border-coral-500 hover:text-coral-600 hidden h-9 items-center rounded-full border-2 px-4 text-sm font-medium transition-colors sm:mr-2 sm:inline-flex"
+            >
+              Aujourd&rsquo;hui
+            </button>
+          )}
           <button
             type="button"
             onClick={() => shiftMonths(-1)}
             aria-label="Mois précédent"
-            className="bg-coral-500 text-paper hover:bg-coral-600 flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-3 transition-colors sm:h-9 sm:w-9 sm:flex-none sm:p-0"
+            className="bg-coral-500 text-paper hover:bg-coral-600 mr-2 flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-3 transition-colors sm:mr-1 sm:h-9 sm:w-9 sm:flex-none sm:p-0"
           >
             <ChevronIcon direction="left" />
             <span className="text-sm font-medium sm:hidden">Mois précédent</span>

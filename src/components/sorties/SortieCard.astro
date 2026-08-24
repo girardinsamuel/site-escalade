@@ -54,7 +54,7 @@ const detailUrl = `/aventures/sortie/${sortie.slug}`;
       </p>
       {
         sortie.status === "upcoming" && (
-          <p class:list={["mt-2 text-sm font-semibold", full ? "text-coral-600" : "text-teal-600"]}>
+          <p class:list={["mt-2 text-sm font-semibold", full ? "text-red-600" : "text-teal-600"]}>
             {full
               ? "Complet"
               : `${remaining} place${remaining > 1 ? "s" : ""} restante${remaining > 1 ? "s" : ""}`}

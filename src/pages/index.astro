@@ -29,6 +29,8 @@ const [home, activities, activitiesWithDescription, services, upcomingSorties, f
 ]);
 
 const nextSorties = upcomingSorties.slice(0, 3);
+// Limité pour ne pas surcharger le hero — la page /activites liste tout.
+const heroActivities = activities.slice(0, 5);
 ---
 
 <BaseLayout
@@ -52,47 +54,21 @@ const nextSorties = upcomingSorties.slice(0, 3);
             />
           </div>
           <div class="hero-scrim absolute inset-0" />
-          <Container class="relative z-10 flex min-h-[26rem] flex-col justify-end pt-32 pb-10 sm:min-h-[30rem] sm:pb-14 lg:min-h-[36rem] lg:pb-20">
+          <Container class="relative z-10 flex min-h-[26rem] flex-col justify-end pt-32 pb-10 sm:min-h-[30rem] sm:pb-10 lg:min-h-[36rem] lg:pb-12">
             <h1 class="font-display text-paper max-w-2xl text-3xl font-medium sm:text-4xl lg:text-5xl">
               {home.heroTitle}
             </h1>
             {home.heroSubtitle && (
               <p class="text-paper/90 mt-4 max-w-xl text-lg">{home.heroSubtitle}</p>
             )}
-            {activities.length > 0 && (
-              <div class="relative mt-6">
-                <div
-                  id="activity-chips-scroll"
-                  class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
-                >
-                  {activities.map((activity) => (
-                    <ActivityChip activity={activity} class="snap-start" />
-                  ))}
-                </div>
-                {activities.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      id="activity-chips-prev"
-                      aria-label="Activité précédente"
-                      class="bg-paper/90 text-ink absolute top-1/2 left-1 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full shadow-lg sm:hidden"
-                    >
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4">
-                        <path d="M15 18l-6-6 6-6" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      id="activity-chips-next"
-                      aria-label="Activité suivante"
-                      class="bg-paper/90 text-ink absolute top-1/2 right-1 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full shadow-lg sm:hidden"
-                    >
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-4 w-4">
-                        <path d="M9 18l6-6-6-6" />
-                      </svg>
-                    </button>
-                  </>
-                )}
+            {heroActivities.length > 0 && (
+              <div
+                id="activity-chips-scroll"
+                class="-mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
+              >
+                {heroActivities.map((activity) => (
+                  <ActivityChip activity={activity} class="snap-start" />
+                ))}
               </div>
             )}
           </Container>
@@ -176,7 +152,7 @@ const nextSorties = upcomingSorties.slice(0, 3);
           </Section>
         )}
 
-        <Section tone="paper" class="section-title-gap">
+        <Section tone="paper" class="section-title-gap pb-10! sm:pb-12! lg:pb-16!">
           <Container class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex flex-col items-start gap-6">
               <div>
@@ -214,19 +190,3 @@ const nextSorties = upcomingSorties.slice(0, 3);
     )
   }
 </BaseLayout>
-
-<script>
-  // No-op si la home n'a pas d'activités à afficher (éléments absents du DOM).
-  const scroller = document.getElementById("activity-chips-scroll");
-  const prevButton = document.getElementById("activity-chips-prev");
-  const nextButton = document.getElementById("activity-chips-next");
-
-  function scrollByChip(delta: number) {
-    const chip = scroller?.querySelector("a");
-    const step = chip ? chip.getBoundingClientRect().width + 12 : 200;
-    scroller?.scrollBy({ left: delta * step, behavior: "smooth" });
-  }
-
-  prevButton?.addEventListener("click", () => scrollByChip(-1));
-  nextButton?.addEventListener("click", () => scrollByChip(1));
-</script>

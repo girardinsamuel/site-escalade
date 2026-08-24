@@ -1,4 +1,5 @@
 ---
+import ContactIcon from "@/components/ui/ContactIcon.astro";
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import WhatsAppButton from "@/components/ui/WhatsAppButton.astro";
@@ -23,15 +24,14 @@ const prefillSubject = Astro.url.searchParams.get("sujet") ?? "";
     <Container>
       <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">Contact</h1>
       <p class="text-ink-soft mt-4 max-w-xl text-lg">
-        Une question, un projet de sortie ou de stage&nbsp;? Écrivez-moi, je réponds sous quelques
-        jours.
+        Une question, un projet de sortie ou de stage&nbsp;? Écrivez-moi, je réponds dans la journée !
       </p>
     </Container>
   </Section>
 
   <Section tone="paper" class="pt-0 sm:pt-0 lg:pt-0">
-    <Container class="grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
-      <div>
+    <Container class="grid gap-6 lg:grid-cols-[1fr_320px] lg:gap-16">
+      <div class="order-2 lg:order-1">
         <div
           id="form-banner"
           role="status"
@@ -173,69 +173,54 @@ const prefillSubject = Astro.url.searchParams.get("sujet") ?? "";
         </form>
       </div>
 
-      <aside class="bg-paper-dim rounded-3xl border border-stone-300/70 p-6 lg:p-8">
+      <aside class="bg-paper-dim order-1 rounded-3xl border border-stone-300/70 p-4 lg:order-2 lg:p-8">
         <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Coordonnées</h2>
-        <dl class="mt-5 space-y-4 text-sm">
+
+        <ul class="text-ink-soft mt-4 space-y-2.5 text-sm">
           {
             siteSettings?.email && (
-              <div>
-                <dt class="text-stone-500">E-mail</dt>
-                <dd class="mt-0.5">
-                  <a
-                    href={`mailto:${siteSettings.email}`}
-                    class="text-ink hover:text-coral-600 font-medium"
-                  >
-                    {siteSettings.email}
-                  </a>
-                </dd>
-              </div>
+              <li>
+                <a
+                  href={`mailto:${siteSettings.email}`}
+                  class="text-ink hover:text-coral-600 flex items-center gap-2 font-medium"
+                >
+                  <ContactIcon name="email" class="text-stone-500 h-4 w-4 shrink-0" />
+                  {siteSettings.email}
+                </a>
+              </li>
             )
           }
           {
             siteSettings?.phone && (
-              <div>
-                <dt class="text-stone-500">Téléphone</dt>
-                <dd class="mt-0.5">
-                  <a
-                    href={`tel:${siteSettings.phone.replace(/\s+/g, "")}`}
-                    class="text-ink hover:text-coral-600 font-medium"
-                  >
-                    {siteSettings.phone}
-                  </a>
-                </dd>
-              </div>
-            )
-          }
-          {
-            siteSettings?.address && (
-              <div>
-                <dt class="text-stone-500">Adresse</dt>
-                <dd class="text-ink mt-0.5 font-medium whitespace-pre-line">
-                  {siteSettings.address}
-                </dd>
-              </div>
+              <li>
+                <a
+                  href={`tel:${siteSettings.phone.replace(/\s+/g, "")}`}
+                  class="text-ink hover:text-coral-600 flex items-center gap-2 font-medium"
+                >
+                  <ContactIcon name="phone" class="text-stone-500 h-4 w-4 shrink-0" />
+                  {siteSettings.phone}
+                </a>
+              </li>
             )
           }
           {
             siteSettings?.instagram && (
-              <div>
-                <dt class="text-stone-500">Instagram</dt>
-                <dd class="mt-0.5">
-                  <a
-                    href={siteSettings.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-ink hover:text-coral-600 font-medium"
-                  >
-                    Voir le profil
-                  </a>
-                </dd>
-              </div>
+              <li>
+                <a
+                  href={siteSettings.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-ink hover:text-coral-600 flex items-center gap-2 font-medium"
+                >
+                  <ContactIcon name="instagram" class="text-stone-500 h-4 w-4 shrink-0" />
+                  Voir le profil
+                </a>
+              </li>
             )
           }
-        </dl>
+        </ul>
 
-        <WhatsAppButton label="Via WhatsApp" class="mt-6 w-full" />
+        <WhatsAppButton label="Via WhatsApp" class="mt-4 w-full lg:mt-6" />
       </aside>
     </Container>
   </Section>

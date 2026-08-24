@@ -1,6 +1,7 @@
 ---
 import ActivityIcon from "@/components/activities/ActivityIcon.astro";
 import Button from "@/components/ui/Button.astro";
+import ServiceIcon from "@/components/services/ServiceIcon.astro";
 import WhatsAppButton from "@/components/ui/WhatsAppButton.astro";
 import { formatDateRange, formatPriceFrom } from "@/lib/format";
 import { DIFFICULTY_LABELS, getRemainingPlaces, isFull } from "@/lib/sortie";
@@ -21,25 +22,48 @@ const departureConfirmed =
   sortie.minParticipantsForConfirmed !== undefined && sortie.registeredCount >= sortie.minParticipantsForConfirmed;
 ---
 
-<aside class="bg-paper-dim relative rounded-3xl border border-stone-300/70 p-6 lg:p-8">
-  <span class="bg-paper text-coral-600 absolute top-6 right-6 flex h-9 w-9 items-center justify-center rounded-full shadow lg:top-8 lg:right-8">
-    <ActivityIcon slug={sortie.activity.slug} />
-  </span>
-  <h2 class="text-ink max-w-[calc(100%-3rem)] text-sm font-semibold tracking-wide uppercase">Informations pratiques</h2>
+<aside class="bg-paper-dim rounded-3xl border border-stone-300/70 p-6 lg:p-8">
+  <div class="flex items-center gap-3">
+    <span class="bg-paper text-coral-600 flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow">
+      <ActivityIcon slug={sortie.activity.slug} class="h-6 w-6" />
+    </span>
+    <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Informations pratiques</h2>
+  </div>
 
   <dl class="mt-5 space-y-4 text-sm">
     <div>
-      <dt class="text-stone-500">Dates</dt>
+      <dt class="text-stone-500 flex items-center gap-1.5">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="text-coral-500 h-4 w-4"
+        >
+          <rect x="4" y="5" width="16" height="15" rx="2.5" />
+          <path d="M8 3v4M16 3v4M4 9.5h16" />
+        </svg>
+        Dates
+      </dt>
       <dd class="text-ink mt-0.5 font-medium">
         {formatDateRange(sortie.startDate, sortie.endDate)}
       </dd>
     </div>
     <div>
-      <dt class="text-stone-500">Lieu</dt>
+      <dt class="text-stone-500 flex items-center gap-1.5">
+        <ServiceIcon name="location" class="text-coral-500 h-4 w-4" />
+        Lieu
+      </dt>
       <dd class="text-ink mt-0.5 font-medium">{sortie.location}</dd>
     </div>
     <div>
-      <dt class="text-stone-500">Niveau</dt>
+      <dt class="text-stone-500 flex items-center gap-1.5">
+        <ServiceIcon name="level" class="text-coral-500 h-4 w-4" />
+        Niveau
+      </dt>
       <dd class="text-ink mt-0.5 font-medium">{DIFFICULTY_LABELS[sortie.difficulty]}</dd>
     </div>
     {
@@ -53,8 +77,23 @@ const departureConfirmed =
     {
       sortie.status === "upcoming" && (
         <div>
-          <dt class="text-stone-500">Places</dt>
-          <dd class:list={["mt-0.5 font-medium", full ? "text-coral-600" : "text-ink"]}>
+          <dt class="text-stone-500 flex items-center gap-1.5">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="text-coral-500 h-4 w-4"
+            >
+              <circle cx="12" cy="8" r="3" />
+              <path d="M5 19c0-3.9 3.1-7 7-7s7 3.1 7 7" />
+            </svg>
+            Places
+          </dt>
+          <dd class:list={["mt-0.5 font-medium", full ? "text-red-600" : "text-ink"]}>
             {full
               ? "Complet"
               : `${remaining} place${remaining > 1 ? "s" : ""} restante${remaining > 1 ? "s" : ""} sur ${sortie.maxPlaces}`}

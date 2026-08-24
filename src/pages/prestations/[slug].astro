@@ -1,12 +1,13 @@
 ---
 import ServiceDetails from "@/components/services/ServiceDetails.astro";
 import ServiceHeader from "@/components/services/ServiceHeader.astro";
+import SortieCardWide from "@/components/sorties/SortieCardWide.astro";
 import Gallery from "@/components/ui/Gallery.astro";
 import PortableText from "@/components/portabletext/PortableText.astro";
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getServiceBySlug, getServiceSlugs } from "@/lib/sanity/queries";
+import { getServiceBySlug, getServiceSlugs, getUpcomingSortiesByActivity } from "@/lib/sanity/queries";
 
 export async function getStaticPaths() {
   const slugs = await getServiceSlugs();
@@ -19,6 +20,8 @@ const service = await getServiceBySlug(slug);
 if (!service) {
   return Astro.redirect("/activites", 404);
 }
+
+const upcomingSorties = await getUpcomingSortiesByActivity(service.activity._id);
 ---
 
 <BaseLayout
@@ -55,6 +58,26 @@ if (!service) {
         <Container>
           <h2 class="font-display text-ink text-2xl sm:text-3xl">En images</h2>
           <Gallery images={service.gallery} class="mt-10" />
+        </Container>
+      </Section>
+    )
+  }
+
+  {
+    upcomingSorties.length > 0 && (
+      <Section tone="paper" class="section-title-gap">
+        <Container>
+          <div class="flex items-end justify-between gap-4">
+            <h2 class="font-display text-ink text-2xl sm:text-3xl">Prochaines sorties</h2>
+            <a href="/calendrier" class="text-coral-600 hover:text-coral-700 text-sm font-medium">
+              Voir le calendrier →
+            </a>
+          </div>
+          <div class="mt-8 flex flex-col gap-4">
+            {upcomingSorties.map((sortie) => (
+              <SortieCardWide sortie={sortie} />
+            ))}
+          </div>
         </Container>
       </Section>
     )

@@ -77,6 +77,12 @@
     @apply underline-offset-4;
   }
 
+  /* Les navigateurs n'affichent pas un curseur "main" sur <button> par
+     défaut (contrairement à <a>) — comportement voulu sur tout le site. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
   ::selection {
     @apply bg-coral-500/25;
   }
