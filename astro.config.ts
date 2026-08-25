@@ -14,7 +14,30 @@ export default defineConfig({
   site: "https://site-escalade-two.vercel.app",
   output: "static",
   adapter: vercel(),
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    sitemap({
+      // Ajoute les balises hreflang FR/EN dans sitemap-index.xml — les deux
+      // locales sont déjà incluses sans ça (toutes les routes générées y
+      // figurent), mais ce réglage indique explicitement à Google la
+      // correspondance entre les deux versions de chaque page.
+      i18n: {
+        defaultLocale: "fr",
+        locales: { fr: "fr", en: "en" },
+      },
+    }),
+  ],
+  // Français non préfixé (`/...`), anglais sous `/en/...` — voir README
+  // §"Site bilingue". Ne gère que le PRÉFIXE d'URL ; les chaînes d'UI
+  // (src/i18n/*.po) et le contenu Sanity ({fr, en} par champ) sont gérés
+  // séparément, voir src/lib/i18n.ts.
+  i18n: {
+    locales: ["fr", "en"],
+    defaultLocale: "fr",
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },

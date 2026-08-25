@@ -1,4 +1,6 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import SortieDetails from "@/components/sorties/SortieDetails.astro";
 import SortieHeader from "@/components/sorties/SortieHeader.astro";
 import Gallery from "@/components/ui/Gallery.astro";
@@ -7,6 +9,7 @@ import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import JsonLd from "@/components/seo/JsonLd.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
 import { socialImageUrl } from "@/lib/sanity/image";
 import { getSortieBySlug, getSortieSlugs } from "@/lib/sanity/queries";
 
@@ -16,10 +19,11 @@ export async function getStaticPaths() {
 }
 
 const { slug } = Astro.params;
-const sortie = await getSortieBySlug(slug);
+const locale = resolveLocale(Astro.currentLocale);
+const sortie = await getSortieBySlug(slug, locale);
 
 if (!sortie) {
-  return Astro.redirect("/aventures", 404);
+  return Astro.redirect(getRelativeLocaleUrl(locale, "/aventures"), 404);
 }
 
 const EVENT_STATUS: Record<typeof sortie.status, string> = {
@@ -72,7 +76,7 @@ const sortieJsonLd = {
     sortie.gallery && sortie.gallery.length > 0 && (
       <Section tone="dim">
         <Container>
-          <h2 class="font-display text-ink text-2xl sm:text-3xl">En images</h2>
+          <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("common.en_images", locale)}</h2>
           <Gallery images={sortie.gallery} class="mt-10" />
         </Container>
       </Section>

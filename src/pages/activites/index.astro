@@ -3,28 +3,29 @@ import ActivityList from "@/components/activities/ActivityList.astro";
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
 import { getActivities } from "@/lib/sanity/queries";
 
-const activities = await getActivities();
+const locale = resolveLocale(Astro.currentLocale);
+const activities = await getActivities(locale);
 ---
 
 <BaseLayout
-  title="Activités"
-  description="Escalade, grande voie et via ferrata en milieu naturel, encadrées en petit groupe."
+  title={t("activites.title", locale)}
+  description={t("activites.description", locale)}
 >
   <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-8 sm:pb-8 lg:pb-8">
     <Container>
-      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">Activités</h1>
+      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">{t("activites.title", locale)}</h1>
       <p class="text-ink-soft mt-4 max-w-xl text-lg">
-        Trois façons d'aborder la falaise et la montagne, du premier contact avec le rocher aux
-        courses engagées.
+        {t("activites.description", locale)}
       </p>
     </Container>
   </Section>
 
   <Section tone="paper" class="pt-0 sm:pt-0 lg:pt-0">
     <Container>
-      <ActivityList activities={activities} />
+      <ActivityList activities={activities} emptyMessage={t("activites.empty", locale)} />
     </Container>
   </Section>
 </BaseLayout>

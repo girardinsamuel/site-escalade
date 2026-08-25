@@ -1,4 +1,5 @@
 ---
+import { resolveLocale, t } from "@/lib/i18n";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 /**
@@ -7,6 +8,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
  * pas encore le lien). Second clic (une fois déplié) : ouvre la conversation
  * WhatsApp normalement. Un clic en dehors du bouton le replie.
  */
+const locale = resolveLocale(Astro.currentLocale);
 const href = getWhatsAppUrl();
 ---
 
@@ -15,7 +17,7 @@ const href = getWhatsAppUrl();
   target="_blank"
   rel="noopener noreferrer"
   id="whatsapp-float"
-  aria-label="Contactez-moi sur WhatsApp"
+  aria-label={t("whatsapp.contactez_moi_sur", locale)}
   class="bg-[#25D366] hover:bg-[#1ebe5b] fixed bottom-4 right-4 z-40 flex h-14 items-center gap-0 overflow-hidden rounded-full pl-[1.1rem] shadow-lg transition-all duration-300 ease-out"
 >
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5 shrink-0 text-white" aria-hidden="true">
@@ -26,7 +28,7 @@ const href = getWhatsAppUrl();
     id="whatsapp-float-label"
     class="max-w-0 overflow-hidden pl-0 text-sm font-semibold whitespace-nowrap text-white transition-all duration-300 ease-out"
   >
-    Contactez-moi
+    {t("whatsapp.contactez_moi", locale)}
   </span>
   <span class="w-[1.1rem] shrink-0" aria-hidden="true"></span>
 </a>

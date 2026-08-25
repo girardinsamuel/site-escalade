@@ -1,0 +1,150 @@
+---
+// Copie de src/pages/activites/[slug].astro pour la route anglaise — voir la
+// note équivalente dans src/pages/en/qui-suis-je.astro (README §18). Route
+// dynamique : getStaticPaths() est dupliqué tel quel, il génère les mêmes
+// slugs pour les deux locales (slug partagé entre fr/en, voir README §18).
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import ActivityHeader from "@/components/activities/ActivityHeader.astro";
+import ServiceList from "@/components/services/ServiceList.astro";
+import Gallery from "@/components/ui/Gallery.astro";
+import PortableText from "@/components/portabletext/PortableText.astro";
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
+import { getActivityBySlug, getActivitySlugs, getServicesByActivity } from "@/lib/sanity/queries";
+
+export async function getStaticPaths() {
+  const slugs = await getActivitySlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const locale = resolveLocale(Astro.currentLocale);
+const activity = await getActivityBySlug(slug, locale);
+
+if (!activity) {
+  return Astro.redirect(getRelativeLocaleUrl(locale, "/activites"), 404);
+}
+
+const services = await getServicesByActivity(activity._id, locale);
+---
+
+<BaseLayout
+  title={activity.title}
+  description={activity.shortDescription}
+  seo={activity.seo}
+  image={activity.coverImage}
+  heroHeader
+>
+  <ActivityHeader activity={activity} hasDescription={Boolean(activity.description)} />
+
+  {
+    activity.description && (
+      <div class="relative">
+        <div
+          id="activity-description-wrapper"
+          class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-in-out"
+        >
+          <div class="overflow-hidden">
+            <Section tone="paper" class="pt-10 sm:pt-10 lg:pt-10">
+              <Container class="max-w-3xl">
+                <PortableText value={activity.description} class="prose-lg" />
+                <button
+                  type="button"
+                  id="activity-description-close"
+                  class="text-coral-600 hover:text-coral-700 mt-8 flex items-center gap-1.5 text-sm font-semibold"
+                >
+                  {t("activity.remonter", locale)}
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    class="h-4 w-4"
+                  >
+                    <path d="M6 15l6-6 6 6" />
+                  </svg>
+                </button>
+              </Container>
+            </Section>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    services.length > 0 && (
+      <Section tone="dim" class="section-title-gap">
+        <Container>
+          <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("activity.je_vous_propose", locale)}</h2>
+          <div class="mt-10">
+            <ServiceList services={services} />
+          </div>
+          <div class="mt-10 flex flex-col items-center gap-4 text-center">
+            <p class="text-ink-soft max-w-md">
+              {t("activity.autre_chose", locale)}
+            </p>
+            <Button href={getRelativeLocaleUrl(locale, "/contact")}>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="h-5 w-5"
+              >
+                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.9-.9L4 20l1.1-4.2A8.5 8.5 0 1 1 21 11.5Z" />
+              </svg>
+              {t("activity.discutons_en", locale)}
+            </Button>
+          </div>
+        </Container>
+      </Section>
+    )
+  }
+
+  {
+    activity.gallery && activity.gallery.length > 0 && (
+      <Section tone="paper" class="section-title-gap">
+        <Container>
+          <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("common.en_images", locale)}</h2>
+          <Gallery images={activity.gallery} class="mt-10" />
+        </Container>
+      </Section>
+    )
+  }
+</BaseLayout>
+
+
+<script>
+  // No-op si la sortie/activité n'a pas de description (éléments absents du DOM).
+  const toggle = document.getElementById("activity-description-toggle");
+  const wrapper = document.getElementById("activity-description-wrapper");
+  const chevron = document.getElementById("activity-description-chevron");
+  const closeButton = document.getElementById("activity-description-close");
+
+  function setOpen(open: boolean) {
+    if (!wrapper) return;
+    wrapper.style.gridTemplateRows = open ? "1fr" : "0fr";
+    toggle?.setAttribute("aria-expanded", String(open));
+    chevron?.classList.toggle("rotate-180", open);
+  }
+
+  toggle?.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  closeButton?.addEventListener("click", () => {
+    setOpen(false);
+    toggle?.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+</script>

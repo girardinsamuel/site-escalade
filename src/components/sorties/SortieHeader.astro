@@ -4,6 +4,7 @@ import SortieStatus from "@/components/sorties/SortieStatus.astro";
 import Container from "@/components/ui/Container.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
 import { formatDateRange } from "@/lib/format";
+import { resolveLocale } from "@/lib/i18n";
 import type { Sortie } from "@/lib/sanity/types";
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const { sortie } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
 ---
 
 <section class="bg-ink relative overflow-hidden">
@@ -33,7 +35,7 @@ const { sortie } = Astro.props;
       {sortie.title}
     </h1>
     <p class="text-paper/90 mt-3 text-lg">
-      {formatDateRange(sortie.startDate, sortie.endDate)} · {sortie.location}
+      {formatDateRange(sortie.startDate, sortie.endDate, locale)} · {sortie.location}
     </p>
   </Container>
 </section>

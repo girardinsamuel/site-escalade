@@ -1,14 +1,18 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import SortieCardWide from "@/components/sorties/SortieCardWide.astro";
 import SortiesCalendar from "@/components/react/SortiesCalendar";
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
 import { urlFor } from "@/lib/sanity/image";
 import { getUpcomingSorties } from "@/lib/sanity/queries";
 import { getRemainingPlaces, isFull } from "@/lib/sortie";
 
-const sorties = await getUpcomingSorties();
+const locale = resolveLocale(Astro.currentLocale);
+const sorties = await getUpcomingSorties(locale);
 
 const calendarEvents = sorties.map((sortie) => ({
   slug: sortie.slug,
@@ -25,27 +29,27 @@ const calendarEvents = sorties.map((sortie) => ({
 ---
 
 <BaseLayout
-  title="Calendrier"
-  description="Les prochaines sorties encadrées, dates, lieux et places disponibles."
+  title={t("calendrier.title", locale)}
+  description={t("calendrier.meta_description", locale)}
 >
   <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-6 sm:pb-6 lg:pb-6">
     <Container>
-      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">Calendrier</h1>
+      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">{t("calendrier.title", locale)}</h1>
       <p class="text-ink-soft mt-4 max-w-xl text-lg">
-        Les prochaines sorties encadrées. Les inscriptions se font par contact direct.
+        {t("calendrier.intro", locale)}
       </p>
     </Container>
   </Section>
 
   <Section tone="paper" class="pt-0 sm:pt-0 lg:pt-0 pb-8 sm:pb-8 lg:pb-8">
     <Container>
-      <SortiesCalendar sorties={calendarEvents} client:visible />
+      <SortiesCalendar sorties={calendarEvents} locale={locale} client:visible />
     </Container>
   </Section>
 
   <Section tone="dim" class="section-title-gap">
     <Container>
-      <h2 class="font-display text-ink text-2xl sm:text-3xl">Sorties programmées</h2>
+      <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("calendrier.sorties_programmees", locale)}</h2>
       {
         sorties.length > 0 ? (
           <div class="mt-8 flex flex-col gap-4">
@@ -55,13 +59,12 @@ const calendarEvents = sorties.map((sortie) => ({
           </div>
         ) : (
           <div class="mt-8 flex flex-col items-center gap-3 rounded-3xl border border-dashed border-stone-300 py-20 text-center">
-            <p class="font-display text-ink text-xl">Aucune sortie programmée pour le moment</p>
+            <p class="font-display text-ink text-xl">{t("calendrier.empty_title", locale)}</p>
             <p class="text-ink-soft max-w-md">
-              Le calendrier est mis à jour régulièrement — revenez bientôt, ou contactez-moi pour
-              organiser une sortie sur mesure.
+              {t("calendrier.empty_body", locale)}
             </p>
-            <a href="/contact" class="text-coral-600 hover:text-coral-700 mt-2 text-sm font-medium">
-              Me contacter →
+            <a href={getRelativeLocaleUrl(locale, "/contact")} class="text-coral-600 hover:text-coral-700 mt-2 text-sm font-medium">
+              {t("common.me_contacter_fleche", locale)}
             </a>
           </div>
         )

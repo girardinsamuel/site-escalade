@@ -1,0 +1,193 @@
+---
+// Copie de src/pages/index.astro pour la route anglaise — voir la note
+// équivalente dans src/pages/en/qui-suis-je.astro (README §18).
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import ActivityBand from "@/components/activities/ActivityBand.astro";
+import ActivityChip from "@/components/activities/ActivityChip.astro";
+import FaqList from "@/components/faq/FaqList.astro";
+import ServiceCard from "@/components/services/ServiceCard.astro";
+import SortieCardWide from "@/components/sorties/SortieCardWide.astro";
+import AppStoreBadges from "@/components/ui/AppStoreBadges.astro";
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/ui/Container.astro";
+import SanityImage from "@/components/ui/SanityImage.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
+import {
+  getActivities,
+  getActivitiesWithDescription,
+  getFaq,
+  getHome,
+  getServices,
+  getUpcomingSorties,
+} from "@/lib/sanity/queries";
+
+const locale = resolveLocale(Astro.currentLocale);
+const [home, activities, activitiesWithDescription, services, upcomingSorties, faq] = await Promise.all([
+  getHome(locale),
+  getActivities(locale),
+  getActivitiesWithDescription(locale),
+  getServices(locale),
+  getUpcomingSorties(locale),
+  getFaq(locale),
+]);
+
+const nextSorties = upcomingSorties.slice(0, 3);
+// Limité pour ne pas surcharger le hero — la page /activites liste tout.
+const heroActivities = activities.slice(0, 5);
+---
+
+<BaseLayout
+  title={home?.heroTitle ?? t("home.title_fallback", locale)}
+  description={home?.heroSubtitle}
+  seo={home?.seo}
+  image={home?.heroImage}
+  heroHeader={Boolean(home)}
+>
+  {
+    home ? (
+      <>
+        <section class="bg-ink relative overflow-hidden">
+          <div class="absolute inset-0">
+            <SanityImage
+              image={home.heroImage}
+              maxWidth={2000}
+              sizes="100vw"
+              loading="eager"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="hero-scrim absolute inset-0" />
+          <Container class="relative z-10 flex min-h-[26rem] flex-col justify-end pt-32 pb-10 sm:min-h-[30rem] sm:pb-10 lg:min-h-[36rem] lg:pb-12">
+            <h1 class="font-display text-paper max-w-2xl text-3xl font-medium sm:text-4xl lg:text-5xl">
+              {home.heroTitle}
+            </h1>
+            {home.heroSubtitle && (
+              <p class="text-paper/90 mt-4 max-w-xl text-lg">{home.heroSubtitle}</p>
+            )}
+            {heroActivities.length > 0 && (
+              <div
+                id="activity-chips-scroll"
+                class="-mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
+              >
+                {heroActivities.map((activity) => (
+                  <ActivityChip activity={activity} class="snap-start" />
+                ))}
+              </div>
+            )}
+          </Container>
+        </section>
+
+        {nextSorties.length > 0 && (
+          <Section tone="paper" class="section-title-gap">
+            <Container>
+              <div class="flex items-end justify-between gap-4">
+                <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("home.prochaines_sorties", locale)}</h2>
+                <a
+                  href={getRelativeLocaleUrl(locale, "/calendrier")}
+                  class="text-coral-600 hover:text-coral-700 text-sm font-medium"
+                >
+                  {t("home.voir_calendrier", locale)}
+                </a>
+              </div>
+              <div class="mt-8 flex flex-col gap-4">
+                {nextSorties.map((sortie) => (
+                  <SortieCardWide sortie={sortie} />
+                ))}
+              </div>
+            </Container>
+          </Section>
+        )}
+
+        {home.featuredServices?.length > 0 && (
+          <Section tone="dim" class="section-title-gap">
+            <Container>
+              <div class="flex items-end justify-between gap-4">
+                <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("home.activites_a_decouvrir", locale)}</h2>
+              </div>
+              <div class="mt-8 flex flex-col gap-4">
+                {home.featuredServices.map((service) => (
+                  <ServiceCard service={service} />
+                ))}
+              </div>
+            </Container>
+          </Section>
+        )}
+
+        <Section tone="ink" class="section-title-gap">
+          <Container class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <h2 class="font-display text-paper max-w-xl text-2xl sm:text-3xl">
+              {t("home.cta_heading", locale)}
+            </h2>
+            <Button href={home.ctaHref ?? getRelativeLocaleUrl(locale, "/contact")} variant="primary">
+              {home.ctaLabel ?? t("header.contactez_moi", locale)}
+            </Button>
+          </Container>
+        </Section>
+
+        {activitiesWithDescription.length > 0 && (
+          <Section tone="paper" class="section-title-gap">
+            <Container>
+              <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("home.nos_activites", locale)}</h2>
+              <div class="mt-10 flex flex-col gap-8 lg:gap-10">
+                {activitiesWithDescription.map((activity, index) => (
+                  <ActivityBand
+                    activity={activity}
+                    services={services.filter((service) => service.activity._id === activity._id)}
+                    reverse={index % 2 === 1}
+                  />
+                ))}
+              </div>
+            </Container>
+          </Section>
+        )}
+
+        {faq && faq.items.length > 0 && (
+          <Section tone="dim" class="section-title-gap">
+            <Container class="max-w-3xl">
+              <div class="flex items-end justify-between gap-4">
+                <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("home.questions_frequentes", locale)}</h2>
+                <a href={getRelativeLocaleUrl(locale, "/faq")} class="text-coral-600 hover:text-coral-700 text-sm font-medium">
+                  {t("home.voir_toutes_questions", locale)}
+                </a>
+              </div>
+              <FaqList items={faq.items} class="mt-8" />
+            </Container>
+          </Section>
+        )}
+
+        <Section tone="paper" class="section-title-gap pb-10! sm:pb-12! lg:pb-16!">
+          <Container class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex flex-col items-start gap-6">
+              <div>
+                <h2 class="font-display text-ink max-w-2xl text-2xl sm:text-3xl">
+                  {t("home.epi_heading_line1", locale)}<br />
+                  {t("common.decouvrir", locale)} <span class="text-[#08c770]">EPI Tranquille</span>
+                </h2>
+                <p class="text-ink-soft mt-4 max-w-xl text-lg">{t("home.epi_description", locale)}</p>
+              </div>
+              <AppStoreBadges />
+            </div>
+            <a
+              href="https://epitranquille.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#08c770] px-6 py-3 text-[0.95rem] font-semibold text-white shadow-[0_6px_20px_-6px_rgba(8,199,112,0.55)] transition-all duration-150 hover:bg-[#079c5c] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08c770]"
+            >
+              {t("common.decouvrir", locale)}
+            </a>
+          </Container>
+        </Section>
+      </>
+    ) : (
+      <Section tone="paper" class="min-h-[60vh]">
+        <Container class="flex min-h-[50vh] flex-col items-center justify-center text-center">
+          <h1 class="font-display text-ink text-3xl">{t("home.title_fallback", locale)}</h1>
+          <p class="text-ink-soft mt-4 max-w-md">{t("home.not_configured", locale)}</p>
+        </Container>
+      </Section>
+    )
+  }
+</BaseLayout>

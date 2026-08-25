@@ -1,7 +1,10 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import ActivityIcon from "@/components/activities/ActivityIcon.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
 import { formatPriceFrom } from "@/lib/format";
+import { resolveLocale } from "@/lib/i18n";
 import type { ActivitySummary } from "@/lib/sanity/types";
 
 interface Props {
@@ -9,10 +12,11 @@ interface Props {
 }
 
 const { activity } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
 ---
 
 <a
-  href={`/activites/${activity.slug}`}
+  href={getRelativeLocaleUrl(locale, `/activites/${activity.slug}`)}
   class="group block overflow-hidden rounded-3xl bg-card shadow-[var(--shadow-card)] ring-1 ring-stone-100 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
 >
   <div class="relative aspect-[16/9] overflow-hidden bg-paper-dim sm:aspect-[4/3]">
@@ -32,7 +36,7 @@ const { activity } = Astro.props;
     <p class="text-ink-soft mt-1 line-clamp-2 text-sm">{activity.shortDescription}</p>
     {
       activity.minPrice !== undefined && (
-        <p class="text-coral-600 mt-2 text-sm font-semibold">{formatPriceFrom(activity.minPrice)}</p>
+        <p class="text-coral-600 mt-2 text-sm font-semibold">{formatPriceFrom(activity.minPrice, locale)}</p>
       )
     }
   </div>

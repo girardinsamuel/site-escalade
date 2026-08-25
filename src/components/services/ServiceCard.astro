@@ -1,9 +1,12 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import Badge from "@/components/ui/Badge.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
 import ServiceIcon from "@/components/services/ServiceIcon.astro";
 import { formatDuration, formatGroupSize, formatPriceFrom } from "@/lib/format";
-import { DIFFICULTY_LABELS } from "@/lib/sortie";
+import { resolveLocale } from "@/lib/i18n";
+import { getDifficultyLabel } from "@/lib/sortie";
 import type { ServiceSummary } from "@/lib/sanity/types";
 
 interface Props {
@@ -11,14 +14,15 @@ interface Props {
 }
 
 const { service } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
 const price = service.minIndividualPrice ?? service.minGroupPrice;
-const groupLabel = formatGroupSize(service.minGroupSize, service.maxGroupSize);
-const durationLabel = formatDuration(service.minDurationDays, service.maxDurationDays);
+const groupLabel = formatGroupSize(service.minGroupSize, service.maxGroupSize, locale);
+const durationLabel = formatDuration(service.minDurationDays, service.maxDurationDays, locale);
 ---
 
 <!-- Carte pleine largeur : pensée pour comparer plusieurs prestations d'une même activité d'un coup d'œil (lieux, niveau, effectif, durée, prix). -->
 <a
-  href={`/prestations/${service.slug}`}
+  href={getRelativeLocaleUrl(locale, `/prestations/${service.slug}`)}
   class="group bg-card shadow-[var(--shadow-card)] ring-stone-100 flex flex-col overflow-hidden rounded-3xl ring-1 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:flex-row"
 >
   <div class="bg-paper-dim relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:w-64 sm:shrink-0">
@@ -48,7 +52,7 @@ const durationLabel = formatDuration(service.minDurationDays, service.maxDuratio
       {service.difficulty && (
         <span class="text-ink-soft flex items-center gap-1.5">
           <ServiceIcon name="level" class="text-coral-500 h-4 w-4" />
-          {DIFFICULTY_LABELS[service.difficulty]}
+          {getDifficultyLabel(service.difficulty, locale)}
         </span>
       )}
       {groupLabel && (
@@ -64,7 +68,7 @@ const durationLabel = formatDuration(service.minDurationDays, service.maxDuratio
         </span>
       )}
       {price !== undefined && (
-        <span class="text-coral-600 sm:ml-auto font-semibold">{formatPriceFrom(price)}</span>
+        <span class="text-coral-600 sm:ml-auto font-semibold">{formatPriceFrom(price, locale)}</span>
       )}
     </div>
   </div>

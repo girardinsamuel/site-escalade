@@ -1,0 +1,311 @@
+---
+// Copie de src/pages/contact.astro pour la route anglaise — voir la note
+// équivalente dans src/pages/en/qui-suis-je.astro (README §18).
+import ContactIcon from "@/components/ui/ContactIcon.astro";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import WhatsAppButton from "@/components/ui/WhatsAppButton.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
+import { getSiteSettings } from "@/lib/sanity/queries";
+
+// Rendu à la demande (pas statique) : la bannière de succès/erreur et le
+// pré-remplissage du sujet dépendent tous les deux du paramètre de l'URL
+// au moment de la visite — impossible à figer au build.
+export const prerender = false;
+
+const locale = resolveLocale(Astro.currentLocale);
+const siteSettings = await getSiteSettings(locale);
+const initialStatus = Astro.url.searchParams.get("status");
+const prefillSubject = Astro.url.searchParams.get("sujet") ?? "";
+---
+
+<BaseLayout
+  title={t("contact.title", locale)}
+  description={t("contact.meta_description", locale)}
+>
+  <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-8 sm:pb-8 lg:pb-8">
+    <Container>
+      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">{t("contact.title", locale)}</h1>
+      <p class="text-ink-soft mt-4 max-w-xl text-lg">
+        {t("contact.intro", locale)}
+      </p>
+    </Container>
+  </Section>
+
+  <Section tone="paper" class="pt-0 sm:pt-0 lg:pt-0">
+    <Container class="grid gap-6 lg:grid-cols-[1fr_320px] lg:gap-16">
+      <div class="order-2 lg:order-1">
+        <div
+          id="form-banner"
+          role="status"
+          class:list={[
+            "mb-6 rounded-md border px-4 py-3 text-sm",
+            initialStatus === "success" && "border-teal-500/30 bg-teal-100 text-teal-600",
+            initialStatus === "error" && "border-coral-500/30 bg-coral-50 text-coral-600",
+            !initialStatus && "hidden",
+          ]}
+        >
+          {
+            initialStatus === "success" &&
+              t("contact.succes", locale)
+          }
+          {
+            initialStatus === "error" &&
+              t("contact.erreur", locale)
+          }
+        </div>
+
+        <form id="contact-form" method="POST" action="/api/contact" novalidate class="space-y-6">
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div>
+              <label for="name" class="text-ink block text-sm font-medium"
+                >{t("contact.nom", locale)}<span aria-hidden="true"> *</span></label
+              >
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                aria-describedby="name-error"
+                class="bg-paper text-ink focus:border-coral-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+              />
+              <p id="name-error" class="text-coral-600 mt-1.5 text-sm empty:hidden"></p>
+            </div>
+
+            <div>
+              <label for="email" class="text-ink block text-sm font-medium"
+                >{t("contact.email", locale)}<span aria-hidden="true"> *</span></label
+              >
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                aria-describedby="email-error"
+                class="bg-paper text-ink focus:border-coral-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+              />
+              <p id="email-error" class="text-coral-600 mt-1.5 text-sm empty:hidden"></p>
+            </div>
+          </div>
+
+          <div>
+            <label for="phone" class="text-ink block text-sm font-medium"
+              >{t("contact.telephone_facultatif", locale)} <span class="text-stone-500">{t("contact.facultatif", locale)}</span></label
+            >
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              aria-describedby="phone-error"
+              class="bg-paper text-ink focus:border-coral-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+            />
+            <p id="phone-error" class="text-coral-600 mt-1.5 text-sm empty:hidden"></p>
+          </div>
+
+          <div>
+            <label for="subject" class="text-ink block text-sm font-medium"
+              >{t("contact.sujet", locale)}<span aria-hidden="true"> *</span></label
+            >
+            <input
+              id="subject"
+              name="subject"
+              type="text"
+              required
+              value={prefillSubject}
+              placeholder={t("contact.sujet_placeholder", locale)}
+              aria-describedby="subject-error"
+              class="bg-paper text-ink focus:border-coral-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+            />
+            <p id="subject-error" class="text-coral-600 mt-1.5 text-sm empty:hidden"></p>
+          </div>
+
+          <div>
+            <label for="message" class="text-ink block text-sm font-medium"
+              >{t("contact.message", locale)}<span aria-hidden="true"> *</span></label
+            >
+            <textarea
+              id="message"
+              name="message"
+              required
+              rows="6"
+              aria-describedby="message-error"
+              class="bg-paper text-ink focus:border-coral-500 mt-1.5 w-full rounded-md border border-stone-300 px-3.5 py-2.5 placeholder:text-stone-500 focus:outline-none"
+            ></textarea>
+            <p id="message-error" class="text-coral-600 mt-1.5 text-sm empty:hidden"></p>
+          </div>
+
+          <div>
+            <div class="flex items-start gap-3">
+              <input
+                id="consent"
+                name="consent"
+                type="checkbox"
+                required
+                aria-describedby="consent-error"
+                class="text-coral-600 focus-visible:outline-coral-500 mt-1 h-4 w-4 shrink-0 rounded border-stone-300 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
+              />
+              <label for="consent" class="text-ink-soft text-sm">
+                {t("contact.consentement", locale)}
+              </label>
+            </div>
+            <p id="consent-error" class="text-coral-600 mt-1.5 text-sm empty:hidden"></p>
+          </div>
+
+          <!-- Piège à robots : champ invisible pour les humains, laissé vide. -->
+          <div
+            aria-hidden="true"
+            class="absolute top-auto -left-[9999px] h-px w-px overflow-hidden"
+          >
+            <label for="company">Ne pas remplir ce champ</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="formRenderedAt" id="form-rendered-at" value="0" />
+
+          <button
+            type="submit"
+            id="submit-button"
+            class="bg-coral-500 text-paper shadow-[0_6px_20px_-6px_rgb(255,90,60,0.55)] hover:bg-coral-600 focus-visible:outline-coral-600 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {t("contact.envoyer", locale)}
+          </button>
+        </form>
+      </div>
+
+      <aside class="bg-paper-dim order-1 rounded-3xl border border-stone-300/70 p-4 lg:order-2 lg:p-8">
+        <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">{t("contact.coordonnees", locale)}</h2>
+
+        <ul class="text-ink-soft mt-4 space-y-2.5 text-sm">
+          {
+            siteSettings?.email && (
+              <li>
+                <a
+                  href={`mailto:${siteSettings.email}`}
+                  class="text-ink hover:text-coral-600 flex items-center gap-2 font-medium"
+                >
+                  <ContactIcon name="email" class="text-stone-500 h-4 w-4 shrink-0" />
+                  {siteSettings.email}
+                </a>
+              </li>
+            )
+          }
+          {
+            siteSettings?.phone && (
+              <li>
+                <a
+                  href={`tel:${siteSettings.phone.replace(/\s+/g, "")}`}
+                  class="text-ink hover:text-coral-600 flex items-center gap-2 font-medium"
+                >
+                  <ContactIcon name="phone" class="text-stone-500 h-4 w-4 shrink-0" />
+                  {siteSettings.phone}
+                </a>
+              </li>
+            )
+          }
+          {
+            siteSettings?.instagram && (
+              <li>
+                <a
+                  href={siteSettings.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-ink hover:text-coral-600 flex items-center gap-2 font-medium"
+                >
+                  <ContactIcon name="instagram" class="text-stone-500 h-4 w-4 shrink-0" />
+                  {t("contact.voir_profil", locale)}
+                </a>
+              </li>
+            )
+          }
+        </ul>
+
+        <WhatsAppButton label={t("contact.via_whatsapp", locale)} class="mt-4 w-full lg:mt-6" />
+      </aside>
+    </Container>
+  </Section>
+</BaseLayout>
+
+<script
+  define:vars={{
+    messages: {
+      success: t("contact.succes", locale),
+      corrigerChamps: t("contact.corriger_champs", locale),
+      erreurGenerique: t("contact.erreur_generique", locale),
+      erreurEnvoi: t("contact.erreur_envoi", locale),
+    },
+  }}
+>
+  // Script `define:vars` (pour recevoir les chaînes traduites côté serveur) :
+  // traité comme `is:inline` par Astro, donc en JS brut sans annotations
+  // TypeScript ici (elles ne seraient pas retirées avant d'atteindre le
+  // navigateur) — voir README §18.
+  const form = document.getElementById("contact-form");
+  const banner = document.getElementById("form-banner");
+  const submitButton = document.getElementById("submit-button");
+  const renderedAtInput = document.getElementById("form-rendered-at");
+
+  if (renderedAtInput) renderedAtInput.value = String(Date.now());
+
+  const fieldNames = ["name", "email", "phone", "subject", "message", "consent"];
+
+  function setFieldError(field, message) {
+    const el = document.getElementById(`${field}-error`);
+    if (el) el.textContent = message;
+  }
+
+  function clearErrors() {
+    fieldNames.forEach((field) => setFieldError(field, ""));
+  }
+
+  function showBanner(kind, message) {
+    if (!banner) return;
+    banner.textContent = message;
+    banner.classList.remove(
+      "hidden",
+      "border-teal-500/30",
+      "bg-teal-100",
+      "text-teal-600",
+      "border-coral-500/30",
+      "bg-coral-50",
+      "text-coral-600",
+    );
+    if (kind === "success")
+      banner.classList.add("border-teal-500/30", "bg-teal-100", "text-teal-600");
+    else banner.classList.add("border-coral-500/30", "bg-coral-50", "text-coral-600");
+  }
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearErrors();
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        showBanner("success", messages.success);
+        form.reset();
+        if (renderedAtInput) renderedAtInput.value = String(Date.now());
+      } else if (result.errors) {
+        Object.entries(result.errors).forEach(([field, message]) =>
+          setFieldError(field, message),
+        );
+        showBanner("error", messages.corrigerChamps);
+      } else {
+        showBanner("error", result.message ?? messages.erreurGenerique);
+      }
+    } catch {
+      showBanner("error", messages.erreurEnvoi);
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
+</script>

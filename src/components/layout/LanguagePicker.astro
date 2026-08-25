@@ -1,0 +1,50 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { Locale } from "@/lib/i18n";
+
+/**
+ * Sélecteur de langue discret (FR / EN) — voir README §18. Lien "naïf" vers
+ * l'équivalent de la page courante dans l'autre langue (même chemin,
+ * préfixe changé) : peut renvoyer une 404 tant que la page correspondante
+ * n'existe pas encore côté anglais (chantier en cours, voir README).
+ */
+interface Props {
+  /** Chemin courant, sans préfixe de langue (ex. "/qui-suis-je/"). */
+  path: string;
+  locale: Locale;
+  class?: string;
+}
+
+const { path, locale, class: className } = Astro.props;
+const frHref = getRelativeLocaleUrl("fr", path);
+const enHref = getRelativeLocaleUrl("en", path);
+---
+
+<div
+  class:list={[
+    "bg-nav/95 ring-black/5 flex items-center gap-0.5 rounded-full p-1 text-xs font-semibold shadow-lg ring-1 backdrop-blur-sm",
+    className,
+  ]}
+>
+  <a
+    href={frHref}
+    aria-current={locale === "fr" ? "true" : undefined}
+    class:list={[
+      "rounded-full px-2 py-1 transition-colors",
+      locale === "fr" ? "bg-coral-500 text-paper" : "text-ink-soft hover:text-ink",
+    ]}
+  >
+    FR
+  </a>
+  <a
+    href={enHref}
+    aria-current={locale === "en" ? "true" : undefined}
+    class:list={[
+      "rounded-full px-2 py-1 transition-colors",
+      locale === "en" ? "bg-coral-500 text-paper" : "text-ink-soft hover:text-ink",
+    ]}
+  >
+    EN
+  </a>
+</div>

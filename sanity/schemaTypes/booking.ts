@@ -130,6 +130,20 @@ export default defineType({
       readOnly: true,
       initialValue: false,
     }),
+    defineField({
+      name: "locale",
+      title: "Langue du visiteur",
+      description:
+        "Langue consultée au moment de la réservation — détermine la langue de l'e-mail de confirmation et du message WhatsApp pré-rempli. Absent sur les réservations antérieures à cette fonctionnalité (traité comme \"Français\").",
+      type: "string",
+      readOnly: true,
+      options: {
+        list: [
+          { title: "Français", value: "fr" },
+          { title: "English", value: "en" },
+        ],
+      },
+    }),
   ],
   orderings: [
     {

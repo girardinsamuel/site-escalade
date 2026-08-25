@@ -2,6 +2,7 @@
 import Container from "@/components/ui/Container.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
 import { formatPriceFrom } from "@/lib/format";
+import { resolveLocale, t } from "@/lib/i18n";
 import type { Activity } from "@/lib/sanity/types";
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const { activity, hasDescription = false } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
 ---
 
 <div class="relative">
@@ -32,7 +34,7 @@ const { activity, hasDescription = false } = Astro.props;
       <p class="text-paper/90 mt-3 max-w-xl text-lg">{activity.shortDescription}</p>
       {
         activity.minPrice !== undefined && (
-          <p class="text-paper/90 mt-4 text-sm font-medium">{formatPriceFrom(activity.minPrice)}</p>
+          <p class="text-paper/90 mt-4 text-sm font-medium">{formatPriceFrom(activity.minPrice, locale)}</p>
         )
       }
     </Container>
@@ -49,7 +51,7 @@ const { activity, hasDescription = false } = Astro.props;
         aria-controls="activity-description-wrapper"
         class="bg-coral-500 text-paper hover:bg-coral-600 absolute -bottom-5 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold shadow-lg transition-colors"
       >
-        C&rsquo;est quoi&nbsp;?
+        {t("activity.cest_quoi", locale)}
         <svg
           id="activity-description-chevron"
           viewBox="0 0 24 24"

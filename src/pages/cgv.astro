@@ -1,10 +1,14 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale } from "@/lib/i18n";
 import { getSiteSettings } from "@/lib/sanity/queries";
 
-const siteSettings = await getSiteSettings();
+const locale = resolveLocale(Astro.currentLocale);
+const siteSettings = await getSiteSettings(locale);
 ---
 
 <BaseLayout
@@ -338,7 +342,7 @@ const siteSettings = await getSiteSettings();
           droit d'accès, de rectification, d'effacement et de limitation du traitement de ses
           données. Pour l'exercer, il peut contacter contact@ecole-verticale.com. Le détail des
           traitements réalisés par le site est disponible dans la{" "}
-          <a href="/politique-de-confidentialite">politique de confidentialité</a>.
+          <a href={getRelativeLocaleUrl(locale, "/politique-de-confidentialite")}>politique de confidentialité</a>.
         </p>
         <p>
           En cas de désaccord persistant après avoir contacté le Moniteur, le Client peut adresser

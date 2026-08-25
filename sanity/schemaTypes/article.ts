@@ -16,7 +16,7 @@ export default defineType({
     defineField({
       name: "title",
       title: "Titre",
-      type: "string",
+      type: "localeString",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -39,8 +39,8 @@ export default defineType({
       name: "slug",
       title: "Slug (URL)",
       type: "slug",
-      description: "Utilisé dans l'adresse /aventures/article/... — généré à partir du titre.",
-      options: { source: "title", maxLength: 96 },
+      description: "Utilisé dans l'adresse /aventures/article/... — généré à partir du titre français, partagé entre les deux langues.",
+      options: { source: "title.fr", maxLength: 96 },
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -54,21 +54,13 @@ export default defineType({
       name: "excerpt",
       title: "Chapô (résumé court)",
       description: "Affiché dans les listes et cartes d'articles.",
-      type: "text",
-      rows: 3,
-      validation: (rule) => rule.required().max(220),
+      type: "localeText",
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "content",
       title: "Contenu",
-      type: "array",
-      of: [
-        { type: "block" },
-        {
-          type: "imageWithAlt",
-          title: "Image",
-        },
-      ],
+      type: "localeBlockContent",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -97,7 +89,7 @@ export default defineType({
     },
   ],
   preview: {
-    select: { title: "title", media: "coverImage", publishedAt: "publishedAt" },
+    select: { title: "title.fr", media: "coverImage", publishedAt: "publishedAt" },
     prepare: ({ title, media, publishedAt }) => ({
       title,
       subtitle: publishedAt ? new Date(publishedAt).toLocaleDateString("fr-FR") : "Non publié",

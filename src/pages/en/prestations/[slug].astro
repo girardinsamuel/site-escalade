@@ -1,0 +1,92 @@
+---
+// Copie de src/pages/prestations/[slug].astro pour la route anglaise — voir
+// la note équivalente dans src/pages/en/qui-suis-je.astro (README §18).
+// Route dynamique : getStaticPaths() dupliqué tel quel (slug partagé fr/en).
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import ServiceDetails from "@/components/services/ServiceDetails.astro";
+import ServiceHeader from "@/components/services/ServiceHeader.astro";
+import SortieCardWide from "@/components/sorties/SortieCardWide.astro";
+import Gallery from "@/components/ui/Gallery.astro";
+import PortableText from "@/components/portabletext/PortableText.astro";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
+import { getServiceBySlug, getServiceSlugs, getUpcomingSortiesByActivity } from "@/lib/sanity/queries";
+
+export async function getStaticPaths() {
+  const slugs = await getServiceSlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const locale = resolveLocale(Astro.currentLocale);
+const service = await getServiceBySlug(slug, locale);
+
+if (!service) {
+  return Astro.redirect(getRelativeLocaleUrl(locale, "/activites"), 404);
+}
+
+const upcomingSorties = await getUpcomingSortiesByActivity(service.activity._id, locale);
+---
+
+<BaseLayout
+  title={service.title}
+  description={service.shortDescription}
+  seo={service.seo}
+  image={service.coverImage}
+  heroHeader
+>
+  <ServiceHeader service={service} />
+
+  <Section tone="paper" class="pt-8 sm:pt-8 lg:pt-8">
+    <Container class="grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
+      <div class="space-y-12">
+        {service.description && <PortableText value={service.description} class="prose prose-lg" />}
+
+        {
+          service.planning && (
+            <div>
+              <h2 class="font-display text-ink text-2xl">{t("service.deroule", locale)}</h2>
+              <PortableText value={service.planning} class="prose prose-lg mt-4" />
+            </div>
+          )
+        }
+      </div>
+
+      <ServiceDetails service={service} />
+    </Container>
+  </Section>
+
+  {
+    service.gallery && service.gallery.length > 0 && (
+      <Section tone="dim">
+        <Container>
+          <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("common.en_images", locale)}</h2>
+          <Gallery images={service.gallery} class="mt-10" />
+        </Container>
+      </Section>
+    )
+  }
+
+  {
+    upcomingSorties.length > 0 && (
+      <Section tone="paper" class="section-title-gap">
+        <Container>
+          <div class="flex items-end justify-between gap-4">
+            <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("service.prochaines_sorties", locale)}</h2>
+            <a href={getRelativeLocaleUrl(locale, "/calendrier")} class="text-coral-600 hover:text-coral-700 text-sm font-medium">
+              {t("home.voir_calendrier", locale)}
+            </a>
+          </div>
+          <div class="mt-8 flex flex-col gap-4">
+            {upcomingSorties.map((sortie) => (
+              <SortieCardWide sortie={sortie} />
+            ))}
+          </div>
+        </Container>
+      </Section>
+    )
+  }
+</BaseLayout>

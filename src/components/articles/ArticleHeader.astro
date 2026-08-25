@@ -2,6 +2,7 @@
 import Container from "@/components/ui/Container.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
 import { formatDate } from "@/lib/format";
+import { resolveLocale } from "@/lib/i18n";
 import type { Article } from "@/lib/sanity/types";
 
 interface Props {
@@ -9,11 +10,12 @@ interface Props {
 }
 
 const { article } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
 ---
 
 <header class="pt-28 sm:pt-28 lg:pt-28">
   <Container class="max-w-3xl">
-    <p class="text-sm text-stone-500">{formatDate(article.publishedAt)}</p>
+    <p class="text-sm text-stone-500">{formatDate(article.publishedAt, locale)}</p>
     <h1 class="font-display text-ink mt-3 text-4xl sm:text-5xl">{article.title}</h1>
     <p class="text-ink-soft mt-4 text-lg">{article.excerpt}</p>
   </Container>

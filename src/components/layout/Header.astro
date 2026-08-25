@@ -1,9 +1,12 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
+import LanguagePicker from "@/components/layout/LanguagePicker.astro";
 import Logo from "@/components/layout/Logo.astro";
-import WhatsAppButton from "@/components/ui/WhatsAppButton.astro";
-import { NAV_LINKS } from "@/lib/nav";
+import { getNavLinks } from "@/lib/nav";
+import { resolveLocale, t } from "@/lib/i18n";
 import type { SiteSettings } from "@/lib/sanity/types";
 
 interface Props {
@@ -14,10 +17,16 @@ interface Props {
 
 const { siteSettings, theme = "dark" } = Astro.props;
 const siteName = siteSettings?.siteName ?? "Moniteur d'escalade";
+const locale = resolveLocale(Astro.currentLocale);
+const navLinks = getNavLinks(locale);
+const contactHref = getRelativeLocaleUrl(locale, "/contact");
 const currentPath = new URL(Astro.request.url).pathname;
+// Chemin "nu" (sans préfixe de langue) — pour comparer à l'URL courante et
+// pour construire les liens du sélecteur de langue (LanguagePicker).
+const pathWithoutLocale = currentPath.replace(/^\/en(?=\/|$)/, "") || "/";
 
-function isActive(href: string) {
-  return href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+function isActive(path: string) {
+  return path === "/" ? pathWithoutLocale === "/" : pathWithoutLocale.startsWith(path);
 }
 ---
 
@@ -33,17 +42,17 @@ function isActive(href: string) {
     <Logo siteName={siteName} theme={theme} />
 
     <nav
-      aria-label="Navigation principale"
+      aria-label={t("header.nav_principale", locale)}
       class="bg-nav/95 ring-black/5 hidden items-center gap-1 rounded-full p-1.5 shadow-lg ring-1 backdrop-blur-sm md:flex"
     >
       {
-        NAV_LINKS.map((link) => (
+        navLinks.map((link) => (
           <a
             href={link.href}
-            aria-current={isActive(link.href) ? "page" : undefined}
+            aria-current={isActive(link.path) ? "page" : undefined}
             class:list={[
               "rounded-full px-4 py-2 text-sm font-medium transition-colors",
-              isActive(link.href) ? "bg-nav-active text-paper" : "text-ink-soft hover:bg-nav-hover hover:text-paper",
+              isActive(link.path) ? "bg-nav-active text-paper" : "text-ink-soft hover:bg-nav-hover hover:text-paper",
             ]}
           >
             {link.label}
@@ -53,8 +62,8 @@ function isActive(href: string) {
     </nav>
 
     <div class="hidden items-center gap-2 md:flex">
-      <WhatsAppButton size="sm" />
-      <Button href="/contact" size="sm" class="shadow-none!">Contactez-moi</Button>
+      <LanguagePicker path={pathWithoutLocale} locale={locale} />
+      <Button href={contactHref} size="sm" class="shadow-none!">{t("header.contactez_moi", locale)}</Button>
     </div>
 
     <button
@@ -64,7 +73,7 @@ function isActive(href: string) {
       aria-expanded="false"
       aria-controls="mobile-nav"
     >
-      <span class="sr-only">Ouvrir le menu</span>
+      <span class="sr-only">{t("header.ouvrir_menu", locale)}</span>
       <svg
         id="icon-open"
         xmlns="http://www.w3.org/2000/svg"
@@ -95,31 +104,33 @@ function isActive(href: string) {
     </button>
   </Container>
 
-  <nav id="mobile-nav" aria-label="Navigation mobile" class="hidden md:hidden">
+  <nav id="mobile-nav" aria-label={t("header.nav_mobile", locale)} class="hidden md:hidden">
     <Container class="pb-4">
       <div class="bg-nav ring-black/5 flex flex-col gap-1 rounded-3xl p-3 shadow-lg ring-1">
         {
-          NAV_LINKS.map((link) => (
+          navLinks.map((link) => (
             <a
               href={link.href}
-              aria-current={isActive(link.href) ? "page" : undefined}
+              aria-current={isActive(link.path) ? "page" : undefined}
               class:list={[
                 "rounded-2xl px-4 py-3 text-base font-medium",
-                isActive(link.href) ? "bg-nav-active text-paper" : "text-ink-soft hover:bg-nav-hover hover:text-paper",
+                isActive(link.path) ? "bg-nav-active text-paper" : "text-ink-soft hover:bg-nav-hover hover:text-paper",
               ]}
             >
               {link.label}
             </a>
           ))
         }
+        <div class="flex justify-center py-1">
+          <LanguagePicker path={pathWithoutLocale} locale={locale} class="shadow-none!" />
+        </div>
         <div class="mt-1 flex items-center gap-2">
           <a
-            href="/contact"
+            href={contactHref}
             class="bg-coral-500 text-paper flex-1 rounded-2xl px-4 py-3 text-center text-base font-semibold"
           >
-            Contactez-moi
+            {t("header.contactez_moi", locale)}
           </a>
-          <WhatsAppButton size="md" class="shrink-0" />
         </div>
       </div>
     </Container>

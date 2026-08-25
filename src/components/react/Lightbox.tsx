@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { t, type Locale } from "@/lib/i18n";
+
 /**
  * Lightbox léger, sans dépendance externe. Fonctionne par délégation
  * d'événements sur tout élément `[data-lightbox]` présent sur la page — les
@@ -14,6 +16,10 @@ interface Slide {
   width: number;
   height: number;
   alt: string;
+}
+
+interface Props {
+  locale: Locale;
 }
 
 declare global {
@@ -33,7 +39,7 @@ function readSlide(el: Element): Slide {
   };
 }
 
-export default function Lightbox() {
+export default function Lightbox({ locale }: Props) {
   const [slides, setSlides] = useState<Slide[]>([]);
   const [index, setIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -116,7 +122,7 @@ export default function Lightbox() {
         onClick={close}
         className="text-paper hover:bg-paper/10 focus-visible:outline-paper absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2"
       >
-        <span className="sr-only">Fermer</span>
+        <span className="sr-only">{t("lightbox.fermer", locale)}</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -137,7 +143,7 @@ export default function Lightbox() {
           onClick={prev}
           className="text-paper hover:bg-paper/10 focus-visible:outline-paper absolute left-2 flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2 sm:left-4"
         >
-          <span className="sr-only">Photo précédente</span>
+          <span className="sr-only">{t("lightbox.photo_precedente", locale)}</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="28"
@@ -169,7 +175,7 @@ export default function Lightbox() {
           onClick={next}
           className="text-paper hover:bg-paper/10 focus-visible:outline-paper absolute right-2 flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2 sm:right-4"
         >
-          <span className="sr-only">Photo suivante</span>
+          <span className="sr-only">{t("lightbox.photo_suivante", locale)}</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="28"

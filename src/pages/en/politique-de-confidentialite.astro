@@ -1,0 +1,67 @@
+---
+// Copie traduite de src/pages/politique-de-confidentialite.astro pour la
+// route anglaise — voir la note équivalente dans
+// src/pages/en/mentions-legales.astro. ⚠️ Traduction de confort,
+// non-officielle : le français reste la langue de référence.
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale } from "@/lib/i18n";
+import { getSiteSettings } from "@/lib/sanity/queries";
+
+const locale = resolveLocale(Astro.currentLocale);
+const siteSettings = await getSiteSettings(locale);
+---
+
+<BaseLayout
+  title="Privacy policy"
+  description="Privacy policy and personal data handling."
+>
+  <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-16 sm:pb-16 lg:pb-24">
+    <Container class="max-w-3xl">
+      <h1 class="font-display text-ink text-3xl sm:text-4xl">Privacy policy</h1>
+
+      <div class="prose prose-lg mt-8">
+        <p>
+          <em
+            >Page to be reviewed and completed before launch, based on the data processing
+            actually in place. This is a courtesy translation; the French version is the
+            reference.</em
+          >
+        </p>
+
+        <h2>Data collected</h2>
+        <p>
+          This site's contact form collects the following information: name, e-mail address,
+          phone number (optional), subject and message content. This information is used only
+          to reply to your request.
+        </p>
+
+        <h2>Data recipient</h2>
+        <p>
+          Messages sent via the contact form are forwarded directly to {
+            siteSettings?.siteName ?? "the site publisher"
+          } by e-mail. No data is sold or shared with third parties for commercial purposes.
+        </p>
+
+        <h2>Retention period</h2>
+        <p>
+          Messages are kept for as long as needed to process your request, then deleted.
+        </p>
+
+        <h2>Your rights</h2>
+        <p>
+          In accordance with the General Data Protection Regulation (GDPR), you have the right
+          to access, rectify and erase data concerning you. To exercise this right, contact{" "}
+          {siteSettings?.email ?? "[email]"}.
+        </p>
+
+        <h2>Cookies</h2>
+        <p>
+          This site does not use tracking cookies or third-party analytics tools. Local browser
+          storage, where used, is strictly for technical purposes.
+        </p>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

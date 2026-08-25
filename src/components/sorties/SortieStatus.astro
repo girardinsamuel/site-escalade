@@ -1,6 +1,7 @@
 ---
 import Badge from "@/components/ui/Badge.astro";
-import { STATUS_LABELS } from "@/lib/sortie";
+import { resolveLocale } from "@/lib/i18n";
+import { getStatusLabel } from "@/lib/sortie";
 import type { SortieStatus } from "@/lib/sanity/types";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { status } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
 
 const tones: Record<SortieStatus, "coral" | "stone" | "teal"> = {
   upcoming: "teal",
@@ -16,4 +18,4 @@ const tones: Record<SortieStatus, "coral" | "stone" | "teal"> = {
 };
 ---
 
-<Badge tone={tones[status]}>{STATUS_LABELS[status]}</Badge>
+<Badge tone={tones[status]}>{getStatusLabel(status, locale)}</Badge>

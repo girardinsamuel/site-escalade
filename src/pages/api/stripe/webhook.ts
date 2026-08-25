@@ -4,6 +4,7 @@ import { VERCEL_DEPLOY_HOOK_URL, STRIPE_WEBHOOK_SECRET } from "astro:env/server"
 import { sendBookingConfirmationEmails } from "@/lib/booking/notifications";
 import { getStripeClient } from "@/lib/booking/stripe";
 import type { CreateBookingPayload } from "@/lib/booking/types";
+import { resolveLocale } from "@/lib/i18n";
 import { getServerSanityClient } from "@/lib/sanity/serverClient";
 
 // Source de vérité pour la confirmation d'une réservation : c'est ici (pas
@@ -23,6 +24,8 @@ interface BookingDoc {
   participantsCount: number;
   participants: { firstName: string; lastName: string; phone?: string }[];
   sortie: { _ref: string };
+  /** Absent sur les réservations créées avant l'ajout du champ — repli sur "fr". */
+  locale?: string;
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -58,7 +61,7 @@ export const POST: APIRoute = async ({ request }) => {
   const booking = await client.fetch<BookingDoc | null>(
     /* groq */ `*[_type == "booking" && _id == $id][0]{
       _id, status, mode, bookerName, bookerEmail, bookerPhone, amountTotal,
-      participantsCount, participants[]{firstName, lastName, phone}, sortie
+      participantsCount, participants[]{firstName, lastName, phone}, sortie, locale
     }`,
     { id: bookingId },
   );
@@ -85,9 +88,11 @@ export const POST: APIRoute = async ({ request }) => {
       }
     | null
   >(
+    // Titres projetés en français uniquement (`.fr`) : voir la note
+    // équivalente dans src/pages/api/bookings/create.ts.
     /* groq */ `*[_type == "sortie" && _id == $id][0]{
-      title, startDate, endDate, location,
-      "activityTitle": activity->title, individualPrice, privateGroupPrice
+      "title": coalesce(title.fr, title), startDate, endDate, location,
+      "activityTitle": coalesce(activity->title.fr, activity->title), individualPrice, privateGroupPrice
     }`,
     { id: booking.sortie._ref },
   );
@@ -109,6 +114,7 @@ export const POST: APIRoute = async ({ request }) => {
       bookerEmail: booking.bookerEmail,
       bookerPhone: booking.bookerPhone,
       consentGiven: true,
+      locale: resolveLocale(booking.locale),
     };
     try {
       await sendBookingConfirmationEmails(payload, sortie, booking.amountTotal, booking._id);

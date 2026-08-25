@@ -15,14 +15,13 @@ export default defineType({
     defineField({
       name: "heroTitle",
       title: "Titre principal",
-      type: "string",
+      type: "localeString",
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "heroSubtitle",
       title: "Sous-titre",
-      type: "text",
-      rows: 2,
+      type: "localeText",
     }),
     defineField({
       name: "heroImage",
@@ -41,8 +40,7 @@ export default defineType({
     defineField({
       name: "ctaLabel",
       title: "Texte du bouton d'appel à l'action",
-      type: "string",
-      initialValue: "Me contacter",
+      type: "localeString",
     }),
     defineField({
       name: "ctaHref",
@@ -57,7 +55,7 @@ export default defineType({
     }),
   ],
   preview: {
-    select: { title: "heroTitle", media: "heroImage" },
+    select: { title: "heroTitle.fr", media: "heroImage" },
     prepare: ({ title, media }) => ({ title: title ?? "Page d'accueil", media }),
   },
 });

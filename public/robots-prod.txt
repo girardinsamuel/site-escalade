@@ -8,5 +8,7 @@ User-agent: *
 Disallow: /api/
 Disallow: /reservation/
 Disallow: /aventures/sortie/*/reserver
+Disallow: /en/reservation/
+Disallow: /en/aventures/sortie/*/reserver
 
 Sitemap: https://www.example-escalade.fr/sitemap-index.xml

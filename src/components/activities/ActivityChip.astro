@@ -1,6 +1,9 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import ActivityIcon from "@/components/activities/ActivityIcon.astro";
 import { formatPriceFrom } from "@/lib/format";
+import { resolveLocale } from "@/lib/i18n";
 import type { ActivitySummary } from "@/lib/sanity/types";
 
 interface Props {
@@ -9,10 +12,11 @@ interface Props {
 }
 
 const { activity, class: className } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
 ---
 
 <a
-  href={`/activites/${activity.slug}`}
+  href={getRelativeLocaleUrl(locale, `/activites/${activity.slug}`)}
   class:list={[
     // Icône à gauche, titre + prix empilés (alignés entre eux) à droite —
     // une seule ligne. Largeur au contenu, titre jamais tronqué.
@@ -30,7 +34,7 @@ const { activity, class: className } = Astro.props;
     {
       activity.minPrice !== undefined && (
         <span class="text-coral-600 mt-0.5 block text-xs font-semibold">
-          {formatPriceFrom(activity.minPrice)}
+          {formatPriceFrom(activity.minPrice, locale)}
         </span>
       )
     }

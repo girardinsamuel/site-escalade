@@ -1,3 +1,4 @@
+import type { Locale } from "@/lib/i18n";
 import type { SanityImage } from "@/lib/sanity/types";
 
 export interface BookingParticipant {
@@ -16,6 +17,8 @@ export interface CreateBookingPayload {
   bookerEmail: string;
   bookerPhone?: string;
   consentGiven: boolean;
+  /** Langue du visiteur au moment de la réservation — voir README §18. */
+  locale: Locale;
 }
 
 /** Sous-ensemble de la Sortie relu en direct (sans cache CDN) à la création d'une réservation. */

@@ -1,4 +1,8 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import { resolveLocale } from "@/lib/i18n";
+
 interface Props {
   siteName: string;
   /** "light" sur une photo (header transparent superposé au hero), "dark" sur fond clair. */
@@ -6,9 +10,10 @@ interface Props {
 }
 
 const { siteName, theme = "dark" } = Astro.props;
+const homeHref = getRelativeLocaleUrl(resolveLocale(Astro.currentLocale), "/");
 ---
 
-<a href="/" class="flex items-center gap-2.5">
+<a href={homeHref} class="flex items-center gap-2.5">
   <span class="bg-ink flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
     <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">
       <path

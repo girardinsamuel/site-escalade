@@ -3,13 +3,15 @@ import FaqList from "@/components/faq/FaqList.astro";
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
 import { getFaq } from "@/lib/sanity/queries";
 
-const faq = await getFaq();
+const locale = resolveLocale(Astro.currentLocale);
+const faq = await getFaq(locale);
 ---
 
 <BaseLayout
-  title={faq?.title ?? "Questions fréquentes"}
+  title={faq?.title ?? t("faq.title_fallback", locale)}
   description={faq?.intro}
   seo={faq?.seo}
 >
@@ -26,9 +28,9 @@ const faq = await getFaq();
     ) : (
       <Section tone="paper">
         <Container class="flex min-h-[50vh] flex-col items-center justify-center text-center">
-          <h1 class="font-display text-ink text-3xl">Questions fréquentes</h1>
+          <h1 class="font-display text-ink text-3xl">{t("faq.title_fallback", locale)}</h1>
           <p class="text-ink-soft mt-4 max-w-md">
-            Cette page n'a pas encore été renseignée dans Sanity Studio.
+            {t("faq.not_configured", locale)}
           </p>
         </Container>
       </Section>

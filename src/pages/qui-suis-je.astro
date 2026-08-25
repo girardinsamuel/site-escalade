@@ -6,12 +6,14 @@ import SanityImage from "@/components/ui/SanityImage.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getAbout } from "@/lib/sanity/queries";
+import { resolveLocale, t } from "@/lib/i18n";
 
-const about = await getAbout();
+const locale = resolveLocale(Astro.currentLocale);
+const about = await getAbout(locale);
 ---
 
 <BaseLayout
-  title={about?.title ?? "Qui suis-je"}
+  title={about?.title ?? t("about.title_fallback", locale)}
   description={about?.introduction}
   seo={about?.seo}
   image={about?.portrait}
@@ -64,7 +66,7 @@ const about = await getAbout();
         {about.engagementSyndical && about.engagementSyndical.length > 0 && (
           <Section tone="paper">
             <Container class="max-w-3xl border-t border-stone-300/70 pt-16">
-              <h2 class="font-display text-ink text-2xl sm:text-3xl">Engagement syndical</h2>
+              <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("about.engagement_syndical", locale)}</h2>
               <PortableText value={about.engagementSyndical} class="prose prose-lg mt-6" />
             </Container>
           </Section>
@@ -73,7 +75,7 @@ const about = await getAbout();
         {about.gallery && about.gallery.length > 0 && (
           <Section tone="dim">
             <Container>
-              <h2 class="font-display text-ink text-2xl sm:text-3xl">En images</h2>
+              <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("common.en_images", locale)}</h2>
               <Gallery images={about.gallery} class="mt-10" />
             </Container>
           </Section>
@@ -82,10 +84,8 @@ const about = await getAbout();
     ) : (
       <Section tone="paper">
         <Container class="flex min-h-[50vh] flex-col items-center justify-center text-center">
-          <h1 class="font-display text-ink text-3xl">Qui suis-je</h1>
-          <p class="text-ink-soft mt-4 max-w-md">
-            Cette page n'a pas encore été renseignée dans Sanity Studio.
-          </p>
+          <h1 class="font-display text-ink text-3xl">{t("about.title_fallback", locale)}</h1>
+          <p class="text-ink-soft mt-4 max-w-md">{t("about.not_configured", locale)}</p>
         </Container>
       </Section>
     )

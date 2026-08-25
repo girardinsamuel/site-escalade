@@ -1,0 +1,502 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+
+# Navigation principale (src/lib/nav.ts)
+msgid "nav.activites"
+msgstr "Activités"
+
+msgid "nav.calendrier"
+msgstr "Calendrier des sorties"
+
+msgid "nav.qui_suis_je"
+msgstr "Qui suis-je ?"
+
+msgid "nav.aventures"
+msgstr "Aventures"
+
+msgid "nav.boite_a_outils"
+msgstr "Boîte à outils"
+
+# Libellés du footer (colonne "Liens") — plus descriptifs que le header
+msgid "footer.nav.activites"
+msgstr "Activités proposées"
+
+msgid "footer.nav.aventures"
+msgstr "Dernières aventures"
+
+# Layout global (src/layouts/BaseLayout.astro)
+msgid "layout.skip_link"
+msgstr "Aller au contenu principal"
+
+# Header (src/components/layout/Header.astro)
+msgid "header.nav_principale"
+msgstr "Navigation principale"
+
+msgid "header.nav_mobile"
+msgstr "Navigation mobile"
+
+msgid "header.contactez_moi"
+msgstr "Contactez-moi"
+
+msgid "header.ouvrir_menu"
+msgstr "Ouvrir le menu"
+
+# Page Qui suis-je (src/pages/qui-suis-je.astro)
+msgid "about.title_fallback"
+msgstr "Qui suis-je"
+
+msgid "about.not_configured"
+msgstr "Cette page n'a pas encore été renseignée dans Sanity Studio."
+
+msgid "about.engagement_syndical"
+msgstr "Engagement syndical"
+
+# Libellés réutilisés sur plusieurs pages
+msgid "common.en_images"
+msgstr "En images"
+
+msgid "common.decouvrir"
+msgstr "Découvrir"
+
+msgid "common.telecharger_sur"
+msgstr "Télécharger sur"
+
+# Page d'accueil (src/pages/index.astro, src/pages/en/index.astro)
+msgid "home.title_fallback"
+msgstr "Moniteur d'escalade en milieu naturel"
+
+msgid "home.not_configured"
+msgstr "Le contenu de la page d'accueil n'a pas encore été renseigné dans Sanity Studio."
+
+msgid "home.prochaines_sorties"
+msgstr "Prochaines sorties"
+
+msgid "home.voir_calendrier"
+msgstr "Voir le calendrier →"
+
+msgid "home.activites_a_decouvrir"
+msgstr "Activités à découvrir"
+
+msgid "home.cta_heading"
+msgstr "Envie de grimper ensemble ? Parlons de votre projet."
+
+msgid "home.nos_activites"
+msgstr "Nos activités"
+
+msgid "home.questions_frequentes"
+msgstr "Questions fréquentes"
+
+msgid "home.voir_toutes_questions"
+msgstr "Voir toutes les questions →"
+
+msgid "home.epi_heading_line1"
+msgstr "Vous cherchez un outil de gestion des EPI ?"
+
+msgid "home.epi_description"
+msgstr "Une app simple et pratique pensée pour le terrain, créée par un moniteur d'escalade."
+
+# Page Activités (src/pages/activites/index.astro)
+msgid "activites.title"
+msgstr "Activités"
+
+msgid "activites.description"
+msgstr "Trois façons d'aborder la falaise et la montagne, du premier contact avec le rocher aux courses engagées."
+
+msgid "activites.empty"
+msgstr "Aucune activité à afficher pour le moment."
+
+# Page détail Activité (src/pages/activites/[slug].astro + composants activities/*)
+msgid "activity.cest_quoi"
+msgstr "C'est quoi ?"
+
+msgid "activity.remonter"
+msgstr "Remonter"
+
+msgid "activity.je_vous_propose"
+msgstr "Je vous propose"
+
+msgid "activity.autre_chose"
+msgstr "Vous souhaitez apprendre autre chose, sur un autre lieu ou dans un format différent ? Pas de problème !"
+
+msgid "activity.discutons_en"
+msgstr "Discutons-en !"
+
+msgid "common.voir_plus"
+msgstr "Voir plus →"
+
+# Bouton WhatsApp (src/components/ui/WhatsAppButton.astro, FloatingWhatsAppButton.astro)
+msgid "whatsapp.contacter_sur"
+msgstr "Contacter sur WhatsApp"
+
+msgid "whatsapp.contactez_moi_sur"
+msgstr "Contactez-moi sur WhatsApp"
+
+msgid "whatsapp.contactez_moi"
+msgstr "Contactez-moi"
+
+msgid "whatsapp.demander_infos"
+msgstr "Demander des infos"
+
+# Page détail Prestation (src/pages/prestations/[slug].astro + composants services/*)
+msgid "service.informations_pratiques"
+msgstr "Informations pratiques"
+
+msgid "service.lieux_possibles"
+msgstr "Lieux possibles"
+
+msgid "service.niveau"
+msgstr "Niveau"
+
+msgid "service.effectif"
+msgstr "Effectif"
+
+msgid "service.duree"
+msgstr "Durée"
+
+msgid "service.depart_assure"
+msgstr "Départ assuré à partir de {count} pers."
+
+msgid "service.tarif_individuel"
+msgstr "Tarif individuel"
+
+msgid "service.tarif_groupe"
+msgstr "Tarif groupe (par personne)"
+
+msgid "service.me_contacter_reserver"
+msgstr "Me contacter pour réserver"
+
+msgid "service.empty"
+msgstr "Aucune prestation à afficher pour le moment."
+
+msgid "service.prochaines_sorties"
+msgstr "Prochaines sorties"
+
+msgid "service.deroule"
+msgstr "Déroulé"
+
+# Détails Sortie (src/components/sorties/SortieDetails.astro)
+msgid "sortie.dates"
+msgstr "Dates"
+
+msgid "sortie.lieu"
+msgstr "Lieu"
+
+msgid "sortie.tarif"
+msgstr "Tarif"
+
+msgid "sortie.places"
+msgstr "Places"
+
+msgid "sortie.statut"
+msgstr "Statut"
+
+msgid "sortie.depart_assure_statut"
+msgstr "Départ assuré"
+
+msgid "sortie.en_attente_confirmation"
+msgstr "En attente de confirmation ({registered}/{threshold} inscrits)"
+
+msgid "sortie.reserver"
+msgstr "Réserver"
+
+msgid "sortie.complet_message"
+msgstr "Cette sortie est malheureusement complète. Contactez-nous pour planifier une nouvelle sortie prochainement !"
+
+msgid "sortie.contactez_nous"
+msgstr "Contactez-nous"
+
+msgid "sortie.annulee_message"
+msgstr "Cette sortie a été annulée."
+
+# Cartes Sortie (SortieCard.astro, SortieCardWide.astro)
+msgid "sortie.voir_autres_dates"
+msgstr "Voir d’autres dates"
+
+msgid "sortie.dates_futures"
+msgstr "Dates futures"
+
+# Page Aventures (src/pages/aventures/index.astro)
+msgid "aventures.title"
+msgstr "Aventures"
+
+msgid "aventures.meta_description"
+msgstr "Le récit des sorties passées et quelques carnets de route."
+
+msgid "aventures.intro"
+msgstr "Le récit en images des dernières sorties, et quelques carnets de route."
+
+msgid "aventures.dernieres_sorties"
+msgstr "Dernières sorties"
+
+msgid "aventures.empty"
+msgstr "Aucune sortie passée à afficher pour le moment."
+
+msgid "aventures.articles"
+msgstr "Articles"
+
+# Page Calendrier (src/pages/calendrier.astro)
+msgid "calendrier.title"
+msgstr "Calendrier"
+
+msgid "calendrier.meta_description"
+msgstr "Les prochaines sorties encadrées, dates, lieux et places disponibles."
+
+msgid "calendrier.intro"
+msgstr "Les prochaines sorties encadrées. Les inscriptions se font par contact direct."
+
+msgid "calendrier.sorties_programmees"
+msgstr "Sorties programmées"
+
+msgid "calendrier.empty_title"
+msgstr "Aucune sortie programmée pour le moment"
+
+msgid "calendrier.empty_body"
+msgstr "Le calendrier est mis à jour régulièrement — revenez bientôt, ou contactez-moi pour organiser une sortie sur mesure."
+
+msgid "common.me_contacter_fleche"
+msgstr "Me contacter →"
+
+# Page Réserver (src/pages/aventures/sortie/[slug]/reserver.astro)
+msgid "reserver.retour"
+msgstr "← Retour à la sortie"
+
+msgid "reserver.prefixe"
+msgstr "Réserver :"
+
+msgid "reserver.titre_page_prefixe"
+msgstr "Réserver —"
+
+msgid "reserver.paiement_securise"
+msgstr "Paiement sécurisé par Stripe. Vous recevrez un e-mail de confirmation une fois le paiement validé."
+
+# Calendrier interactif (src/components/react/SortiesCalendar.tsx)
+msgid "calendar.aujourdhui"
+msgstr "Aujourd’hui"
+
+msgid "calendar.mois_precedent"
+msgstr "Mois précédent"
+
+msgid "calendar.mois_suivant"
+msgstr "Mois suivant"
+
+msgid "calendar.plus_infos"
+msgstr "Plus d’infos"
+
+msgid "calendar.detail_sortie"
+msgstr "Détail de la sortie"
+
+# Formulaire de réservation (src/components/react/BookingForm.tsx)
+msgid "booking.formule"
+msgstr "Formule"
+
+msgid "booking.rejoindre"
+msgstr "Rejoindre ({price}/pers.)"
+
+msgid "booking.privatiser"
+msgstr "Privatiser ({price})"
+
+msgid "booking.participants"
+msgstr "Participants"
+
+msgid "booking.prenom"
+msgstr "Prénom"
+
+msgid "booking.nom"
+msgstr "Nom"
+
+msgid "booking.telephone_facultatif"
+msgstr "Téléphone (facultatif)"
+
+msgid "booking.retirer"
+msgstr "Retirer"
+
+msgid "booking.ajouter_participant"
+msgstr "+ Ajouter un participant"
+
+msgid "booking.vos_coordonnees"
+msgstr "Vos coordonnées"
+
+msgid "booking.votre_nom"
+msgstr "Votre nom"
+
+msgid "booking.votre_email"
+msgstr "Votre e-mail"
+
+msgid "booking.votre_telephone_facultatif"
+msgstr "Votre téléphone (facultatif)"
+
+msgid "booking.consentement"
+msgstr "J’accepte que ces informations soient utilisées pour traiter ma réservation."
+
+msgid "booking.payer_reserver"
+msgstr "Payer et réserver"
+
+msgid "booking.redirection"
+msgstr "Redirection vers le paiement…"
+
+msgid "booking.erreur_nom_email"
+msgstr "Merci de renseigner votre nom et votre e-mail."
+
+msgid "booking.erreur_participants"
+msgstr "Merci de renseigner le prénom et le nom de chaque participant."
+
+msgid "booking.erreur_consentement"
+msgstr "Merci d’accepter l’utilisation de ces informations pour traiter votre réservation."
+
+msgid "booking.erreur_generique"
+msgstr "Une erreur est survenue. Merci de réessayer."
+
+msgid "booking.erreur_serveur"
+msgstr "Impossible de contacter le serveur. Merci de réessayer."
+
+# Galerie photo / Lightbox (src/components/ui/Gallery.astro, react/Lightbox.tsx)
+msgid "gallery.agrandir_photo"
+msgstr "Agrandir la photo : {alt}"
+
+msgid "lightbox.fermer"
+msgstr "Fermer"
+
+msgid "lightbox.photo_precedente"
+msgstr "Photo précédente"
+
+msgid "lightbox.photo_suivante"
+msgstr "Photo suivante"
+
+# Page Boîte à outils (src/pages/boite-a-outils/index.astro)
+msgid "boite_a_outils.title"
+msgstr "Boîte à outils"
+
+msgid "boite_a_outils.meta_description"
+msgstr "Tips, tutoriels, manips simples et conseils — aussi utile pour préparer une sortie que pour se rafraîchir la mémoire après un stage."
+
+msgid "boite_a_outils.empty"
+msgstr "Rien à afficher pour le moment — revenez bientôt."
+
+# Page FAQ (src/pages/faq.astro)
+msgid "faq.title_fallback"
+msgstr "Questions fréquentes"
+
+msgid "faq.not_configured"
+msgstr "Cette page n'a pas encore été renseignée dans Sanity Studio."
+
+# Page Contact (src/pages/contact.astro)
+msgid "contact.title"
+msgstr "Contact"
+
+msgid "contact.meta_description"
+msgstr "Une question, un projet de sortie ou de stage ? Écrivez-moi."
+
+msgid "contact.intro"
+msgstr "Une question, un projet de sortie ou de stage ? Écrivez-moi, je réponds dans la journée !"
+
+msgid "contact.succes"
+msgstr "Votre message a bien été envoyé, merci ! Je reviens vers vous rapidement."
+
+msgid "contact.erreur"
+msgstr "Une erreur est survenue. Vérifiez les champs du formulaire ou écrivez-moi directement par e-mail."
+
+msgid "contact.nom"
+msgstr "Nom"
+
+msgid "contact.email"
+msgstr "E-mail"
+
+msgid "contact.telephone_facultatif"
+msgstr "Téléphone"
+
+msgid "contact.facultatif"
+msgstr "(facultatif)"
+
+msgid "contact.sujet"
+msgstr "Sujet"
+
+msgid "contact.sujet_placeholder"
+msgstr "Ex. Stage découverte falaise pour 2 personnes"
+
+msgid "contact.message"
+msgstr "Message"
+
+msgid "contact.consentement"
+msgstr "J'accepte que les informations saisies dans ce formulaire soient utilisées pour me répondre. Elles ne sont ni conservées au-delà du traitement de la demande, ni transmises à des tiers."
+
+msgid "contact.envoyer"
+msgstr "Envoyer le message"
+
+msgid "contact.coordonnees"
+msgstr "Coordonnées"
+
+msgid "contact.voir_profil"
+msgstr "Voir le profil"
+
+msgid "contact.via_whatsapp"
+msgstr "Via WhatsApp"
+
+msgid "contact.corriger_champs"
+msgstr "Merci de corriger les champs indiqués ci-dessous."
+
+msgid "contact.erreur_generique"
+msgstr "Une erreur est survenue. Merci de réessayer."
+
+msgid "contact.erreur_envoi"
+msgstr "Impossible d'envoyer le message pour le moment. Merci de réessayer."
+
+# Pages Réservation confirmée/annulée (src/pages/reservation/*.astro)
+msgid "reservation.annulee_title"
+msgstr "Réservation annulée"
+
+msgid "reservation.annulee_meta"
+msgstr "Le paiement a été annulé."
+
+msgid "reservation.annulee_heading"
+msgstr "Paiement annulé"
+
+msgid "reservation.annulee_body"
+msgstr "Aucun paiement n'a été effectué, votre place n'a pas été réservée. Vous pouvez réessayer quand vous le souhaitez."
+
+msgid "reservation.retour_calendrier"
+msgstr "Retour au calendrier"
+
+msgid "reservation.confirmation_title"
+msgstr "Réservation confirmée"
+
+msgid "reservation.confirmation_meta"
+msgstr "Votre réservation a bien été enregistrée."
+
+msgid "reservation.confirmation_body"
+msgstr "Merci ! Votre paiement a bien été reçu et votre place est réservée. Vous allez recevoir un e-mail de confirmation avec tous les détails."
+
+msgid "reservation.voir_calendrier"
+msgstr "Voir le calendrier"
+
+# Footer (src/components/layout/Footer.astro)
+msgid "footer.liens"
+msgstr "Liens"
+
+msgid "footer.comment_me_contacter"
+msgstr "Comment me contacter ?"
+
+msgid "footer.infos_utiles"
+msgstr "Infos utiles"
+
+msgid "footer.mentions_legales"
+msgstr "Mentions légales"
+
+msgid "footer.cgv"
+msgstr "Conditions générales de vente"
+
+msgid "footer.politique_confidentialite"
+msgstr "Politique de confidentialité"
+
+msgid "footer.partenaires"
+msgstr "Partenaires"
+
+msgid "footer.decouvrir_epi"
+msgstr "Découvrir EPI Tranquille"
+
+msgid "footer.decouvrir_snapec"
+msgstr "Découvrir le SNAPEC"
+
+msgid "footer.tous_droits_reserves"
+msgstr "Tous droits réservés."

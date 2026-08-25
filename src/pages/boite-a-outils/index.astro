@@ -3,21 +3,22 @@ import ArticleCard from "@/components/articles/ArticleCard.astro";
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
 import { getArticles } from "@/lib/sanity/queries";
 
-const articles = await getArticles("boite-a-outils");
+const locale = resolveLocale(Astro.currentLocale);
+const articles = await getArticles("boite-a-outils", locale);
 ---
 
 <BaseLayout
-  title="Boîte à outils"
-  description="Tips, tutoriels, manips simples et conseils — aussi utile pour préparer une sortie que pour se rafraîchir la mémoire après un stage."
+  title={t("boite_a_outils.title", locale)}
+  description={t("boite_a_outils.meta_description", locale)}
 >
   <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-8 sm:pb-8 lg:pb-8">
     <Container>
-      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">Boîte à outils</h1>
+      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">{t("boite_a_outils.title", locale)}</h1>
       <p class="text-ink-soft mt-4 max-w-xl text-lg">
-        Tips, tutoriels, manips simples et conseils — aussi utile pour préparer une sortie que
-        pour se rafraîchir la mémoire après un stage.
+        {t("boite_a_outils.meta_description", locale)}
       </p>
     </Container>
   </Section>
@@ -32,7 +33,7 @@ const articles = await getArticles("boite-a-outils");
             ))}
           </div>
         ) : (
-          <p class="text-ink-soft">Rien à afficher pour le moment — revenez bientôt.</p>
+          <p class="text-ink-soft">{t("boite_a_outils.empty", locale)}</p>
         )
       }
     </Container>

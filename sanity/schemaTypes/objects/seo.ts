@@ -12,21 +12,16 @@ export default defineType({
     defineField({
       name: "metaTitle",
       title: "Titre SEO",
-      type: "string",
+      type: "localeString",
       description:
         "Titre affiché dans les résultats de recherche. Si vide, le titre de la page est utilisé.",
-      validation: (rule) =>
-        rule.max(70).warning("Au-delà de 70 caractères, le titre sera tronqué dans Google."),
     }),
     defineField({
       name: "metaDescription",
       title: "Description SEO",
-      type: "text",
-      rows: 3,
+      type: "localeText",
       description:
         "Résumé affiché sous le titre dans les résultats de recherche (155 caractères environ).",
-      validation: (rule) =>
-        rule.max(160).warning("Au-delà de 160 caractères, la description sera tronquée."),
     }),
     defineField({
       name: "socialImage",

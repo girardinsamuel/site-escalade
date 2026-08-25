@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n";
+
 /**
  * Liens "click-to-chat" WhatsApp (wa.me) — aucune API, aucune dépendance :
  * un simple lien ouvrant une conversation avec un message pré-rempli.
@@ -10,8 +12,15 @@ export function getWhatsAppUrl(message?: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 }
 
-/** Message pré-rempli pour une demande d'infos sur une activité/sortie donnée. */
-export function buildActivityInquiryMessage(title: string): string {
+/**
+ * Message pré-rempli pour une demande d'infos sur une activité/sortie donnée.
+ * Version anglaise générée automatiquement (voir README §18) — à corriger
+ * directement ici au besoin.
+ */
+export function buildActivityInquiryMessage(title: string, locale: Locale = "fr"): string {
+  if (locale === "en") {
+    return `Hi, I'm interested in "${title}" — could you tell me more about it?`;
+  }
   return `Bonjour, je suis intéressé·e par "${title}", pourriez-vous m'en dire plus ?`;
 }
 

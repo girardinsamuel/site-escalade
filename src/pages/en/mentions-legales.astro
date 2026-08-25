@@ -1,0 +1,78 @@
+---
+// Copie traduite de src/pages/mentions-legales.astro pour la route anglaise
+// — voir la note équivalente dans src/pages/en/qui-suis-je.astro (README
+// §18). ⚠️ Traduction de confort, non-officielle : le français reste la
+// langue de référence pour toute question légale (voir cgv.astro). À faire
+// relire par un professionnel avant mise en ligne, comme la version
+// française.
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale } from "@/lib/i18n";
+import { getSiteSettings } from "@/lib/sanity/queries";
+
+const locale = resolveLocale(Astro.currentLocale);
+const siteSettings = await getSiteSettings(locale);
+---
+
+<BaseLayout title="Legal notice" description="Legal notice for this website.">
+  <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-16 sm:pb-16 lg:pb-24">
+    <Container class="max-w-3xl">
+      <h1 class="font-display text-ink text-3xl sm:text-4xl">Legal notice</h1>
+
+      <div class="prose prose-lg mt-8">
+        <p>
+          <em>
+            Page to be completed with real information before launch — bracketed fields are
+            structural examples, not real information. This is a courtesy translation; the
+            French version is the reference for any legal matter.
+          </em>
+        </p>
+
+        <h2>Site publisher</h2>
+        <p>
+          [First name Last name] — Climbing instructor, [legal status, e.g. sole trader]
+          <br />
+          SIRET: [SIRET number]
+          <br />
+          Address: {siteSettings?.address ?? "[address]"}
+          <br />
+          E-mail: {siteSettings?.email ?? "[email]"}
+          {
+            siteSettings?.phone && (
+              <>
+                <br />
+                Phone: {siteSettings.phone}
+              </>
+            )
+          }
+        </p>
+
+        <h2>Publication director</h2>
+        <p>[First name Last name]</p>
+
+        <h2>Hosting</h2>
+        <p>
+          This site is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA.
+          <br />
+          Editorial content is managed via Sanity.io (Sanity Inc.).
+        </p>
+
+        <h2>Intellectual property</h2>
+        <p>
+          All content on this site (text, photographs, logos) is the property of [First name
+          Last name] unless otherwise stated, and may not be reproduced without prior
+          authorisation.
+        </p>
+
+        <h2>Professional qualifications</h2>
+        <p>
+          The diplomas and qualifications mentioned on this site are detailed on the{" "}
+          <a href={getRelativeLocaleUrl(locale, "/qui-suis-je")}>About me</a> page.
+        </p>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

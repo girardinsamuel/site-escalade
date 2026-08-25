@@ -1,8 +1,11 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import Container from "@/components/ui/Container.astro";
 import ContactIcon from "@/components/ui/ContactIcon.astro";
-import { FOOTER_NAV_LABELS, NAV_LINKS } from "@/lib/nav";
+import { getFooterNavLabel, getNavLinks } from "@/lib/nav";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { resolveLocale, t } from "@/lib/i18n";
 import type { SiteSettings } from "@/lib/sanity/types";
 
 interface Props {
@@ -11,12 +14,14 @@ interface Props {
 
 const { siteSettings } = Astro.props;
 const year = new Date().getFullYear();
+const locale = resolveLocale(Astro.currentLocale);
+const footerNavLinks = getNavLinks(locale);
 ---
 
 <footer class="bg-paper-dim border-t border-stone-300/70">
   <Container class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-20">
     <div>
-      <a href="/" class="font-display text-ink hover:text-coral-600 text-lg font-medium transition-colors">
+      <a href={getRelativeLocaleUrl(locale, "/")} class="font-display text-ink hover:text-coral-600 text-lg font-medium transition-colors">
         {siteSettings?.siteName ?? "Moniteur d'escalade"}
       </a>
       {
@@ -79,47 +84,47 @@ const year = new Date().getFullYear();
     </div>
 
     <div>
-      <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Liens</h2>
+      <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">{t("footer.liens", locale)}</h2>
       <ul class="text-ink-soft mt-3 space-y-2 text-sm">
         {
           // "Boîte à outils" est déjà listée dans la colonne "Infos utiles"
           // ci-dessous — pas de doublon ici.
-          NAV_LINKS.filter((link) => link.href !== "/boite-a-outils").map((link) => (
+          footerNavLinks.filter((link) => link.path !== "/boite-a-outils").map((link) => (
             <li>
               <a href={link.href} class="hover:text-coral-600">
-                {FOOTER_NAV_LABELS[link.href] ?? link.label}
+                {getFooterNavLabel(link.path, locale) ?? link.label}
               </a>
             </li>
           ))
         }
-        <li><a href="/contact" class="hover:text-coral-600">Comment me contacter&nbsp;?</a></li>
+        <li><a href={getRelativeLocaleUrl(locale, "/contact")} class="hover:text-coral-600">{t("footer.comment_me_contacter", locale)}</a></li>
       </ul>
     </div>
 
     <div>
-      <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Infos utiles</h2>
+      <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">{t("footer.infos_utiles", locale)}</h2>
       <ul class="text-ink-soft mt-3 space-y-2 text-sm">
-        <li><a href="/faq" class="hover:text-coral-600">FAQ</a></li>
-        <li><a href="/boite-a-outils" class="hover:text-coral-600">Boîte à outils</a></li>
-        <li><a href="/mentions-legales" class="hover:text-coral-600">Mentions légales</a></li>
-        <li><a href="/cgv" class="hover:text-coral-600">Conditions générales de vente</a></li>
+        <li><a href={getRelativeLocaleUrl(locale, "/faq")} class="hover:text-coral-600">FAQ</a></li>
+        <li><a href={getRelativeLocaleUrl(locale, "/boite-a-outils")} class="hover:text-coral-600">{t("nav.boite_a_outils", locale)}</a></li>
+        <li><a href={getRelativeLocaleUrl(locale, "/mentions-legales")} class="hover:text-coral-600">{t("footer.mentions_legales", locale)}</a></li>
+        <li><a href={getRelativeLocaleUrl(locale, "/cgv")} class="hover:text-coral-600">{t("footer.cgv", locale)}</a></li>
         <li>
-          <a href="/politique-de-confidentialite" class="hover:text-coral-600"
-            >Politique de confidentialité</a>
+          <a href={getRelativeLocaleUrl(locale, "/politique-de-confidentialite")} class="hover:text-coral-600"
+            >{t("footer.politique_confidentialite", locale)}</a>
         </li>
       </ul>
     </div>
 
     <div>
-      <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">Partenaires</h2>
+      <h2 class="text-ink text-sm font-semibold tracking-wide uppercase">{t("footer.partenaires", locale)}</h2>
       <ul class="text-ink-soft mt-3 space-y-2 text-sm">
         <li>
           <a href="https://epitranquille.com" target="_blank" rel="noopener noreferrer" class="hover:text-coral-600"
-            >Découvrir EPI Tranquille</a>
+            >{t("footer.decouvrir_epi", locale)}</a>
         </li>
         <li>
           <a href="https://snapec.org" target="_blank" rel="noopener noreferrer" class="hover:text-coral-600"
-            >Découvrir le SNAPEC</a>
+            >{t("footer.decouvrir_snapec", locale)}</a>
         </li>
       </ul>
     </div>
@@ -127,7 +132,7 @@ const year = new Date().getFullYear();
 
   <div class="border-t border-stone-300/70 py-6">
     <Container class="text-xs text-stone-500">
-      {`© ${year} ${siteSettings?.siteName ?? "Moniteur d'escalade"}. Tous droits réservés.`}
+      {`© ${year} ${siteSettings?.siteName ?? "Moniteur d'escalade"}. ${t("footer.tous_droits_reserves", locale)}`}
     </Container>
   </div>
 </footer>

@@ -23,7 +23,7 @@ export default defineType({
     defineField({
       name: "title",
       title: "Titre",
-      type: "string",
+      type: "localeString",
       group: "content",
       validation: (rule) => rule.required(),
     }),
@@ -31,8 +31,8 @@ export default defineType({
       name: "slug",
       title: "Slug (URL)",
       type: "slug",
-      description: "Utilisé dans l'adresse /aventures/sortie/... — généré à partir du titre.",
-      options: { source: "title", maxLength: 96 },
+      description: "Utilisé dans l'adresse /aventures/sortie/... — généré à partir du titre français, partagé entre les deux langues.",
+      options: { source: "title.fr", maxLength: 96 },
       group: "content",
       validation: (rule) => rule.required(),
     }),
@@ -154,16 +154,14 @@ export default defineType({
     defineField({
       name: "shortDescription",
       title: "Description courte",
-      type: "text",
-      rows: 2,
+      type: "localeText",
       group: "content",
-      validation: (rule) => rule.required().max(220),
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "description",
       title: "Description complète",
-      type: "array",
-      of: [{ type: "block" }],
+      type: "localeBlockContent",
       group: "content",
     }),
     defineField({
@@ -211,7 +209,7 @@ export default defineType({
   ],
   preview: {
     select: {
-      title: "title",
+      title: "title.fr",
       media: "coverImage",
       status: "status",
       startDate: "startDate",

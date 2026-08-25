@@ -1,0 +1,88 @@
+---
+// Copie de src/pages/aventures/sortie/[slug].astro pour la route anglaise —
+// voir la note équivalente dans src/pages/en/qui-suis-je.astro (README §18).
+// Route dynamique : getStaticPaths() dupliqué tel quel (slug partagé fr/en).
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import SortieDetails from "@/components/sorties/SortieDetails.astro";
+import SortieHeader from "@/components/sorties/SortieHeader.astro";
+import Gallery from "@/components/ui/Gallery.astro";
+import PortableText from "@/components/portabletext/PortableText.astro";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import JsonLd from "@/components/seo/JsonLd.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
+import { socialImageUrl } from "@/lib/sanity/image";
+import { getSortieBySlug, getSortieSlugs } from "@/lib/sanity/queries";
+
+export async function getStaticPaths() {
+  const slugs = await getSortieSlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const locale = resolveLocale(Astro.currentLocale);
+const sortie = await getSortieBySlug(slug, locale);
+
+if (!sortie) {
+  return Astro.redirect(getRelativeLocaleUrl(locale, "/aventures"), 404);
+}
+
+const EVENT_STATUS: Record<typeof sortie.status, string> = {
+  upcoming: "https://schema.org/EventScheduled",
+  completed: "https://schema.org/EventScheduled",
+  cancelled: "https://schema.org/EventCancelled",
+};
+
+const sortieJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: sortie.title,
+  description: sortie.shortDescription,
+  image: socialImageUrl(sortie.coverImage),
+  startDate: sortie.startDate,
+  ...(sortie.endDate && { endDate: sortie.endDate }),
+  eventStatus: EVENT_STATUS[sortie.status],
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  location: {
+    "@type": "Place",
+    name: sortie.location,
+  },
+};
+---
+
+<BaseLayout
+  title={sortie.title}
+  description={sortie.shortDescription}
+  seo={sortie.seo}
+  image={sortie.coverImage}
+  heroHeader
+>
+  <Fragment slot="head">
+    <JsonLd data={sortieJsonLd} />
+  </Fragment>
+
+  <SortieHeader sortie={sortie} />
+
+  <Section tone="paper" class="pt-8 sm:pt-8 lg:pt-8">
+    <Container class="grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
+      <div class="space-y-12">
+        {sortie.description && <PortableText value={sortie.description} class="prose prose-lg" />}
+      </div>
+
+      <SortieDetails sortie={sortie} />
+    </Container>
+  </Section>
+
+  {
+    sortie.gallery && sortie.gallery.length > 0 && (
+      <Section tone="dim">
+        <Container>
+          <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("common.en_images", locale)}</h2>
+          <Gallery images={sortie.gallery} class="mt-10" />
+        </Container>
+      </Section>
+    )
+  }
+</BaseLayout>

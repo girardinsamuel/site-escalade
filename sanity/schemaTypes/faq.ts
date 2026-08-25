@@ -14,16 +14,15 @@ export default defineType({
     defineField({
       name: "title",
       title: "Titre",
-      type: "string",
-      initialValue: "Questions fréquentes",
+      type: "localeString",
+      initialValue: { fr: "Questions fréquentes" },
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "intro",
       title: "Introduction",
       description: "Texte court affiché sous le titre, sur la page /faq.",
-      type: "text",
-      rows: 2,
+      type: "localeText",
     }),
     defineField({
       name: "items",
@@ -37,19 +36,18 @@ export default defineType({
             defineField({
               name: "question",
               title: "Question",
-              type: "string",
+              type: "localeString",
               validation: (rule) => rule.required(),
             }),
             defineField({
               name: "answer",
               title: "Réponse",
-              type: "array",
-              of: [{ type: "block" }],
+              type: "localeBlockContent",
               validation: (rule) => rule.required(),
             }),
           ],
           preview: {
-            select: { title: "question" },
+            select: { title: "question.fr" },
           },
         }),
       ],
@@ -62,7 +60,7 @@ export default defineType({
     }),
   ],
   preview: {
-    select: { title: "title" },
+    select: { title: "title.fr" },
     prepare: ({ title }) => ({ title: title ?? "FAQ" }),
   },
 });

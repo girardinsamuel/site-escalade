@@ -1,7 +1,8 @@
 import { useMemo, useState, type SubmitEvent } from "react";
 
 import { formatPrice } from "@/lib/format";
-import { getRemainingPlaces } from "@/lib/sortie";
+import { t, type Locale } from "@/lib/i18n";
+import { formatRemainingPlaces, getRemainingPlaces } from "@/lib/sortie";
 import type { BookingMode, BookingParticipant } from "@/lib/booking/types";
 
 /**
@@ -21,6 +22,7 @@ interface SortieForBooking {
 
 interface Props {
   sortie: SortieForBooking;
+  locale: Locale;
 }
 
 const inputClass =
@@ -30,7 +32,7 @@ function emptyParticipant(): BookingParticipant {
   return { firstName: "", lastName: "", phone: "" };
 }
 
-export default function BookingForm({ sortie }: Props) {
+export default function BookingForm({ sortie, locale }: Props) {
   const remaining = getRemainingPlaces(sortie);
   const canPrivatize = sortie.privateGroupPrice !== undefined && sortie.registeredCount === 0;
 
@@ -65,15 +67,15 @@ export default function BookingForm({ sortie }: Props) {
     setError(null);
 
     if (!bookerName.trim() || !bookerEmail.trim()) {
-      setError("Merci de renseigner votre nom et votre e-mail.");
+      setError(t("booking.erreur_nom_email", locale));
       return;
     }
     if (participants.some((p) => !p.firstName.trim() || !p.lastName.trim())) {
-      setError("Merci de renseigner le prénom et le nom de chaque participant.");
+      setError(t("booking.erreur_participants", locale));
       return;
     }
     if (!consent) {
-      setError("Merci d'accepter l'utilisation de ces informations pour traiter votre réservation.");
+      setError(t("booking.erreur_consentement", locale));
       return;
     }
 
@@ -90,19 +92,20 @@ export default function BookingForm({ sortie }: Props) {
           bookerEmail,
           bookerPhone: bookerPhone || undefined,
           consentGiven: consent,
+          locale,
         }),
       });
       const result = await response.json();
 
       if (!response.ok) {
-        setError(result.error ?? "Une erreur est survenue. Merci de réessayer.");
+        setError(result.error ?? t("booking.erreur_generique", locale));
         setSubmitting(false);
         return;
       }
 
       window.location.href = result.url;
     } catch {
-      setError("Impossible de contacter le serveur. Merci de réessayer.");
+      setError(t("booking.erreur_serveur", locale));
       setSubmitting(false);
     }
   }
@@ -111,7 +114,7 @@ export default function BookingForm({ sortie }: Props) {
     <form onSubmit={handleSubmit} className="space-y-8">
       {canPrivatize && (
         <div>
-          <span className="text-ink block text-sm font-medium">Formule</span>
+          <span className="text-ink block text-sm font-medium">{t("booking.formule", locale)}</span>
           <div className="bg-paper-dim mt-2 inline-flex flex-wrap items-center gap-1 rounded-full p-1">
             <button
               type="button"
@@ -121,7 +124,7 @@ export default function BookingForm({ sortie }: Props) {
                 mode === "individual" ? "bg-ink text-paper" : "text-ink-soft",
               ].join(" ")}
             >
-              Rejoindre ({formatPrice(sortie.individualPrice)}/pers.)
+              {t("booking.rejoindre", locale).replace("{price}", formatPrice(sortie.individualPrice, locale))}
             </button>
             <button
               type="button"
@@ -131,7 +134,7 @@ export default function BookingForm({ sortie }: Props) {
                 mode === "private" ? "bg-ink text-paper" : "text-ink-soft",
               ].join(" ")}
             >
-              Privatiser ({formatPrice(sortie.privateGroupPrice ?? 0)})
+              {t("booking.privatiser", locale).replace("{price}", formatPrice(sortie.privateGroupPrice ?? 0, locale))}
             </button>
           </div>
         </div>
@@ -139,10 +142,8 @@ export default function BookingForm({ sortie }: Props) {
 
       <div>
         <div className="flex items-center justify-between">
-          <span className="text-ink text-sm font-medium">Participants</span>
-          <span className="text-stone-500 text-sm">
-            {remaining} place{remaining > 1 ? "s" : ""} restante{remaining > 1 ? "s" : ""}
-          </span>
+          <span className="text-ink text-sm font-medium">{t("booking.participants", locale)}</span>
+          <span className="text-stone-500 text-sm">{formatRemainingPlaces(remaining, locale)}</span>
         </div>
 
         <div className="mt-3 space-y-3">
@@ -150,20 +151,20 @@ export default function BookingForm({ sortie }: Props) {
             <div key={index} className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-center">
               <input
                 required
-                placeholder="Prénom"
+                placeholder={t("booking.prenom", locale)}
                 value={participant.firstName}
                 onChange={(e) => updateParticipant(index, "firstName", e.target.value)}
                 className={inputClass}
               />
               <input
                 required
-                placeholder="Nom"
+                placeholder={t("booking.nom", locale)}
                 value={participant.lastName}
                 onChange={(e) => updateParticipant(index, "lastName", e.target.value)}
                 className={inputClass}
               />
               <input
-                placeholder="Téléphone (facultatif)"
+                placeholder={t("booking.telephone_facultatif", locale)}
                 value={participant.phone ?? ""}
                 onChange={(e) => updateParticipant(index, "phone", e.target.value)}
                 className={inputClass}
@@ -174,7 +175,7 @@ export default function BookingForm({ sortie }: Props) {
                   onClick={() => removeParticipant(index)}
                   className="text-stone-500 hover:text-coral-600 text-sm font-medium"
                 >
-                  Retirer
+                  {t("booking.retirer", locale)}
                 </button>
               )}
             </div>
@@ -183,17 +184,17 @@ export default function BookingForm({ sortie }: Props) {
 
         {participants.length < remaining && (
           <button type="button" onClick={addParticipant} className="text-coral-600 hover:text-coral-700 mt-3 text-sm font-semibold">
-            + Ajouter un participant
+            {t("booking.ajouter_participant", locale)}
           </button>
         )}
       </div>
 
       <div className="border-t border-stone-100 pt-6">
-        <span className="text-ink text-sm font-medium">Vos coordonnées</span>
+        <span className="text-ink text-sm font-medium">{t("booking.vos_coordonnees", locale)}</span>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <input
             required
-            placeholder="Votre nom"
+            placeholder={t("booking.votre_nom", locale)}
             value={bookerName}
             onChange={(e) => setBookerName(e.target.value)}
             className={inputClass}
@@ -201,14 +202,14 @@ export default function BookingForm({ sortie }: Props) {
           <input
             required
             type="email"
-            placeholder="Votre e-mail"
+            placeholder={t("booking.votre_email", locale)}
             value={bookerEmail}
             onChange={(e) => setBookerEmail(e.target.value)}
             className={inputClass}
           />
         </div>
         <input
-          placeholder="Votre téléphone (facultatif)"
+          placeholder={t("booking.votre_telephone_facultatif", locale)}
           value={bookerPhone}
           onChange={(e) => setBookerPhone(e.target.value)}
           className={`${inputClass} mt-3`}
@@ -222,21 +223,19 @@ export default function BookingForm({ sortie }: Props) {
           onChange={(e) => setConsent(e.target.checked)}
           className="text-coral-600 mt-1 h-4 w-4 shrink-0 rounded border-stone-300 focus:outline-none"
         />
-        <span className="text-ink-soft">
-          J&rsquo;accepte que ces informations soient utilisées pour traiter ma réservation.
-        </span>
+        <span className="text-ink-soft">{t("booking.consentement", locale)}</span>
       </label>
 
       {error && <p className="text-coral-600 text-sm font-medium">{error}</p>}
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-stone-100 pt-6">
-        <span className="font-display text-ink text-2xl">{formatPrice(amount)}</span>
+        <span className="font-display text-ink text-2xl">{formatPrice(amount, locale)}</span>
         <button
           type="submit"
           disabled={submitting}
           className="bg-coral-500 text-paper shadow-[0_6px_20px_-6px_rgb(255,90,60,0.55)] hover:bg-coral-600 focus-visible:outline-coral-600 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {submitting ? "Redirection vers le paiement…" : "Payer et réserver"}
+          {submitting ? t("booking.redirection", locale) : t("booking.payer_reserver", locale)}
         </button>
       </div>
     </form>

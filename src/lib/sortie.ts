@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n";
+
 import type { SortieSummary, Difficulty, SortieStatus } from "./sanity/types";
 
 /**
@@ -25,13 +27,52 @@ export function getDaysCount(startDate: string, endDate?: string): number {
   return Math.round((end.getTime() - start.getTime()) / 86_400_000) + 1;
 }
 
-export const STATUS_LABELS: Record<SortieStatus, string> = {
-  upcoming: "À venir",
-  completed: "Terminée",
-  cancelled: "Annulée",
+/** 1 → "1 jour" · 3 → "3 jours" (badge de durée sur les cartes Sortie). */
+export function formatDaysCount(days: number, locale: Locale = "fr"): string {
+  if (locale === "en") return days === 1 ? "1 day" : `${days} days`;
+  return days === 1 ? "1 jour" : `${days} jours`;
+}
+
+const REMAINING_UNIT: Record<Locale, (n: number) => string> = {
+  fr: (n) => (n === 1 ? "place" : "places"),
+  en: (n) => (n === 1 ? "spot" : "spots"),
 };
 
-export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
-  beginner: "Débutant",
-  confirmed: "Confirmé",
+const FULL_LABEL: Record<Locale, string> = { fr: "Complet", en: "Full" };
+
+/**
+ * Centralise le libellé "places restantes" affiché sur les cartes/détails
+ * de sortie et dans le calendrier interactif. Avec `max`, ajoute le total
+ * ("3 places restantes sur 6" / "3 of 6 spots left").
+ */
+export function formatRemainingPlaces(remaining: number, locale: Locale = "fr", max?: number): string {
+  if (remaining <= 0) return FULL_LABEL[locale];
+  const unit = REMAINING_UNIT[locale](remaining);
+  if (locale === "en") {
+    return max !== undefined ? `${remaining} of ${max} ${unit} left` : `${remaining} ${unit} left`;
+  }
+  const suffix = remaining === 1 ? "restante" : "restantes";
+  return max !== undefined
+    ? `${remaining} ${unit} ${suffix} sur ${max}`
+    : `${remaining} ${unit} ${suffix}`;
+}
+
+const STATUS_LABELS: Record<Locale, Record<SortieStatus, string>> = {
+  fr: { upcoming: "À venir", completed: "Terminée", cancelled: "Annulée" },
+  en: { upcoming: "Upcoming", completed: "Past", cancelled: "Cancelled" },
 };
+
+/** Remplace l'ancien objet `STATUS_LABELS` (défaut "fr" pour compatibilité — voir README §18). */
+export function getStatusLabel(status: SortieStatus, locale: Locale = "fr"): string {
+  return STATUS_LABELS[locale][status];
+}
+
+const DIFFICULTY_LABELS: Record<Locale, Record<Difficulty, string>> = {
+  fr: { beginner: "Débutant", confirmed: "Confirmé" },
+  en: { beginner: "Beginner", confirmed: "Experienced" },
+};
+
+/** Remplace l'ancien objet `DIFFICULTY_LABELS` (défaut "fr" pour compatibilité — voir README §18). */
+export function getDifficultyLabel(difficulty: Difficulty, locale: Locale = "fr"): string {
+  return DIFFICULTY_LABELS[locale][difficulty];
+}

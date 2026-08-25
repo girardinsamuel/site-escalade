@@ -1,8 +1,10 @@
+import { getRelativeLocaleUrl } from "astro:i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { expandDateRange, getMonthGrid, type CalendarDay } from "@/lib/calendar";
 import { formatDateRange } from "@/lib/format";
-import { DIFFICULTY_LABELS } from "@/lib/sortie";
+import { t, type Locale } from "@/lib/i18n";
+import { formatRemainingPlaces, getDifficultyLabel } from "@/lib/sortie";
 import type { Difficulty } from "@/lib/sanity/types";
 
 /**
@@ -28,6 +30,7 @@ interface SortieEvent {
 
 interface Props {
   sorties: SortieEvent[];
+  locale: Locale;
 }
 
 interface PopoverPosition {
@@ -36,10 +39,17 @@ interface PopoverPosition {
   openUpward: boolean;
 }
 
-const WEEKDAYS = ["L", "M", "M", "J", "V", "S", "D"];
+const WEEKDAYS: Record<Locale, string[]> = {
+  fr: ["L", "M", "M", "J", "V", "S", "D"],
+  en: ["M", "T", "W", "T", "F", "S", "S"],
+};
 
-function monthLabel(year: number, month: number): string {
-  return new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" }).format(new Date(year, month, 1));
+const INTL_LOCALE: Record<Locale, string> = { fr: "fr-FR", en: "en-US" };
+
+function monthLabel(year: number, month: number, locale: Locale): string {
+  return new Intl.DateTimeFormat(INTL_LOCALE[locale], { month: "long", year: "numeric" }).format(
+    new Date(year, month, 1),
+  );
 }
 
 function ChevronIcon({ direction }: { direction: "left" | "right" }) {
@@ -67,6 +77,7 @@ function MonthGrid({
   eventsByDay,
   selectedIso,
   onDayClick,
+  locale,
   className = "",
 }: {
   year: number;
@@ -75,15 +86,16 @@ function MonthGrid({
   eventsByDay: Map<string, SortieEvent[]>;
   selectedIso: string | null;
   onDayClick: (iso: string, target: HTMLButtonElement) => void;
+  locale: Locale;
   className?: string;
 }) {
   const days = useMemo<CalendarDay[]>(() => getMonthGrid(year, month, today), [year, month, today]);
 
   return (
     <section className={className}>
-      <h3 className="text-ink text-center text-sm font-semibold capitalize">{monthLabel(year, month)}</h3>
+      <h3 className="text-ink text-center text-sm font-semibold capitalize">{monthLabel(year, month, locale)}</h3>
       <div className="text-stone-500 mt-3 grid grid-cols-7 text-center text-xs">
-        {WEEKDAYS.map((label, i) => (
+        {WEEKDAYS[locale].map((label, i) => (
           <div key={i}>{label}</div>
         ))}
       </div>
@@ -132,7 +144,7 @@ function MonthGrid({
   );
 }
 
-function SortiePopoverCard({ sortie }: { sortie: SortieEvent }) {
+function SortiePopoverCard({ sortie, locale }: { sortie: SortieEvent; locale: Locale }) {
   return (
     <div className="flex gap-3 p-3">
       <img
@@ -145,26 +157,24 @@ function SortiePopoverCard({ sortie }: { sortie: SortieEvent }) {
       <div className="min-w-0 flex-1">
         <p className="font-display text-ink truncate text-sm font-medium leading-snug">{sortie.title}</p>
         <p className="text-stone-500 mt-0.5 text-xs">
-          {formatDateRange(sortie.startDate, sortie.endDate)} · {sortie.location}
+          {formatDateRange(sortie.startDate, sortie.endDate, locale)} · {sortie.location}
         </p>
-        <p className="text-stone-500 mt-0.5 text-xs">{DIFFICULTY_LABELS[sortie.difficulty]}</p>
+        <p className="text-stone-500 mt-0.5 text-xs">{getDifficultyLabel(sortie.difficulty, locale)}</p>
         <p className={["mt-1 text-xs font-semibold", sortie.full ? "text-red-600" : "text-teal-600"].join(" ")}>
-          {sortie.full
-            ? "Complet"
-            : `${sortie.remainingPlaces} place${sortie.remainingPlaces > 1 ? "s" : ""} restante${sortie.remainingPlaces > 1 ? "s" : ""}`}
+          {formatRemainingPlaces(sortie.remainingPlaces, locale)}
         </p>
         <div className="mt-2.5 flex flex-wrap gap-2">
           <a
-            href={`/aventures/sortie/${sortie.slug}`}
+            href={getRelativeLocaleUrl(locale, `/aventures/sortie/${sortie.slug}`)}
             className="text-ink border-ink/15 hover:border-ink rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors"
           >
-            Plus d&rsquo;infos
+            {t("calendar.plus_infos", locale)}
           </a>
           <a
-            href={`/contact?sujet=${encodeURIComponent(sortie.title)}`}
+            href={getRelativeLocaleUrl(locale, `/contact?sujet=${encodeURIComponent(sortie.title)}`)}
             className="bg-coral-500 text-paper hover:bg-coral-600 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors"
           >
-            Réserver
+            {t("sortie.reserver", locale)}
           </a>
         </div>
       </div>
@@ -172,7 +182,7 @@ function SortiePopoverCard({ sortie }: { sortie: SortieEvent }) {
   );
 }
 
-export default function SortiesCalendar({ sorties }: Props) {
+export default function SortiesCalendar({ sorties, locale }: Props) {
   const today = useMemo(() => new Date(), []);
   const [cursor, setCursor] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
   const [selectedIso, setSelectedIso] = useState<string | null>(null);
@@ -266,7 +276,7 @@ export default function SortiesCalendar({ sorties }: Props) {
       <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:text-left">
         {/* Sur mobile, le mois affiché est déjà répété dans l'en-tête de la grille (MonthGrid) — inutile ici. */}
         <p className="font-display text-ink hidden text-lg capitalize sm:block">
-          {monthLabel(months[0].year, months[0].month)} — {monthLabel(months[1].year, months[1].month)}
+          {monthLabel(months[0].year, months[0].month, locale)} — {monthLabel(months[1].year, months[1].month, locale)}
         </p>
 
         <div className="flex w-full items-center sm:w-auto">
@@ -276,25 +286,25 @@ export default function SortiesCalendar({ sorties }: Props) {
               onClick={goToToday}
               className="text-ink border-ink/15 hover:border-coral-500 hover:text-coral-600 hidden h-9 items-center rounded-full border-2 px-4 text-sm font-medium transition-colors sm:mr-2 sm:inline-flex"
             >
-              Aujourd&rsquo;hui
+              {t("calendar.aujourdhui", locale)}
             </button>
           )}
           <button
             type="button"
             onClick={() => shiftMonths(-1)}
-            aria-label="Mois précédent"
+            aria-label={t("calendar.mois_precedent", locale)}
             className="bg-coral-500 text-paper hover:bg-coral-600 mr-2 flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-3 transition-colors sm:mr-1 sm:h-9 sm:w-9 sm:flex-none sm:p-0"
           >
             <ChevronIcon direction="left" />
-            <span className="text-sm font-medium sm:hidden">Mois précédent</span>
+            <span className="text-sm font-medium sm:hidden">{t("calendar.mois_precedent", locale)}</span>
           </button>
           <button
             type="button"
             onClick={() => shiftMonths(1)}
-            aria-label="Mois suivant"
+            aria-label={t("calendar.mois_suivant", locale)}
             className="bg-coral-500 text-paper hover:bg-coral-600 flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-3 transition-colors sm:h-9 sm:w-9 sm:flex-none sm:p-0"
           >
-            <span className="text-sm font-medium sm:hidden">Mois suivant</span>
+            <span className="text-sm font-medium sm:hidden">{t("calendar.mois_suivant", locale)}</span>
             <ChevronIcon direction="right" />
           </button>
         </div>
@@ -310,6 +320,7 @@ export default function SortiesCalendar({ sorties }: Props) {
             eventsByDay={eventsByDay}
             selectedIso={selectedIso}
             onDayClick={handleDayClick}
+            locale={locale}
             // Un seul mois affiché sur mobile (le courant) — les deux dès `sm:`.
             className={index === 1 ? "hidden sm:block" : ""}
           />
@@ -320,7 +331,7 @@ export default function SortiesCalendar({ sorties }: Props) {
         <div
           id="sortie-popover"
           role="dialog"
-          aria-label="Détail de la sortie"
+          aria-label={t("calendar.detail_sortie", locale)}
           className="bg-paper ring-black/5 absolute z-20 w-72 divide-y divide-stone-100 rounded-2xl shadow-xl ring-1"
           style={{
             top: popoverPos.top,
@@ -329,7 +340,7 @@ export default function SortiesCalendar({ sorties }: Props) {
           }}
         >
           {selectedEvents.map((sortie) => (
-            <SortiePopoverCard key={sortie.slug} sortie={sortie} />
+            <SortiePopoverCard key={sortie.slug} sortie={sortie} locale={locale} />
           ))}
         </div>
       )}

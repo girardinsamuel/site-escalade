@@ -1,10 +1,14 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale } from "@/lib/i18n";
 import { getSiteSettings } from "@/lib/sanity/queries";
 
-const siteSettings = await getSiteSettings();
+const locale = resolveLocale(Astro.currentLocale);
+const siteSettings = await getSiteSettings(locale);
 ---
 
 <BaseLayout title="Mentions légales" description="Mentions légales du site.">
@@ -60,7 +64,7 @@ const siteSettings = await getSiteSettings();
         <h2>Qualifications professionnelles</h2>
         <p>
           Les diplômes et qualifications mentionnés sur le site sont détaillés sur la page{" "}
-          <a href="/qui-suis-je">Qui suis-je</a>.
+          <a href={getRelativeLocaleUrl(locale, "/qui-suis-je")}>Qui suis-je</a>.
         </p>
       </div>
     </Container>

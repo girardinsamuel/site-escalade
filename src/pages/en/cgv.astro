@@ -1,0 +1,355 @@
+---
+// Copie traduite de src/pages/cgv.astro pour la route anglaise — voir la
+// note équivalente dans src/pages/en/mentions-legales.astro. ⚠️ Traduction
+// de confort, non-officielle et NON relue par un juriste anglophone : le
+// français reste expressément la langue de référence pour le règlement de
+// tout litige (voir Article 12 ci-dessous, repris tel quel). À faire
+// relire par un professionnel avant mise en ligne, comme la version
+// française (dont elle reprend fidèlement la structure).
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale } from "@/lib/i18n";
+import { getSiteSettings } from "@/lib/sanity/queries";
+
+const locale = resolveLocale(Astro.currentLocale);
+const siteSettings = await getSiteSettings(locale);
+---
+
+<BaseLayout
+  title="Terms and conditions"
+  description="Terms and conditions of sale for climbing, multi-pitch and via ferrata guiding services."
+>
+  <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-16 sm:pb-16 lg:pb-24">
+    <Container class="max-w-3xl">
+      <h1 class="font-display text-ink text-3xl sm:text-4xl">Terms and conditions</h1>
+
+      <div class="prose prose-lg mt-8">
+        <p>
+          <em>
+            Page to be completed with real information before launch — bracketed fields are
+            structural examples, not real information. This is a courtesy translation of the
+            French terms and conditions (based on the SNAPEC / MAIDAIS instructor T&Cs template,
+            May 2022 version); it has not been reviewed by an English-speaking legal
+            professional. The French version remains the legally authoritative reference (see
+            Article 12) and should itself be reviewed by SNAPEC or a legal professional before
+            publication, notably Articles 2, 4, 5, 10 and 12.
+          </em>
+        </p>
+
+        <p>
+          These terms and conditions (the "<strong>Terms and Conditions</strong>") apply to the
+          sale of "<strong>Activity/Activities</strong>" / "<strong>Service(s)</strong>" by
+          [First name Last name], hereinafter the "<strong>Instructor</strong>", domiciled at
+          {siteSettings?.address ?? "[address]"}, under SIRET no. [SIRET], reachable by e-mail at
+          contact@ecole-verticale.com, by phone/WhatsApp at 07 52 67 32 34, and via this website,
+          for the benefit of any individual acting as a consumer, hereinafter the
+          "<strong>Client(s)</strong>".
+        </p>
+        <p>
+          Booking an Activity offered by the Instructor implies knowledge and unconditional
+          acceptance of these Terms and Conditions. They do not cover relationships between
+          professionals, nor services falling under the package travel and linked travel
+          arrangements provisions of the French tourism code.
+        </p>
+
+        <h2>Article 1 — Definition of the service</h2>
+        <p>
+          The Instructor provides supervision, instruction and coaching services for climbing,
+          multi-pitch climbing, traditional climbing and via ferrata, and related activities.
+          The Instructor holds a valid French State Diploma ("Diplôme d'État") — Climbing,
+          Sports Improvement specialisation, outdoor environments option.
+        </p>
+        <p>
+          These Terms and Conditions cover only the sale of these activities and related
+          activities, excluding any other paid transport, accommodation, catering or equipment
+          rental service.
+        </p>
+        <p>
+          Depending on where the service takes place, transport may be offered incidentally,
+          within the seating limits of the Instructor's vehicle; this service is not billed
+          separately, and not using it does not entitle the Client to any price adjustment. The
+          Instructor is not responsible for vehicles left parked during the service.
+        </p>
+
+        <h2>Article 2 — Sale of the Activity and booking terms</h2>
+        <p>This website offers two service formats, bookable under distinct terms:</p>
+        <ul>
+          <li>
+            <strong>Scheduled group trips</strong>, with a fixed date and limited spots, either
+            individually (the Client books a spot at the displayed individual rate) or as a{" "}
+            <strong>private booking</strong> (a group buys out all remaining spots at a flat
+            rate — offered only as long as no other booking has been registered for that trip);
+          </li>
+          <li>
+            <strong>Custom services</strong> (courses, introductory sessions, training), whose
+            precise characteristics and final price are set through direct discussion with the
+            Instructor.
+          </li>
+        </ul>
+        <p>
+          For trips open to online booking, the Client pays the full rate by card at the time of
+          booking, via a secure payment page (Stripe). This payment, made with full knowledge of
+          the Activity's characteristics and price, constitutes the Client's firm and final
+          acceptance of the booking.
+        </p>
+
+        <div class="not-prose my-6 rounded-md border border-coral-500/30 bg-coral-50 px-4 py-3 text-sm text-coral-700">
+          <p class="font-semibold uppercase tracking-wide text-xs mb-1">Decision to confirm — deposit vs. down payment</p>
+          <p>
+            Full online payment is here characterised as a payment constituting firm agreement
+            (comparable to a non-refundable down payment/"acompte" under French law), rather
+            than a refundable deposit/"arrhes" — absent any statement to the contrary, French
+            law presumes by default that a sum paid in advance constitutes "arrhes", which would
+            let the Client withdraw by simply forfeiting the sum paid. Confirm this choice
+            before publication: it determines the regime applicable to Client cancellations
+            (Article 5).
+          </p>
+        </div>
+
+        <p>
+          For custom services and any request made via the contact form or WhatsApp, the booking
+          becomes effective once the Instructor has expressly agreed on the Activity's
+          characteristics and price, and payment of the agreed amounts has been made under the
+          terms specified by the Instructor to the Client.
+        </p>
+        <p>
+          Distance selling, without the Client's physical presence (website, e-mail, WhatsApp,
+          phone): before any order, the Instructor provides the Client with contractual
+          information in a way that allows it to be kept and reproduced. For online bookings,
+          the Instructor displays the wording "order with an obligation to pay", specifies the
+          accepted payment methods and the languages offered for concluding the contract, and
+          acknowledges receipt of the order by confirming the booking details on screen and then
+          by e-mail.
+        </p>
+
+        <h2>Article 3 — Right of withdrawal</h2>
+        <p>
+          The Client is informed that, in accordance with Article L. 221-28 of the French
+          Consumer Code, the provision of leisure services to be supplied on a specific date is
+          among the services for which the right of withdrawal does not apply. Booking an
+          Activity is therefore firm and final upon confirmation, subject to Article 5 below.
+        </p>
+
+        <h2>Article 4 — Price, additional costs, payment, complaints</h2>
+        <p>
+          The price corresponds to the Instructor's fee for the sole supervision service for the
+          Activity, excluding any other service (VAT not applicable, Art. 293 B of the French
+          General Tax Code).
+        </p>
+        <p>
+          It takes into account industry practice, the number of participants, their technical
+          and physical level, and the characteristics of the intended objective. The price shown
+          for a group trip corresponds to the individual rate owed by each participant; the
+          private-booking rate, when offered, is a flat fee covering all remaining spots, to be
+          split between the group's participants.
+        </p>
+        <p>
+          Any additional costs incurred by the Activity (access fees, ski lifts, third-party
+          equipment rental, transport, accommodation, meals…) are borne and paid directly by the
+          Client(s), unless the Instructor explicitly states otherwise.
+        </p>
+        <p>
+          <strong>Payment methods:</strong> online by card for trips open to booking (secure
+          payment, no card data is retained by the Instructor); bank transfer, cash or cheque
+          for quoted custom services, under terms agreed with the Instructor.
+        </p>
+        <p>
+          <strong>Complaints:</strong> any complaint must be sent by e-mail to
+          contact@ecole-verticale.com or via the site's contact form, no later than one month
+          after the event giving rise to the request.
+        </p>
+
+        <h2>Article 5 — Modification or cancellation of the Activity</h2>
+        <p>
+          Outdoor activities are subject to hazards linked to weather conditions, terrain
+          conditions, crowding, and the participants' experience, technical ability and physical
+          fitness. To ensure the safety of people and property, the Activity may be cancelled,
+          postponed or modified by the Instructor at any time, before, at the start of, or
+          during its execution.
+        </p>
+        <p>
+          <strong>Modification by the Instructor:</strong> should the route or objective be
+          modified during the Activity for safety reasons, the originally agreed price remains
+          due, and the Client is not entitled to any compensation.
+        </p>
+        <p>
+          <strong>Cancellation by the Instructor:</strong> if the minimum number of participants
+          required for a group trip is not reached, or if safety conditions do not allow the
+          Activity to take place, the Instructor informs the Client(s) and fully refunds the
+          amounts paid, unless the Client agrees to a postponement instead.
+        </p>
+
+        <div class="not-prose my-6 rounded-md border border-coral-500/30 bg-coral-50 px-4 py-3 text-sm text-coral-700">
+          <p class="font-semibold uppercase tracking-wide text-xs mb-1">To complete — Client cancellation scale</p>
+          <p class="mb-2">
+            The site does not currently automate any self-service refunds (a cancellation is
+            handled manually: Stripe refund, Studio update). Choose and complete a scale before
+            publication — for example, as an indication:
+          </p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>More than 30 days before the Activity: full refund, excluding costs already incurred by the Instructor;</li>
+            <li>Between 30 and 4 days before the Activity: [X]% of the price due;</li>
+            <li>Less than 4 days before the Activity: the full price is due.</li>
+          </ul>
+          <p class="mt-2">This scale must be consistent with the qualification chosen in Article 2 (deposit vs. down payment).</p>
+        </div>
+
+        <h2>Article 6 — Technical, physical prerequisites and medical history</h2>
+        <p>
+          Technical, physical or experience-related prerequisites may condition the Client's
+          access to the Activity — they are specified, where applicable, on the relevant service
+          or trip page. A Client who wrongly claims to meet these prerequisites, and whose
+          technical, physical or experience level is lower than declared, bears full
+          responsibility for any resulting consequences.
+        </p>
+        <p>
+          Participation requires good general physical fitness (special cases, please contact us
+          beforehand), equipment suited to the day's conditions, good behaviour towards other
+          participants and the Instructor, and compliance with the instructions given.
+        </p>
+        <p>
+          The Client must inform the Instructor of any health issue, medical history, ongoing
+          treatment, or particular apprehension (vertigo, history of an accident…) likely to
+          affect the proper conduct of the Activity.
+        </p>
+
+        <h2>Article 7 — Conduct and organisation of the Activity</h2>
+        <p>
+          <strong>Timing:</strong> the Client agrees to be punctual for the communicated meeting
+          times. Lateness may lead to the Activity being modified; if the Client is absent at
+          the start of the service or during its execution, for whatever reason, the price is
+          not refunded and the service is not rescheduled.
+        </p>
+        <p>
+          <strong>Group size:</strong> a maximum number of participants is set for each group
+          trip (shown on the site as remaining spots); a minimum number may also be required for
+          the trip to take place, see Article 5.
+        </p>
+        <p>
+          <strong>Behaviour:</strong> the Instructor reserves the right to exclude at any time
+          anyone whose behaviour disrupts the supervision. An exclusion does not give rise to any
+          compensation or refund.
+        </p>
+        <p>
+          <strong>Personal belongings:</strong> the Instructor accepts no liability for damage to
+          or loss of phones, cameras, or any item sensitive to impact, cold, heat or water, which
+          must be adequately protected by their owner.
+        </p>
+
+        <h2>Article 8 — Equipment</h2>
+        <p>
+          <strong>Group equipment:</strong> the price includes the group and safety equipment
+          needed for supervision (ropes, anchors, belay equipment).
+        </p>
+        <p>
+          <strong>Personal equipment:</strong> unless stated otherwise, the Client provides their
+          own technical and safety equipment suited to the Activity (harness, helmet, climbing
+          shoes depending on the activity), in accordance with the instructions given before the
+          Activity. The Client is solely responsible for their equipment and any resulting
+          damage, to themselves or to a third party.
+        </p>
+        <p>
+          Where available, the Instructor may provide the Client with some or all of the
+          required personal equipment; the Client then agrees to wear and use it throughout the
+          Activity, unless the Instructor expressly states otherwise.
+        </p>
+
+        <h2>Article 9 — Liability — specific environment</h2>
+        <p>
+          Climbing, multi-pitch climbing, traditional climbing and via ferrata take place in a
+          specific natural environment, which carries objective and unpredictable risks
+          (rockfall, changing weather conditions, exposure). Supervision by the Instructor does
+          not eliminate these natural risks; the participant is aware of them and accepts them.
+        </p>
+        <p>
+          The Instructor is bound by a best-efforts safety obligation, not an obligation of
+          result. The Instructor uses every means available — including calling off the
+          Activity — to ensure the participant's safety with care and diligence; the participant
+          retains an active role in carrying out the Activity, watches over their own safety and
+          that of others, and follows the safety rules and instructions given by the Instructor.
+        </p>
+
+        <h2>Article 10 — Insurance and rescue</h2>
+        <p>
+          The Instructor holds professional civil liability insurance covering damage resulting
+          from their actions as a professional, including search, rescue and repatriation costs:
+          group "Civil Liability" insurance policy no. 675047304, covering outdoor climbing, via
+          ferrata, via corda and multi-pitch climbing, taken out with AN3S, domiciled at 47B rue
+          Gambetta, 71120 Charolles, France.
+        </p>
+        <p>
+          This insurance does not replace the Client's individual civil liability insurance for
+          damage they cause to themselves or to third parties, nor the consequences of an
+          external natural event. It is the Client's(s') responsibility to hold individual civil
+          liability insurance for climbing and mountain sports, including, where possible,
+          assistance, search, rescue and repatriation cover ("Individual Accident" guarantees).
+        </p>
+
+        <div class="not-prose my-6 rounded-md border border-coral-500/30 bg-coral-50 px-4 py-3 text-sm text-coral-700">
+          <p class="font-semibold uppercase tracking-wide text-xs mb-1">To complete</p>
+          <p>
+            Specify whether you offer Clients supplementary insurance (a group policy taken out
+            by you), or whether you refer them to third-party bodies (FFME, FFCAM, day/annual
+            insurance) — this list is not exhaustive.
+          </p>
+        </div>
+
+        <h2>Article 11 — Right to image</h2>
+        <p>
+          The Client authorises the Instructor to use, without limitation and for promotional
+          and commercial purposes, by way of reproduction, representation or adaptation, images
+          (photos and videos) taken during the supervised Activity, unless the Client explicitly
+          states otherwise before the start of the Activity.
+        </p>
+        <p>
+          The legal representatives of a minor Client grant the Instructor the same authorisation
+          to use that minor's images, under the same conditions.
+        </p>
+
+        <h2>Article 12 — Dispute resolution and governing law</h2>
+        <p>
+          The Client(s) and the Instructor favour an amicable settlement of any dispute and,
+          failing that, resort to mediation with the competent consumer mediator, whose contact
+          details are: La Société Médiation Professionnelle (SMP) —
+          www.mediateur-consommation-smp.fr — Alteritae, 5 rue Salvaing, 12000 Rodez, France.
+        </p>
+        <p>
+          <strong>
+            The reference language for resolving any dispute is French. The courts with
+            jurisdiction over the Instructor's registered address have sole jurisdiction.
+          </strong>{" "}
+          (This is the operative clause of the French original; this English page is a courtesy
+          translation only.)
+        </p>
+
+        <h2>Article 13 — Personal data (GDPR)</h2>
+        <p>
+          As part of a booking, the Instructor collects the following information: name, e-mail
+          address, phone number, and number of participants in the Activity. For an online
+          payment, card data is processed directly by the payment provider (Stripe) and neither
+          passes through nor is retained by the Instructor.
+        </p>
+        <p>
+          This data is used exclusively to manage the booking, communicate about the Activity,
+          and comply with the Instructor's accounting and legal obligations. It is not shared
+          with third parties for commercial purposes, and is kept for [duration — e.g. 5 years,
+          or the legal retention period for accounting invoices].
+        </p>
+        <p>
+          In accordance with the General Data Protection Regulation, the Client has the right to
+          access, rectify, erase and restrict the processing of their data. To exercise this
+          right, they may contact contact@ecole-verticale.com. Details of the processing carried
+          out by this site are available in the{" "}
+          <a href={getRelativeLocaleUrl(locale, "/politique-de-confidentialite")}>privacy policy</a>.
+        </p>
+        <p>
+          If disagreement persists after contacting the Instructor, the Client may lodge a
+          complaint with the CNIL (cnil.fr), the French data protection authority.
+        </p>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

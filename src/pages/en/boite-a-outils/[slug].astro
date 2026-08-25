@@ -1,0 +1,67 @@
+---
+// Copie de src/pages/boite-a-outils/[slug].astro pour la route anglaise —
+// voir la note équivalente dans src/pages/en/qui-suis-je.astro (README
+// §18). Route dynamique : getStaticPaths() dupliqué tel quel.
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import ArticleContent from "@/components/articles/ArticleContent.astro";
+import ArticleHeader from "@/components/articles/ArticleHeader.astro";
+import Gallery from "@/components/ui/Gallery.astro";
+import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
+import JsonLd from "@/components/seo/JsonLd.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
+import { socialImageUrl } from "@/lib/sanity/image";
+import { getArticleBySlug, getArticleSlugs } from "@/lib/sanity/queries";
+
+export async function getStaticPaths() {
+  const slugs = await getArticleSlugs("boite-a-outils");
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const locale = resolveLocale(Astro.currentLocale);
+const article = await getArticleBySlug(slug, locale);
+
+if (!article) {
+  return Astro.redirect(getRelativeLocaleUrl(locale, "/boite-a-outils"), 404);
+}
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: article.title,
+  description: article.excerpt,
+  image: socialImageUrl(article.coverImage),
+  datePublished: article.publishedAt,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+};
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.excerpt}
+  seo={article.seo}
+  image={article.coverImage}
+>
+  <Fragment slot="head">
+    <JsonLd data={articleJsonLd} />
+  </Fragment>
+
+  <article>
+    <ArticleHeader article={article} />
+    <ArticleContent article={article} />
+  </article>
+
+  {
+    article.gallery && article.gallery.length > 0 && (
+      <Section tone="dim">
+        <Container>
+          <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("common.en_images", locale)}</h2>
+          <Gallery images={article.gallery} class="mt-10" />
+        </Container>
+      </Section>
+    )
+  }
+</BaseLayout>

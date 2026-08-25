@@ -6,6 +6,7 @@ import JsonLd from "@/components/seo/JsonLd.astro";
 import FloatingWhatsAppButton from "@/components/ui/FloatingWhatsAppButton.astro";
 import { getSiteSettings } from "@/lib/sanity/queries";
 import { resolveSeo } from "@/lib/seo";
+import { resolveLocale, t } from "@/lib/i18n";
 import type { SanityImage, Seo } from "@/lib/sanity/types";
 
 interface Props {
@@ -19,7 +20,8 @@ interface Props {
 
 const { title, description, seo, image, heroHeader = false } = Astro.props;
 
-const siteSettings = await getSiteSettings();
+const locale = resolveLocale(Astro.currentLocale);
+const siteSettings = await getSiteSettings(locale);
 
 const resolved = resolveSeo({
   fallbackTitle: title,
@@ -47,7 +49,7 @@ const organizationJsonLd = {
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -79,7 +81,7 @@ const organizationJsonLd = {
       href="#main-content"
       class="focus:bg-ink focus:text-paper sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:px-4 focus:py-2"
     >
-      Aller au contenu principal
+      {t("layout.skip_link", locale)}
     </a>
 
     <Header siteSettings={siteSettings} theme={heroHeader ? "light" : "dark"} />

@@ -1,5 +1,6 @@
 ---
 import ActivityCard from "@/components/activities/ActivityCard.astro";
+import { resolveLocale, t } from "@/lib/i18n";
 import type { ActivitySummary } from "@/lib/sanity/types";
 
 interface Props {
@@ -7,7 +8,8 @@ interface Props {
   emptyMessage?: string;
 }
 
-const { activities, emptyMessage = "Aucune activité à afficher pour le moment." } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const { activities, emptyMessage = t("activites.empty", locale) } = Astro.props;
 ---
 
 {

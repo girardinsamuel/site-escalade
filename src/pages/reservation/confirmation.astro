@@ -1,17 +1,21 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import Button from "@/components/ui/Button.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
 
 // Page statique volontairement simple : la confirmation réelle (statut
 // "paid", places incrémentées, e-mail envoyé) est actée par le webhook
 // Stripe (src/pages/api/stripe/webhook.ts), pas par cette redirection —
 // un visiteur peut fermer l'onglet avant d'y arriver, ce serait quand même
 // bien confirmé côté serveur.
+const locale = resolveLocale(Astro.currentLocale);
 ---
 
-<BaseLayout title="Réservation confirmée" description="Votre réservation a bien été enregistrée.">
+<BaseLayout title={t("reservation.confirmation_title", locale)} description={t("reservation.confirmation_meta", locale)}>
   <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-20">
     <Container class="flex max-w-xl flex-col items-center text-center">
       <span class="bg-teal-100 text-teal-600 flex h-14 w-14 items-center justify-center rounded-full">
@@ -19,12 +23,11 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
           <path d="M20 6 9 17l-5-5" />
         </svg>
       </span>
-      <h1 class="font-display text-ink mt-6 text-3xl sm:text-4xl">Réservation confirmée</h1>
+      <h1 class="font-display text-ink mt-6 text-3xl sm:text-4xl">{t("reservation.confirmation_title", locale)}</h1>
       <p class="text-ink-soft mt-4">
-        Merci ! Votre paiement a bien été reçu et votre place est réservée. Vous allez recevoir un e-mail de
-        confirmation avec tous les détails.
+        {t("reservation.confirmation_body", locale)}
       </p>
-      <Button href="/calendrier" class="mt-8">Voir le calendrier</Button>
+      <Button href={getRelativeLocaleUrl(locale, "/calendrier")} class="mt-8">{t("reservation.voir_calendrier", locale)}</Button>
     </Container>
   </Section>
 </BaseLayout>

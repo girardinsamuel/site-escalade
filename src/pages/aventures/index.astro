@@ -4,27 +4,29 @@ import SortieCard from "@/components/sorties/SortieCard.astro";
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
 import { getArticles, getCompletedSorties } from "@/lib/sanity/queries";
 
-const [sorties, articles] = await Promise.all([getCompletedSorties(), getArticles("aventures")]);
+const locale = resolveLocale(Astro.currentLocale);
+const [sorties, articles] = await Promise.all([getCompletedSorties(locale), getArticles("aventures", locale)]);
 ---
 
 <BaseLayout
-  title="Aventures"
-  description="Le récit des sorties passées et quelques carnets de route."
+  title={t("aventures.title", locale)}
+  description={t("aventures.meta_description", locale)}
 >
   <Section tone="paper" class="pt-28 sm:pt-28 lg:pt-28 pb-8 sm:pb-8 lg:pb-8">
     <Container>
-      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">Aventures</h1>
+      <h1 class="font-display text-ink max-w-2xl text-4xl sm:text-5xl">{t("aventures.title", locale)}</h1>
       <p class="text-ink-soft mt-4 max-w-xl text-lg">
-        Le récit en images des dernières sorties, et quelques carnets de route.
+        {t("aventures.intro", locale)}
       </p>
     </Container>
   </Section>
 
   <Section tone="paper" class="pt-0 sm:pt-0 lg:pt-0">
     <Container>
-      <h2 class="font-display text-ink text-2xl sm:text-3xl">Dernières sorties</h2>
+      <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("aventures.dernieres_sorties", locale)}</h2>
       {
         sorties.length > 0 ? (
           <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -33,7 +35,7 @@ const [sorties, articles] = await Promise.all([getCompletedSorties(), getArticle
             ))}
           </div>
         ) : (
-          <p class="text-ink-soft mt-6">Aucune sortie passée à afficher pour le moment.</p>
+          <p class="text-ink-soft mt-6">{t("aventures.empty", locale)}</p>
         )
       }
     </Container>
@@ -43,7 +45,7 @@ const [sorties, articles] = await Promise.all([getCompletedSorties(), getArticle
     articles.length > 0 && (
       <Section tone="dim">
         <Container>
-          <h2 class="font-display text-ink text-2xl sm:text-3xl">Articles</h2>
+          <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("aventures.articles", locale)}</h2>
           <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {articles.map((article) => (
               <ArticleCard article={article} />

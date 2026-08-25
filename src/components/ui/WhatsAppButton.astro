@@ -1,4 +1,5 @@
 ---
+import { resolveLocale, t } from "@/lib/i18n";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 /**
@@ -17,6 +18,7 @@ interface Props {
 }
 
 const { message, label, class: className, size = "md" } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
 const href = getWhatsAppUrl(message);
 const iconOnly = !label;
 
@@ -32,7 +34,7 @@ const iconSize = size === "sm" ? "h-[1.1rem] w-[1.1rem]" : "h-5 w-5";
   href={href}
   target="_blank"
   rel="noopener noreferrer"
-  aria-label={iconOnly ? "Contacter sur WhatsApp" : undefined}
+  aria-label={iconOnly ? t("whatsapp.contacter_sur", locale) : undefined}
   class:list={[
     "inline-flex items-center justify-center rounded-full font-semibold transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]",
     "bg-[#25D366] text-white shadow-[0_6px_20px_-6px_rgba(37,211,102,0.55)] hover:bg-[#1ebe5b]",

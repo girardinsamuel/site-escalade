@@ -1,6 +1,7 @@
 ---
 import Badge from "@/components/ui/Badge.astro";
-import { DIFFICULTY_LABELS } from "@/lib/sortie";
+import { resolveLocale } from "@/lib/i18n";
+import { getDifficultyLabel } from "@/lib/sortie";
 import type { Difficulty } from "@/lib/sanity/types";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { difficulty } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
 ---
 
-<Badge tone="stone">{DIFFICULTY_LABELS[difficulty]}</Badge>
+<Badge tone="stone">{getDifficultyLabel(difficulty, locale)}</Badge>

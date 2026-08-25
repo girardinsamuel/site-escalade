@@ -1,0 +1,502 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+# Navigation principale (src/lib/nav.ts)
+msgid "nav.activites"
+msgstr "Activities"
+
+msgid "nav.calendrier"
+msgstr "Trip calendar"
+
+msgid "nav.qui_suis_je"
+msgstr "About me"
+
+msgid "nav.aventures"
+msgstr "Adventures"
+
+msgid "nav.boite_a_outils"
+msgstr "Toolbox"
+
+# Libellés du footer (colonne "Liens") — plus descriptifs que le header
+msgid "footer.nav.activites"
+msgstr "Activities offered"
+
+msgid "footer.nav.aventures"
+msgstr "Latest adventures"
+
+# Layout global (src/layouts/BaseLayout.astro)
+msgid "layout.skip_link"
+msgstr "Skip to main content"
+
+# Header (src/components/layout/Header.astro)
+msgid "header.nav_principale"
+msgstr "Main navigation"
+
+msgid "header.nav_mobile"
+msgstr "Mobile navigation"
+
+msgid "header.contactez_moi"
+msgstr "Contact me"
+
+msgid "header.ouvrir_menu"
+msgstr "Open menu"
+
+# Page Qui suis-je (src/pages/qui-suis-je.astro)
+msgid "about.title_fallback"
+msgstr "About me"
+
+msgid "about.not_configured"
+msgstr "This page hasn't been filled in yet in Sanity Studio."
+
+msgid "about.engagement_syndical"
+msgstr "Union involvement"
+
+# Libellés réutilisés sur plusieurs pages
+msgid "common.en_images"
+msgstr "In pictures"
+
+msgid "common.decouvrir"
+msgstr "Discover"
+
+msgid "common.telecharger_sur"
+msgstr "Download on the"
+
+# Page d'accueil (src/pages/index.astro, src/pages/en/index.astro)
+msgid "home.title_fallback"
+msgstr "Climbing instructor in the great outdoors"
+
+msgid "home.not_configured"
+msgstr "The homepage content hasn't been filled in yet in Sanity Studio."
+
+msgid "home.prochaines_sorties"
+msgstr "Upcoming trips"
+
+msgid "home.voir_calendrier"
+msgstr "View calendar →"
+
+msgid "home.activites_a_decouvrir"
+msgstr "Activities to discover"
+
+msgid "home.cta_heading"
+msgstr "Want to climb together? Let's talk about your project."
+
+msgid "home.nos_activites"
+msgstr "Our activities"
+
+msgid "home.questions_frequentes"
+msgstr "Frequently asked questions"
+
+msgid "home.voir_toutes_questions"
+msgstr "See all questions →"
+
+msgid "home.epi_heading_line1"
+msgstr "Looking for a PPE management tool?"
+
+msgid "home.epi_description"
+msgstr "A simple, practical app built for the field, made by a climbing instructor."
+
+# Page Activités (src/pages/activites/index.astro)
+msgid "activites.title"
+msgstr "Activities"
+
+msgid "activites.description"
+msgstr "Three ways to approach the cliff and the mountains, from a first contact with rock to committing routes."
+
+msgid "activites.empty"
+msgstr "No activities to show at the moment."
+
+# Page détail Activité (src/pages/activites/[slug].astro + composants activities/*)
+msgid "activity.cest_quoi"
+msgstr "What is it?"
+
+msgid "activity.remonter"
+msgstr "Back to top"
+
+msgid "activity.je_vous_propose"
+msgstr "What I offer"
+
+msgid "activity.autre_chose"
+msgstr "Want to learn something else, at a different location or in a different format? No problem!"
+
+msgid "activity.discutons_en"
+msgstr "Let's talk!"
+
+msgid "common.voir_plus"
+msgstr "See more →"
+
+# Bouton WhatsApp (src/components/ui/WhatsAppButton.astro, FloatingWhatsAppButton.astro)
+msgid "whatsapp.contacter_sur"
+msgstr "Contact on WhatsApp"
+
+msgid "whatsapp.contactez_moi_sur"
+msgstr "Contact me on WhatsApp"
+
+msgid "whatsapp.contactez_moi"
+msgstr "Contact me"
+
+msgid "whatsapp.demander_infos"
+msgstr "Ask a question"
+
+# Page détail Prestation (src/pages/prestations/[slug].astro + composants services/*)
+msgid "service.informations_pratiques"
+msgstr "Practical information"
+
+msgid "service.lieux_possibles"
+msgstr "Possible locations"
+
+msgid "service.niveau"
+msgstr "Level"
+
+msgid "service.effectif"
+msgstr "Group size"
+
+msgid "service.duree"
+msgstr "Duration"
+
+msgid "service.depart_assure"
+msgstr "Guaranteed to run from {count} people"
+
+msgid "service.tarif_individuel"
+msgstr "Individual rate"
+
+msgid "service.tarif_groupe"
+msgstr "Group rate (per person)"
+
+msgid "service.me_contacter_reserver"
+msgstr "Contact me to book"
+
+msgid "service.empty"
+msgstr "No offerings to show at the moment."
+
+msgid "service.prochaines_sorties"
+msgstr "Upcoming trips"
+
+msgid "service.deroule"
+msgstr "Itinerary"
+
+# Détails Sortie (src/components/sorties/SortieDetails.astro)
+msgid "sortie.dates"
+msgstr "Dates"
+
+msgid "sortie.lieu"
+msgstr "Location"
+
+msgid "sortie.tarif"
+msgstr "Price"
+
+msgid "sortie.places"
+msgstr "Spots"
+
+msgid "sortie.statut"
+msgstr "Status"
+
+msgid "sortie.depart_assure_statut"
+msgstr "Guaranteed to run"
+
+msgid "sortie.en_attente_confirmation"
+msgstr "Pending confirmation ({registered}/{threshold} registered)"
+
+msgid "sortie.reserver"
+msgstr "Book"
+
+msgid "sortie.complet_message"
+msgstr "This trip is unfortunately full. Get in touch to plan a new date soon!"
+
+msgid "sortie.contactez_nous"
+msgstr "Contact us"
+
+msgid "sortie.annulee_message"
+msgstr "This trip has been cancelled."
+
+# Cartes Sortie (SortieCard.astro, SortieCardWide.astro)
+msgid "sortie.voir_autres_dates"
+msgstr "See other dates"
+
+msgid "sortie.dates_futures"
+msgstr "Future dates"
+
+# Page Aventures (src/pages/aventures/index.astro)
+msgid "aventures.title"
+msgstr "Adventures"
+
+msgid "aventures.meta_description"
+msgstr "A look back at past trips, and a few field notes."
+
+msgid "aventures.intro"
+msgstr "A visual look back at recent trips, and a few field notes."
+
+msgid "aventures.dernieres_sorties"
+msgstr "Latest trips"
+
+msgid "aventures.empty"
+msgstr "No past trips to show at the moment."
+
+msgid "aventures.articles"
+msgstr "Articles"
+
+# Page Calendrier (src/pages/calendrier.astro)
+msgid "calendrier.title"
+msgstr "Calendar"
+
+msgid "calendrier.meta_description"
+msgstr "Upcoming guided trips, dates, locations and available spots."
+
+msgid "calendrier.intro"
+msgstr "Upcoming guided trips. Sign-ups happen through direct contact."
+
+msgid "calendrier.sorties_programmees"
+msgstr "Scheduled trips"
+
+msgid "calendrier.empty_title"
+msgstr "No trips scheduled at the moment"
+
+msgid "calendrier.empty_body"
+msgstr "The calendar is updated regularly — check back soon, or get in touch to arrange a custom trip."
+
+msgid "common.me_contacter_fleche"
+msgstr "Contact me →"
+
+# Page Réserver (src/pages/aventures/sortie/[slug]/reserver.astro)
+msgid "reserver.retour"
+msgstr "← Back to the trip"
+
+msgid "reserver.prefixe"
+msgstr "Book:"
+
+msgid "reserver.titre_page_prefixe"
+msgstr "Book —"
+
+msgid "reserver.paiement_securise"
+msgstr "Secure payment via Stripe. You'll receive a confirmation e-mail once payment is validated."
+
+# Calendrier interactif (src/components/react/SortiesCalendar.tsx)
+msgid "calendar.aujourdhui"
+msgstr "Today"
+
+msgid "calendar.mois_precedent"
+msgstr "Previous month"
+
+msgid "calendar.mois_suivant"
+msgstr "Next month"
+
+msgid "calendar.plus_infos"
+msgstr "More info"
+
+msgid "calendar.detail_sortie"
+msgstr "Trip details"
+
+# Formulaire de réservation (src/components/react/BookingForm.tsx)
+msgid "booking.formule"
+msgstr "Plan"
+
+msgid "booking.rejoindre"
+msgstr "Join ({price}/person)"
+
+msgid "booking.privatiser"
+msgstr "Book privately ({price})"
+
+msgid "booking.participants"
+msgstr "Participants"
+
+msgid "booking.prenom"
+msgstr "First name"
+
+msgid "booking.nom"
+msgstr "Last name"
+
+msgid "booking.telephone_facultatif"
+msgstr "Phone (optional)"
+
+msgid "booking.retirer"
+msgstr "Remove"
+
+msgid "booking.ajouter_participant"
+msgstr "+ Add a participant"
+
+msgid "booking.vos_coordonnees"
+msgstr "Your details"
+
+msgid "booking.votre_nom"
+msgstr "Your name"
+
+msgid "booking.votre_email"
+msgstr "Your e-mail"
+
+msgid "booking.votre_telephone_facultatif"
+msgstr "Your phone (optional)"
+
+msgid "booking.consentement"
+msgstr "I agree that this information may be used to process my booking."
+
+msgid "booking.payer_reserver"
+msgstr "Pay and book"
+
+msgid "booking.redirection"
+msgstr "Redirecting to payment…"
+
+msgid "booking.erreur_nom_email"
+msgstr "Please provide your name and e-mail."
+
+msgid "booking.erreur_participants"
+msgstr "Please provide the first and last name of each participant."
+
+msgid "booking.erreur_consentement"
+msgstr "Please agree to the use of this information to process your booking."
+
+msgid "booking.erreur_generique"
+msgstr "Something went wrong. Please try again."
+
+msgid "booking.erreur_serveur"
+msgstr "Could not reach the server. Please try again."
+
+# Galerie photo / Lightbox (src/components/ui/Gallery.astro, react/Lightbox.tsx)
+msgid "gallery.agrandir_photo"
+msgstr "Enlarge photo: {alt}"
+
+msgid "lightbox.fermer"
+msgstr "Close"
+
+msgid "lightbox.photo_precedente"
+msgstr "Previous photo"
+
+msgid "lightbox.photo_suivante"
+msgstr "Next photo"
+
+# Page Boîte à outils (src/pages/boite-a-outils/index.astro)
+msgid "boite_a_outils.title"
+msgstr "Toolbox"
+
+msgid "boite_a_outils.meta_description"
+msgstr "Tips, tutorials, quick how-tos and advice — handy to prep a trip or refresh your memory after a course."
+
+msgid "boite_a_outils.empty"
+msgstr "Nothing to show yet — check back soon."
+
+# Page FAQ (src/pages/faq.astro)
+msgid "faq.title_fallback"
+msgstr "Frequently asked questions"
+
+msgid "faq.not_configured"
+msgstr "This page hasn't been filled in yet in Sanity Studio."
+
+# Page Contact (src/pages/contact.astro)
+msgid "contact.title"
+msgstr "Contact"
+
+msgid "contact.meta_description"
+msgstr "A question, a trip or course you'd like to plan? Get in touch."
+
+msgid "contact.intro"
+msgstr "A question, a trip or course you'd like to plan? Write to me, I reply within the day!"
+
+msgid "contact.succes"
+msgstr "Your message has been sent, thank you! I'll get back to you shortly."
+
+msgid "contact.erreur"
+msgstr "Something went wrong. Check the form fields or write to me directly by e-mail."
+
+msgid "contact.nom"
+msgstr "Name"
+
+msgid "contact.email"
+msgstr "E-mail"
+
+msgid "contact.telephone_facultatif"
+msgstr "Phone"
+
+msgid "contact.facultatif"
+msgstr "(optional)"
+
+msgid "contact.sujet"
+msgstr "Subject"
+
+msgid "contact.sujet_placeholder"
+msgstr "E.g. Cliff discovery course for 2 people"
+
+msgid "contact.message"
+msgstr "Message"
+
+msgid "contact.consentement"
+msgstr "I agree that the information entered in this form may be used to reply to me. It is neither kept beyond processing the request, nor shared with third parties."
+
+msgid "contact.envoyer"
+msgstr "Send message"
+
+msgid "contact.coordonnees"
+msgstr "Contact details"
+
+msgid "contact.voir_profil"
+msgstr "View profile"
+
+msgid "contact.via_whatsapp"
+msgstr "Via WhatsApp"
+
+msgid "contact.corriger_champs"
+msgstr "Please correct the fields indicated below."
+
+msgid "contact.erreur_generique"
+msgstr "Something went wrong. Please try again."
+
+msgid "contact.erreur_envoi"
+msgstr "Could not send the message right now. Please try again."
+
+# Pages Réservation confirmée/annulée (src/pages/reservation/*.astro)
+msgid "reservation.annulee_title"
+msgstr "Booking cancelled"
+
+msgid "reservation.annulee_meta"
+msgstr "The payment was cancelled."
+
+msgid "reservation.annulee_heading"
+msgstr "Payment cancelled"
+
+msgid "reservation.annulee_body"
+msgstr "No payment was made, your spot has not been booked. You can try again whenever you like."
+
+msgid "reservation.retour_calendrier"
+msgstr "Back to the calendar"
+
+msgid "reservation.confirmation_title"
+msgstr "Booking confirmed"
+
+msgid "reservation.confirmation_meta"
+msgstr "Your booking has been recorded."
+
+msgid "reservation.confirmation_body"
+msgstr "Thank you! Your payment has been received and your spot is booked. You'll receive a confirmation e-mail with all the details."
+
+msgid "reservation.voir_calendrier"
+msgstr "View the calendar"
+
+# Footer (src/components/layout/Footer.astro)
+msgid "footer.liens"
+msgstr "Links"
+
+msgid "footer.comment_me_contacter"
+msgstr "How to reach me?"
+
+msgid "footer.infos_utiles"
+msgstr "Useful info"
+
+msgid "footer.mentions_legales"
+msgstr "Legal notice"
+
+msgid "footer.cgv"
+msgstr "Terms and conditions"
+
+msgid "footer.politique_confidentialite"
+msgstr "Privacy policy"
+
+msgid "footer.partenaires"
+msgstr "Partners"
+
+msgid "footer.decouvrir_epi"
+msgstr "Discover EPI Tranquille"
+
+msgid "footer.decouvrir_snapec"
+msgstr "Discover SNAPEC"
+
+msgid "footer.tous_droits_reserves"
+msgstr "All rights reserved."

@@ -1,11 +1,14 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import ActivityIcon from "@/components/activities/ActivityIcon.astro";
 import Badge from "@/components/ui/Badge.astro";
 import Button from "@/components/ui/Button.astro";
 import DifficultyBadge from "@/components/sorties/DifficultyBadge.astro";
 import ServiceIcon from "@/components/services/ServiceIcon.astro";
 import { formatDateRange } from "@/lib/format";
-import { getDaysCount, getRemainingPlaces, isFull } from "@/lib/sortie";
+import { resolveLocale, t } from "@/lib/i18n";
+import { formatDaysCount, formatRemainingPlaces, getDaysCount, getRemainingPlaces, isFull } from "@/lib/sortie";
 import type { SortieSummary } from "@/lib/sanity/types";
 
 interface Props {
@@ -15,10 +18,11 @@ interface Props {
 }
 
 const { sortie, id } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
 const remaining = getRemainingPlaces(sortie);
 const full = isFull(sortie);
 const days = getDaysCount(sortie.startDate, sortie.endDate);
-const detailUrl = `/aventures/sortie/${sortie.slug}`;
+const detailUrl = getRelativeLocaleUrl(locale, `/aventures/sortie/${sortie.slug}`);
 ---
 
 <!--
@@ -42,7 +46,7 @@ const detailUrl = `/aventures/sortie/${sortie.slug}`;
         <div class="flex items-center gap-2">
           <h3 class="font-display text-ink line-clamp-2 text-lg leading-snug">{sortie.title}</h3>
           <div class="hidden shrink-0 gap-1.5 sm:flex">
-            <Badge tone="stone">{days} jour{days > 1 ? "s" : ""}</Badge>
+            <Badge tone="stone">{formatDaysCount(days, locale)}</Badge>
             <DifficultyBadge difficulty={sortie.difficulty} />
           </div>
         </div>
@@ -60,18 +64,14 @@ const detailUrl = `/aventures/sortie/${sortie.slug}`;
             <rect x="4" y="5" width="16" height="15" rx="2.5" />
             <path d="M8 3v4M16 3v4M4 9.5h16" />
           </svg>
-          {formatDateRange(sortie.startDate, sortie.endDate)}
+          {formatDateRange(sortie.startDate, sortie.endDate, locale)}
         </p>
         <p class="text-ink-soft mt-1 flex items-center gap-1.5 truncate text-sm">
           <ServiceIcon name="location" class="text-coral-500 h-4 w-4 shrink-0" />
           {sortie.location}
         </p>
         <p class:list={["mt-1 text-sm font-semibold", full ? "text-red-600" : "text-teal-600"]}>
-          {
-            full
-              ? "Complet"
-              : `${remaining} place${remaining > 1 ? "s" : ""} restante${remaining > 1 ? "s" : ""}`
-          }
+          {formatRemainingPlaces(remaining, locale)}
         </p>
       </div>
     </a>
@@ -80,11 +80,11 @@ const detailUrl = `/aventures/sortie/${sortie.slug}`;
       {
         full ? (
           <Button href={detailUrl} variant="secondary" size="sm" class="w-full sm:w-auto">
-            Dates futures
+            {t("sortie.dates_futures", locale)}
           </Button>
         ) : (
           <Button href={detailUrl} variant="primary" size="sm" class="w-full sm:w-auto !shadow-none">
-            Réserver
+            {t("sortie.reserver", locale)}
           </Button>
         )
       }

@@ -119,21 +119,26 @@ async function run() {
   await upsert({
     _id: "activity-escalade",
     _type: "activity",
-    title: "Escalade",
+    // Champs `{ fr, en }` — voir la note équivalente dans la boucle
+    // Prestations plus bas.
+    title: { fr: "Escalade" },
     slug: { current: "escalade" },
-    shortDescription:
-      "Découvrir l'escalade en falaise, du premier contact avec le rocher à l'autonomie.",
-    description: [
-      ...pt(
-        "L'escalade en falaise est le meilleur point d'entrée dans la grimpe en milieu naturel : elle permet d'apprendre les bases de la sécurité, de la gestuelle et de la lecture de voie dans un cadre encadré et progressif.",
-        "Du baudrier à la tête de cordée, chaque séance est adaptée au niveau et aux objectifs du groupe.",
-      ),
-      ...bulletList(
-        "Encadrement en petit groupe, du baudrier à la tête de cordée",
-        "Matériel technique fourni",
-        "Sites adaptés à tous les niveaux, du débutant au confirmé",
-      ),
-    ],
+    shortDescription: {
+      fr: "Découvrir l'escalade en falaise, du premier contact avec le rocher à l'autonomie.",
+    },
+    description: {
+      fr: [
+        ...pt(
+          "L'escalade en falaise est le meilleur point d'entrée dans la grimpe en milieu naturel : elle permet d'apprendre les bases de la sécurité, de la gestuelle et de la lecture de voie dans un cadre encadré et progressif.",
+          "Du baudrier à la tête de cordée, chaque séance est adaptée au niveau et aux objectifs du groupe.",
+        ),
+        ...bulletList(
+          "Encadrement en petit groupe, du baudrier à la tête de cordée",
+          "Matériel technique fourni",
+          "Sites adaptés à tous les niveaux, du débutant au confirmé",
+        ),
+      ],
+    },
     minPrice: 35,
     coverImage: await image("activity-escalade-cover", "Falaise d'escalade en lumière du matin"),
     textureImage: await image("activity-escalade-texture", "Texture de roche calcaire"),
@@ -146,21 +151,24 @@ async function run() {
   await upsert({
     _id: "activity-grande-voie",
     _type: "activity",
-    title: "Grande voie",
+    title: { fr: "Grande voie" },
     slug: { current: "grande-voie" },
-    shortDescription:
-      "Courses en plusieurs longueurs sur du terrain d'aventure, pour grimper en cordée autonome, du relais à la lecture d'itinéraire.",
-    description: [
-      ...pt(
-        "La grande voie demande une gestion de cordée plus poussée : relais, communication, lecture du terrain sur plusieurs longueurs d'escalade.",
-        "Ces sorties s'adressent aux grimpeurs souhaitant progresser vers plus d'engagement, à leur rythme et en toute sécurité.",
-      ),
-      ...bulletList(
-        "Progression vers l'autonomie sur plusieurs longueurs",
-        "Gestion de cordée et de relais",
-        "Courses choisies selon la météo et le niveau du groupe",
-      ),
-    ],
+    shortDescription: {
+      fr: "Courses en plusieurs longueurs sur du terrain d'aventure, pour grimper en cordée autonome, du relais à la lecture d'itinéraire.",
+    },
+    description: {
+      fr: [
+        ...pt(
+          "La grande voie demande une gestion de cordée plus poussée : relais, communication, lecture du terrain sur plusieurs longueurs d'escalade.",
+          "Ces sorties s'adressent aux grimpeurs souhaitant progresser vers plus d'engagement, à leur rythme et en toute sécurité.",
+        ),
+        ...bulletList(
+          "Progression vers l'autonomie sur plusieurs longueurs",
+          "Gestion de cordée et de relais",
+          "Courses choisies selon la météo et le niveau du groupe",
+        ),
+      ],
+    },
     minPrice: 130,
     coverImage: await image(
       "activity-grandevoie-cover",
@@ -174,21 +182,24 @@ async function run() {
   await upsert({
     _id: "activity-trad",
     _type: "activity",
-    title: "Trad / coinceurs",
+    title: { fr: "Trad / coinceurs" },
     slug: { current: "trad" },
-    shortDescription:
-      "Escalade traditionnelle et pose de protections amovibles (friends, coinceurs), pour grimper en autonomie sur le terrain d'aventure.",
-    description: [
-      ...pt(
-        "L'escalade traditionnelle (« trad ») consiste à poser ses propres protections amovibles au fur et à mesure de la progression, sans équipement fixe en place.",
-        "C'est une pratique exigeante en technique et en jugement, qui s'apprend progressivement, protection après protection.",
-      ),
-      ...bulletList(
-        "Pose et retrait de protections amovibles (friends, coinceurs)",
-        "Lecture de la roche et choix des points d'assurage",
-        "Progression encadrée, à son rythme",
-      ),
-    ],
+    shortDescription: {
+      fr: "Escalade traditionnelle et pose de protections amovibles (friends, coinceurs), pour grimper en autonomie sur le terrain d'aventure.",
+    },
+    description: {
+      fr: [
+        ...pt(
+          "L'escalade traditionnelle (« trad ») consiste à poser ses propres protections amovibles au fur et à mesure de la progression, sans équipement fixe en place.",
+          "C'est une pratique exigeante en technique et en jugement, qui s'apprend progressivement, protection après protection.",
+        ),
+        ...bulletList(
+          "Pose et retrait de protections amovibles (friends, coinceurs)",
+          "Lecture de la roche et choix des points d'assurage",
+          "Progression encadrée, à son rythme",
+        ),
+      ],
+    },
     minPrice: 150,
     coverImage: await image("activity-trad-cover", "Grimpeur posant une protection amovible"),
     textureImage: await image("activity-trad-texture", "Texture de roche grès"),
@@ -199,20 +210,23 @@ async function run() {
   await upsert({
     _id: "activity-via-ferrata",
     _type: "activity",
-    title: "Via Ferrata",
+    title: { fr: "Via Ferrata" },
     slug: { current: "via-ferrata" },
-    shortDescription:
-      "Parcours équipés en falaise, accessibles en famille comme entre sportifs confirmés.",
-    description: [
-      ...pt(
-        "La via ferrata permet de découvrir la verticalité sur des parcours équipés, avec un encadrement qui s'adapte au niveau de chacun — des familles aux amateurs de sensations.",
-      ),
-      ...bulletList(
-        "Parcours accessibles dès 8 ans",
-        "Matériel fourni (baudrier, longe, casque)",
-        "Encadrement adapté aux familles comme aux sportifs confirmés",
-      ),
-    ],
+    shortDescription: {
+      fr: "Parcours équipés en falaise, accessibles en famille comme entre sportifs confirmés.",
+    },
+    description: {
+      fr: [
+        ...pt(
+          "La via ferrata permet de découvrir la verticalité sur des parcours équipés, avec un encadrement qui s'adapte au niveau de chacun — des familles aux amateurs de sensations.",
+        ),
+        ...bulletList(
+          "Parcours accessibles dès 8 ans",
+          "Matériel fourni (baudrier, longe, casque)",
+          "Encadrement adapté aux familles comme aux sportifs confirmés",
+        ),
+      ],
+    },
     minPrice: 40,
     coverImage: await image("activity-viaferrata-cover", "Parcours de via ferrata en paroi"),
     textureImage: await image("activity-viaferrata-texture", "Texture de roche conglomérat"),
@@ -225,20 +239,23 @@ async function run() {
   await upsert({
     _id: "activity-formations-clubs",
     _type: "activity",
-    title: "Formations clubs",
+    title: { fr: "Formations clubs" },
     slug: { current: "formations-clubs" },
-    shortDescription:
-      "Encadrement et formation pour les clubs et associations : perfectionnement technique, préparation à l'encadrement, journées à la carte.",
-    description: [
-      ...pt(
-        "En complément des sorties individuelles, ces journées s'adressent aux clubs et associations qui souhaitent faire progresser leurs adhérents ou préparer l'encadrement de futures sorties.",
-      ),
-      ...bulletList(
-        "Séances adaptées au niveau et aux objectifs du club",
-        "Contenu personnalisable : technique, sécurité, encadrement",
-        "Intervention sur le site du club ou en falaise",
-      ),
-    ],
+    shortDescription: {
+      fr: "Encadrement et formation pour les clubs et associations : perfectionnement technique, préparation à l'encadrement, journées à la carte.",
+    },
+    description: {
+      fr: [
+        ...pt(
+          "En complément des sorties individuelles, ces journées s'adressent aux clubs et associations qui souhaitent faire progresser leurs adhérents ou préparer l'encadrement de futures sorties.",
+        ),
+        ...bulletList(
+          "Séances adaptées au niveau et aux objectifs du club",
+          "Contenu personnalisable : technique, sécurité, encadrement",
+          "Intervention sur le site du club ou en falaise",
+        ),
+      ],
+    },
     minPrice: 250,
     coverImage: await image(
       "activity-formationsclubs-cover",
@@ -431,7 +448,10 @@ async function run() {
     await upsert({
       _id: s._id,
       _type: "service",
-      title: s.title,
+      // Champs `{ fr, en }` (localeString/localeText/localeBlockContent) —
+      // seul le français est peuplé par les données de démo, l'anglais se
+      // remplit à la main dans le Studio (voir README §18).
+      title: { fr: s.title },
       slug: { current: s.slug },
       activity: ref(s.activity),
       locations: s.locations,
@@ -442,9 +462,9 @@ async function run() {
       maxDurationDays: s.maxDurationDays,
       minIndividualPrice: s.minIndividualPrice,
       ...(s.minGroupPrice && { minGroupPrice: s.minGroupPrice }),
-      shortDescription: s.shortDescription,
-      description: pt(s.shortDescription),
-      ...(s.planning && { planning: s.planning }),
+      shortDescription: { fr: s.shortDescription },
+      description: { fr: pt(s.shortDescription) },
+      ...(s.planning && { planning: { fr: s.planning } }),
       coverImage: await image(s.image, s.title),
     });
   }
@@ -581,7 +601,9 @@ async function run() {
     await upsert({
       _id: s._id,
       _type: "sortie",
-      title: s.title,
+      // Champs `{ fr, en }` — voir la note équivalente dans la boucle
+      // Prestations ci-dessus.
+      title: { fr: s.title },
       slug: { current: s.slug },
       status: s.status,
       activity: ref(s.activity),
@@ -598,8 +620,8 @@ async function run() {
         minParticipantsForConfirmed: s.minParticipantsForConfirmed,
       }),
       ...(s.privateGroupPrice !== undefined && { privateGroupPrice: s.privateGroupPrice }),
-      shortDescription: s.shortDescription,
-      description: pt(s.shortDescription),
+      shortDescription: { fr: s.shortDescription },
+      description: { fr: pt(s.shortDescription) },
       coverImage: await image(s.image, s.title),
       ...(s.gallery && { gallery: await Promise.all(s.gallery.map((g) => image(g, s.title))) }),
     });
@@ -690,11 +712,11 @@ async function run() {
       _id: a._id,
       _type: "article",
       section: a.section ?? "aventures",
-      title: a.title,
+      title: { fr: a.title },
       slug: { current: a.slug },
       publishedAt: a.publishedAt,
-      excerpt: a.excerpt,
-      content: a.body,
+      excerpt: { fr: a.excerpt },
+      content: { fr: a.body },
       coverImage: await image(a.image, a.title),
     });
   }
@@ -710,43 +732,48 @@ async function run() {
     instagram: "https://www.instagram.com/",
     address: "Massif de la Chartreuse, Isère",
     defaultSeo: {
-      metaDescription:
-        "Cours et stages d'escalade, grande voie et via ferrata en petit groupe, encadrés par un moniteur diplômé.",
+      metaDescription: {
+        fr: "Cours et stages d'escalade, grande voie et via ferrata en petit groupe, encadrés par un moniteur diplômé.",
+      },
     },
   });
 
   await upsert({
     _id: "home",
     _type: "home",
-    heroTitle: "Grimper, apprendre, progresser — en pleine nature",
-    heroSubtitle:
-      "Escalade, grande voie et via ferrata encadrées en petit groupe, du premier contact avec le rocher aux courses engagées.",
+    heroTitle: { fr: "Grimper, apprendre, progresser — en pleine nature" },
+    heroSubtitle: {
+      fr: "Escalade, grande voie et via ferrata encadrées en petit groupe, du premier contact avec le rocher aux courses engagées.",
+    },
     heroImage: await image("home-hero", "Grimpeur en falaise au lever du jour"),
     featuredServices: [
       "service-stage-decouverte-falaise",
       "service-initiation-grande-voie",
       "service-decouverte-via-ferrata",
     ].map(ref),
-    ctaLabel: "Me contacter",
+    ctaLabel: { fr: "Me contacter" },
     ctaHref: "/contact",
   });
 
   await upsert({
     _id: "about",
     _type: "about",
-    title: "Qui suis-je",
-    introduction:
-      "Moniteur d'escalade, je partage mon temps entre la falaise et la montagne pour transmettre la grimpe dans les meilleures conditions de sécurité et de plaisir.",
+    title: { fr: "Qui suis-je" },
+    introduction: {
+      fr: "Moniteur d'escalade, je partage mon temps entre la falaise et la montagne pour transmettre la grimpe dans les meilleures conditions de sécurité et de plaisir.",
+    },
     portrait: await image("about-portrait", "Portrait du moniteur en falaise"),
-    biography: pt(
-      "[Contenu d'exemple à remplacer] Passionné de grimpe depuis toujours, j'ai fait de cette passion mon métier pour la transmettre au plus grand nombre, dans le respect du milieu naturel.",
-      "[Contenu d'exemple à remplacer] J'encadre des sorties et des stages toute l'année, pour tous les niveaux, seul ou en petit groupe.",
-    ),
+    biography: {
+      fr: pt(
+        "[Contenu d'exemple à remplacer] Passionné de grimpe depuis toujours, j'ai fait de cette passion mon métier pour la transmettre au plus grand nombre, dans le respect du milieu naturel.",
+        "[Contenu d'exemple à remplacer] J'encadre des sorties et des stages toute l'année, pour tous les niveaux, seul ou en petit groupe.",
+      ),
+    },
     qualifications: [
       "[Diplôme d'État Alpinisme-Escalade — exemple à remplacer]",
       "[Formation premiers secours en milieu isolé — exemple à remplacer]",
       "[Qualification complémentaire — exemple à remplacer]",
-    ],
+    ].map((text) => ({ fr: text })),
     gallery: [
       await image("about-1", "En cours d'encadrement sur une falaise"),
       await image("about-2", "En montagne lors d'une sortie encadrée"),
@@ -756,36 +783,46 @@ async function run() {
   await upsert({
     _id: "faq",
     _type: "faq",
-    title: "Questions fréquentes",
-    intro: "Les réponses aux questions les plus courantes avant de réserver une sortie ou un stage.",
+    title: { fr: "Questions fréquentes" },
+    intro: {
+      fr: "Les réponses aux questions les plus courantes avant de réserver une sortie ou un stage.",
+    },
     items: [
       {
         _key: "faq-niveau",
-        question: "Je n'ai jamais grimpé, puis-je participer ?",
-        answer: pt(
-          "[Contenu d'exemple à remplacer] Oui, la plupart des sorties et stages sont ouverts aux débutants. L'encadrement et le rythme s'adaptent au niveau du groupe.",
-        ),
+        question: { fr: "Je n'ai jamais grimpé, puis-je participer ?" },
+        answer: {
+          fr: pt(
+            "[Contenu d'exemple à remplacer] Oui, la plupart des sorties et stages sont ouverts aux débutants. L'encadrement et le rythme s'adaptent au niveau du groupe.",
+          ),
+        },
       },
       {
         _key: "faq-materiel",
-        question: "Faut-il avoir son propre matériel ?",
-        answer: pt(
-          "[Contenu d'exemple à remplacer] Non, le matériel technique (baudrier, casque, corde, chaussons) est fourni. Prévoyez simplement une tenue adaptée à la météo et de bonnes chaussures de marche.",
-        ),
+        question: { fr: "Faut-il avoir son propre matériel ?" },
+        answer: {
+          fr: pt(
+            "[Contenu d'exemple à remplacer] Non, le matériel technique (baudrier, casque, corde, chaussons) est fourni. Prévoyez simplement une tenue adaptée à la météo et de bonnes chaussures de marche.",
+          ),
+        },
       },
       {
         _key: "faq-annulation",
-        question: "Que se passe-t-il en cas de météo défavorable ?",
-        answer: pt(
-          "[Contenu d'exemple à remplacer] La sortie est reportée ou remplacée par une activité repli. Vous êtes prévenu·e au plus tard la veille.",
-        ),
+        question: { fr: "Que se passe-t-il en cas de météo défavorable ?" },
+        answer: {
+          fr: pt(
+            "[Contenu d'exemple à remplacer] La sortie est reportée ou remplacée par une activité repli. Vous êtes prévenu·e au plus tard la veille.",
+          ),
+        },
       },
       {
         _key: "faq-reservation",
-        question: "Comment réserver ma place ?",
-        answer: pt(
-          "[Contenu d'exemple à remplacer] Depuis la page d'une sortie ou d'une prestation, via le formulaire de contact, ou directement par WhatsApp.",
-        ),
+        question: { fr: "Comment réserver ma place ?" },
+        answer: {
+          fr: pt(
+            "[Contenu d'exemple à remplacer] Depuis la page d'une sortie ou d'une prestation, via le formulaire de contact, ou directement par WhatsApp.",
+          ),
+        },
       },
     ],
   });

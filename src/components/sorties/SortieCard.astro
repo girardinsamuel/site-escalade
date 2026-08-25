@@ -1,11 +1,14 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import ActivityIcon from "@/components/activities/ActivityIcon.astro";
 import Button from "@/components/ui/Button.astro";
 import DifficultyBadge from "@/components/sorties/DifficultyBadge.astro";
 import SortieStatus from "@/components/sorties/SortieStatus.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
 import { formatDateRange } from "@/lib/format";
-import { getRemainingPlaces, isFull } from "@/lib/sortie";
+import { resolveLocale, t } from "@/lib/i18n";
+import { formatRemainingPlaces, getRemainingPlaces, isFull } from "@/lib/sortie";
 import type { SortieSummary } from "@/lib/sanity/types";
 
 interface Props {
@@ -15,9 +18,10 @@ interface Props {
 }
 
 const { sortie, id } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
 const remaining = getRemainingPlaces(sortie);
 const full = isFull(sortie);
-const detailUrl = `/aventures/sortie/${sortie.slug}`;
+const detailUrl = getRelativeLocaleUrl(locale, `/aventures/sortie/${sortie.slug}`);
 ---
 
 <!--
@@ -50,14 +54,12 @@ const detailUrl = `/aventures/sortie/${sortie.slug}`;
     <div class:list={["p-4", sortie.status === "upcoming" && "pb-0"]}>
       <h3 class="font-display text-ink text-lg leading-snug">{sortie.title}</h3>
       <p class="mt-1 truncate text-sm text-stone-500">
-        {formatDateRange(sortie.startDate, sortie.endDate)} · {sortie.location}
+        {formatDateRange(sortie.startDate, sortie.endDate, locale)} · {sortie.location}
       </p>
       {
         sortie.status === "upcoming" && (
           <p class:list={["mt-2 text-sm font-semibold", full ? "text-red-600" : "text-teal-600"]}>
-            {full
-              ? "Complet"
-              : `${remaining} place${remaining > 1 ? "s" : ""} restante${remaining > 1 ? "s" : ""}`}
+            {formatRemainingPlaces(remaining, locale)}
           </p>
         )
       }
@@ -69,11 +71,11 @@ const detailUrl = `/aventures/sortie/${sortie.slug}`;
       <div class="p-4 pt-3">
         {full ? (
           <Button href={detailUrl} variant="secondary" size="sm" class="w-full">
-            Voir d&rsquo;autres dates
+            {t("sortie.voir_autres_dates", locale)}
           </Button>
         ) : (
           <Button href={detailUrl} variant="primary" size="sm" class="w-full !shadow-none">
-            Réserver
+            {t("sortie.reserver", locale)}
           </Button>
         )}
       </div>

@@ -15,32 +15,30 @@ export default defineType({
     defineField({
       name: "title",
       title: "Titre",
-      type: "string",
+      type: "localeString",
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "slug",
       title: "Slug (URL)",
       type: "slug",
-      description: "Utilisé dans l'adresse /activites/... — généré à partir du titre.",
-      options: { source: "title", maxLength: 96 },
+      description: "Utilisé dans l'adresse /activites/... — généré à partir du titre français, partagé entre les deux langues.",
+      options: { source: "title.fr", maxLength: 96 },
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "shortDescription",
       title: "Description courte",
       description: "Résumé affiché dans les listes et les cartes (1 à 2 phrases).",
-      type: "text",
-      rows: 2,
-      validation: (rule) => rule.required().max(220),
+      type: "localeText",
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "description",
       title: "Description complète",
       description:
         "Texte affiché sur la page de l'activité. Si rédigé sous forme de liste à puces, cette liste est aussi reprise (avec des coches) dans la section \"Nos activités\" de l'accueil.",
-      type: "array",
-      of: [{ type: "block" }],
+      type: "localeBlockContent",
     }),
     defineField({
       name: "textureImage",
@@ -89,6 +87,6 @@ export default defineType({
     },
   ],
   preview: {
-    select: { title: "title", media: "coverImage", subtitle: "shortDescription" },
+    select: { title: "title.fr", media: "coverImage", subtitle: "shortDescription.fr" },
   },
 });

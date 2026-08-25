@@ -13,15 +13,14 @@ export default defineType({
     defineField({
       name: "title",
       title: "Titre",
-      type: "string",
+      type: "localeString",
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "introduction",
       title: "Introduction",
       description: "Texte court affiché en tête de page.",
-      type: "text",
-      rows: 3,
+      type: "localeText",
     }),
     defineField({
       name: "portrait",
@@ -32,22 +31,20 @@ export default defineType({
     defineField({
       name: "biography",
       title: "Biographie",
-      type: "array",
-      of: [{ type: "block" }],
+      type: "localeBlockContent",
     }),
     defineField({
       name: "engagementSyndical",
       title: "Engagement syndical",
       description: "Affiché dans une section à part sur la page \"Qui suis-je\" si renseigné.",
-      type: "array",
-      of: [{ type: "block" }],
+      type: "localeBlockContent",
     }),
     defineField({
       name: "qualifications",
       title: "Diplômes et qualifications",
       description: "Une ligne par diplôme/qualification (ex. \"Brevet d'État d'escalade\").",
       type: "array",
-      of: [{ type: "string" }],
+      of: [{ type: "localeString" }],
     }),
     defineField({
       name: "gallery",
@@ -62,7 +59,7 @@ export default defineType({
     }),
   ],
   preview: {
-    select: { title: "title", media: "portrait" },
+    select: { title: "title.fr", media: "portrait" },
     prepare: ({ title, media }) => ({ title: title ?? "Qui suis-je", media }),
   },
 });

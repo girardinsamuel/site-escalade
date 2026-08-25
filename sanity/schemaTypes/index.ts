@@ -2,6 +2,9 @@ import { type SchemaTypeDefinition } from "sanity";
 
 import seo from "./objects/seo";
 import imageWithAlt from "./objects/imageWithAlt";
+import localeString from "./objects/localeString";
+import localeText from "./objects/localeText";
+import localeBlockContent from "./objects/localeBlockContent";
 import activity from "./activity";
 import service from "./service";
 import sortie from "./sortie";
@@ -16,6 +19,9 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   // Objets réutilisables
   seo,
   imageWithAlt,
+  localeString,
+  localeText,
+  localeBlockContent,
   // Collections
   activity,
   service,

@@ -1,4 +1,6 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
 import ServiceDetails from "@/components/services/ServiceDetails.astro";
 import ServiceHeader from "@/components/services/ServiceHeader.astro";
 import SortieCardWide from "@/components/sorties/SortieCardWide.astro";
@@ -7,6 +9,7 @@ import PortableText from "@/components/portabletext/PortableText.astro";
 import Container from "@/components/ui/Container.astro";
 import Section from "@/components/ui/Section.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { resolveLocale, t } from "@/lib/i18n";
 import { getServiceBySlug, getServiceSlugs, getUpcomingSortiesByActivity } from "@/lib/sanity/queries";
 
 export async function getStaticPaths() {
@@ -15,13 +18,14 @@ export async function getStaticPaths() {
 }
 
 const { slug } = Astro.params;
-const service = await getServiceBySlug(slug);
+const locale = resolveLocale(Astro.currentLocale);
+const service = await getServiceBySlug(slug, locale);
 
 if (!service) {
-  return Astro.redirect("/activites", 404);
+  return Astro.redirect(getRelativeLocaleUrl(locale, "/activites"), 404);
 }
 
-const upcomingSorties = await getUpcomingSortiesByActivity(service.activity._id);
+const upcomingSorties = await getUpcomingSortiesByActivity(service.activity._id, locale);
 ---
 
 <BaseLayout
@@ -41,7 +45,7 @@ const upcomingSorties = await getUpcomingSortiesByActivity(service.activity._id)
         {
           service.planning && (
             <div>
-              <h2 class="font-display text-ink text-2xl">Déroulé</h2>
+              <h2 class="font-display text-ink text-2xl">{t("service.deroule", locale)}</h2>
               <PortableText value={service.planning} class="prose prose-lg mt-4" />
             </div>
           )
@@ -56,7 +60,7 @@ const upcomingSorties = await getUpcomingSortiesByActivity(service.activity._id)
     service.gallery && service.gallery.length > 0 && (
       <Section tone="dim">
         <Container>
-          <h2 class="font-display text-ink text-2xl sm:text-3xl">En images</h2>
+          <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("common.en_images", locale)}</h2>
           <Gallery images={service.gallery} class="mt-10" />
         </Container>
       </Section>
@@ -68,9 +72,9 @@ const upcomingSorties = await getUpcomingSortiesByActivity(service.activity._id)
       <Section tone="paper" class="section-title-gap">
         <Container>
           <div class="flex items-end justify-between gap-4">
-            <h2 class="font-display text-ink text-2xl sm:text-3xl">Prochaines sorties</h2>
-            <a href="/calendrier" class="text-coral-600 hover:text-coral-700 text-sm font-medium">
-              Voir le calendrier →
+            <h2 class="font-display text-ink text-2xl sm:text-3xl">{t("service.prochaines_sorties", locale)}</h2>
+            <a href={getRelativeLocaleUrl(locale, "/calendrier")} class="text-coral-600 hover:text-coral-700 text-sm font-medium">
+              {t("home.voir_calendrier", locale)}
             </a>
           </div>
           <div class="mt-8 flex flex-col gap-4">
