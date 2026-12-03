@@ -34,13 +34,13 @@ const resolved = resolveSeo({
 const pageTitle =
   resolved.title === (siteSettings?.siteName ?? "")
     ? resolved.title
-    : `${resolved.title} — ${siteSettings?.siteName ?? "Moniteur d'escalade"}`;
+    : `${resolved.title} — ${siteSettings?.siteName ?? "L'Atelier Vertical"}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: siteSettings?.siteName ?? "Moniteur d'escalade",
+  name: siteSettings?.siteName ?? "L'Atelier Vertical",
   url: Astro.site?.toString(),
   ...(siteSettings?.email && { email: siteSettings.email }),
   ...(siteSettings?.phone && { telephone: siteSettings.phone }),

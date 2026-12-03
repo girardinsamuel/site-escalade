@@ -16,7 +16,7 @@ if (!projectId) {
 
 export default defineConfig({
   name: "site-escalade",
-  title: "Moniteur d'escalade — Studio",
+  title: "L'Atelier Vertical — Studio",
 
   projectId,
   dataset,

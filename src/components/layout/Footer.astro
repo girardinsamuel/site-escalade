@@ -22,7 +22,7 @@ const footerNavLinks = getNavLinks(locale);
   <Container class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-20">
     <div>
       <a href={getRelativeLocaleUrl(locale, "/")} class="font-display text-ink hover:text-coral-600 text-lg font-medium transition-colors">
-        {siteSettings?.siteName ?? "Moniteur d'escalade"}
+        {siteSettings?.siteName ?? "L'Atelier Vertical"}
       </a>
       {
         siteSettings?.address && (
@@ -132,7 +132,7 @@ const footerNavLinks = getNavLinks(locale);
 
   <div class="border-t border-stone-300/70 py-6">
     <Container class="text-xs text-stone-500">
-      {`© ${year} ${siteSettings?.siteName ?? "Moniteur d'escalade"}. ${t("footer.tous_droits_reserves", locale)}`}
+      {`© ${year} ${siteSettings?.siteName ?? "L'Atelier Vertical"}. ${t("footer.tous_droits_reserves", locale)}`}
     </Container>
   </div>
 </footer>

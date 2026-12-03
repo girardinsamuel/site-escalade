@@ -1,4 +1,4 @@
-# Site — Moniteur d'escalade
+# L'Atelier Vertical — site de moniteur d'escalade
 
 Site vitrine éditorial pour une activité de moniteur d'escalade en milieu naturel. Frontend entièrement custom (Astro + Tailwind), contenu géré via Sanity, déploiement statique sur Vercel.
 
