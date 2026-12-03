@@ -726,8 +726,8 @@ async function run() {
   await upsert({
     _id: "siteSettings",
     _type: "siteSettings",
-    siteName: "Altitude Nomade",
-    email: "contact@altitude-nomade.example",
+    siteName: "L'Atelier Vertical",
+    email: "contact@atelier-vertical.example",
     phone: "06 00 00 00 00",
     instagram: "https://www.instagram.com/",
     address: "Massif de la Chartreuse, Isère",

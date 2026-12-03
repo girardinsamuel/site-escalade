@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { siteSettings, theme = "dark" } = Astro.props;
-const siteName = siteSettings?.siteName ?? "Moniteur d'escalade";
+const siteName = siteSettings?.siteName ?? "L'Atelier Vertical";
 const locale = resolveLocale(Astro.currentLocale);
 const navLinks = getNavLinks(locale);
 const contactHref = getRelativeLocaleUrl(locale, "/contact");
