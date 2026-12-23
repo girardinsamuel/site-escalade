@@ -2,7 +2,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 
 import symbolSvg from "@/assets/brand/atelier-vertical-symbole.svg?raw";
-import { resolveLocale } from "@/lib/i18n";
+import { resolveLocale, t } from "@/lib/i18n";
 
 interface Props {
   siteName: string;
@@ -11,7 +11,8 @@ interface Props {
 }
 
 const { siteName, theme = "dark" } = Astro.props;
-const homeHref = getRelativeLocaleUrl(resolveLocale(Astro.currentLocale), "/");
+const locale = resolveLocale(Astro.currentLocale);
+const homeHref = getRelativeLocaleUrl(locale, "/");
 
 // Symbole « mètre pliant + grimpeur » en ligne : il hérite de la couleur du
 // texte (currentColor), ce qui permet de le passer en clair sur les photos.
@@ -25,7 +26,12 @@ const symbol = symbolSvg
   class:list={["flex items-center gap-3", theme === "light" ? "text-paper" : "text-ink"]}
 >
   <Fragment set:html={symbol} />
-  <span class="font-display text-lg leading-none font-medium tracking-tight">
-    {siteName}
+  <span class="flex flex-col">
+    <span class="font-display text-lg leading-none font-medium tracking-tight">{siteName}</span>
+    <span
+      class="font-display mt-1.5 text-[0.625rem] leading-none font-medium tracking-[0.28em] uppercase"
+    >
+      {t("logo.sous_titre", locale)}
+    </span>
   </span>
 </a>
