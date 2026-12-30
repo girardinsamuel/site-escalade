@@ -1,7 +1,8 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
 
-import { resolveLocale } from "@/lib/i18n";
+import symbolSvg from "@/assets/brand/atelier-vertical-symbole.svg?raw";
+import { resolveLocale, t } from "@/lib/i18n";
 
 interface Props {
   siteName: string;
@@ -10,28 +11,25 @@ interface Props {
 }
 
 const { siteName, theme = "dark" } = Astro.props;
-const homeHref = getRelativeLocaleUrl(resolveLocale(Astro.currentLocale), "/");
+const locale = resolveLocale(Astro.currentLocale);
+const homeHref = getRelativeLocaleUrl(locale, "/");
+
+// Symbole « mètre pliant + grimpeur » en ligne : il hérite de la couleur du
+// texte (currentColor), ce qui permet de le passer en clair sur les photos.
+const symbol = symbolSvg
+  .replace(/ style="color:#1b1815"/, "")
+  .replace("<svg ", '<svg class="h-11 w-auto shrink-0" aria-hidden="true" focusable="false" ');
 ---
 
-<a href={homeHref} class="flex items-center gap-2.5">
-  <span class="bg-ink flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
-    <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <path
-        d="M9 22 L16 9 L23 22"
-        stroke="#FFFBF6"
-        stroke-width="2.6"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-      <circle cx="16" cy="9" r="2.3" fill="#FF5A3C" />
-    </svg>
-  </span>
-  <span
-    class:list={[
-      "font-display text-lg font-medium tracking-tight",
-      theme === "light" ? "text-paper" : "text-ink",
-    ]}
-  >
-    {siteName}
+<a
+  href={homeHref}
+  class:list={["flex items-center gap-3", theme === "light" ? "text-paper" : "text-ink"]}
+>
+  <Fragment set:html={symbol} />
+  <span class="flex flex-col">
+    <span class="font-display text-lg leading-none font-medium tracking-tight">{siteName}</span>
+    <span class="font-display mt-1 text-xs leading-none">
+      {t("logo.sous_titre", locale)}
+    </span>
   </span>
 </a>

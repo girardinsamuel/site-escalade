@@ -43,6 +43,10 @@ msgstr "Contactez-moi"
 msgid "header.ouvrir_menu"
 msgstr "Ouvrir le menu"
 
+# Logo (src/components/layout/Logo.astro)
+msgid "logo.sous_titre"
+msgstr "Moniteur d’escalade"
+
 # Page Qui suis-je (src/pages/qui-suis-je.astro)
 msgid "about.title_fallback"
 msgstr "Qui suis-je"
